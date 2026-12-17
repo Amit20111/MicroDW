@@ -244,7 +244,7 @@ def main() -> int:
                 col("par60_pct", "double"),
                 col("par90_pct", "double"),
             ],
-            "partitions": [pg_partition("mart", "par_by_branch")],
+            "partitions": [pg_partition("mart", "v_par_by_branch")],
         },
         {
             "name": "mart_collection_rate",
@@ -269,7 +269,7 @@ def main() -> int:
                 col("collection_rate_pct", "double"),
                 col("on_time_rate_pct", "double"),
             ],
-            "partitions": [pg_partition("mart", "collection_rate")],
+            "partitions": [pg_partition("mart", "v_collection_rate")],
         },
         {
             "name": "mart_portfolio_summary",
@@ -305,7 +305,7 @@ def main() -> int:
                 col("dpd_61_90_principal", "double", formatString="#,##0.00"),
                 col("dpd_90_plus_principal", "double", formatString="#,##0.00"),
             ],
-            "partitions": [pg_partition("mart", "portfolio_summary")],
+            "partitions": [pg_partition("mart", "v_portfolio_summary")],
         },
         {
             "name": "_Measures",

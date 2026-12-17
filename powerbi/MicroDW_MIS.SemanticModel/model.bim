@@ -587,14 +587,14 @@
         ],
         "partitions": [
           {
-            "name": "mart_par_by_branch",
+            "name": "mart_v_par_by_branch",
             "mode": "import",
             "source": {
               "type": "m",
               "expression": [
                 "let",
                 "    Source = PostgreSQL.Database(\"localhost:5433\", \"microdw\", [CreateNavigationProperties=false]),",
-                "    Data = Source{[Schema=\"mart\", Item=\"par_by_branch\"]}[Data]",
+                "    Data = Source{[Schema=\"mart\", Item=\"v_par_by_branch\"]}[Data]",
                 "in",
                 "    Data"
               ]
@@ -733,14 +733,14 @@
         ],
         "partitions": [
           {
-            "name": "mart_collection_rate",
+            "name": "mart_v_collection_rate",
             "mode": "import",
             "source": {
               "type": "m",
               "expression": [
                 "let",
                 "    Source = PostgreSQL.Database(\"localhost:5433\", \"microdw\", [CreateNavigationProperties=false]),",
-                "    Data = Source{[Schema=\"mart\", Item=\"collection_rate\"]}[Data]",
+                "    Data = Source{[Schema=\"mart\", Item=\"v_collection_rate\"]}[Data]",
                 "in",
                 "    Data"
               ]
@@ -962,14 +962,14 @@
         ],
         "partitions": [
           {
-            "name": "mart_portfolio_summary",
+            "name": "mart_v_portfolio_summary",
             "mode": "import",
             "source": {
               "type": "m",
               "expression": [
                 "let",
                 "    Source = PostgreSQL.Database(\"localhost:5433\", \"microdw\", [CreateNavigationProperties=false]),",
-                "    Data = Source{[Schema=\"mart\", Item=\"portfolio_summary\"]}[Data]",
+                "    Data = Source{[Schema=\"mart\", Item=\"v_portfolio_summary\"]}[Data]",
                 "in",
                 "    Data"
               ]

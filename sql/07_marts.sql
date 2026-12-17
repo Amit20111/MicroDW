@@ -284,3 +284,15 @@ SELECT
     ROUND(100.0 * SUM(par90_principal) / NULLIF(SUM(principal_outstanding), 0), 2)       AS par90_pct
 FROM mart.par_by_branch
 GROUP BY snapshot_date, region_name;
+
+-- Thin regular views over the 3 materialized views so BI connectors that
+-- discover objects via information_schema.tables (such as Power BI Desktop's
+-- PostgreSQL Navigator, which skips relkind='m') see every mart natively.
+CREATE OR REPLACE VIEW mart.v_par_by_branch AS
+SELECT * FROM mart.par_by_branch;
+
+CREATE OR REPLACE VIEW mart.v_collection_rate AS
+SELECT * FROM mart.collection_rate;
+
+CREATE OR REPLACE VIEW mart.v_portfolio_summary AS
+SELECT * FROM mart.portfolio_summary;
