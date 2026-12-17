@@ -1,12 +1,13 @@
 {
   "id": 0,
-  "config": "{\"version\": \"5.54\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU06\", \"version\": \"5.54\", \"type\": 2}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true}",
+  "config": "{\"version\": \"5.54\", \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true}",
   "layoutOptimization": 0,
   "resourcePackages": [],
   "sections": [
     {
       "name": "Page1Overview",
       "displayName": "1. Portfolio Overview",
+      "ordinal": 0,
       "width": 1280,
       "height": 720,
       "displayOption": 1,
@@ -90,6 +91,7 @@
     {
       "name": "Page2PARRegion",
       "displayName": "2. PAR Trend by Region",
+      "ordinal": 1,
       "width": 1280,
       "height": 720,
       "displayOption": 1,
@@ -164,6 +166,7 @@
     {
       "name": "Page3Collections",
       "displayName": "3. Collection Performance",
+      "ordinal": 2,
       "width": 1280,
       "height": 720,
       "displayOption": 1,
@@ -247,6 +250,7 @@
     {
       "name": "Page4BranchDrill",
       "displayName": "4. Branch Drill-Down",
+      "ordinal": 3,
       "width": 1280,
       "height": 720,
       "displayOption": 1,

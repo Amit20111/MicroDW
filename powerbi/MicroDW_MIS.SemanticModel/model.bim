@@ -3,6 +3,7 @@
   "compatibilityLevel": 1567,
   "model": {
     "culture": "en-US",
+    "sourceQueryCulture": "en-US",
     "dataAccessOptions": {
       "legacyRedirects": true,
       "returnErrorValuesAsNull": true
@@ -24,6 +25,12 @@
             "dataType": "dateTime",
             "sourceColumn": "full_date",
             "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
             "isKey": true,
             "formatString": "yyyy-mm-dd"
           },
@@ -158,6 +165,12 @@
             "dataType": "dateTime",
             "sourceColumn": "opened_date",
             "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
             "formatString": "yyyy-mm-dd"
           },
           {
@@ -165,6 +178,12 @@
             "dataType": "dateTime",
             "sourceColumn": "valid_from",
             "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
             "formatString": "yyyy-mm-dd"
           },
           {
@@ -172,6 +191,12 @@
             "dataType": "dateTime",
             "sourceColumn": "valid_to",
             "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
             "formatString": "yyyy-mm-dd"
           },
           {
@@ -336,6 +361,12 @@
             "dataType": "dateTime",
             "sourceColumn": "join_date",
             "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
             "formatString": "yyyy-mm-dd"
           },
           {
@@ -349,6 +380,12 @@
             "dataType": "dateTime",
             "sourceColumn": "dropout_date",
             "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
             "formatString": "yyyy-mm-dd"
           },
           {
@@ -383,6 +420,12 @@
             "dataType": "dateTime",
             "sourceColumn": "snapshot_date",
             "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
             "formatString": "yyyy-mm-dd"
           },
           {
@@ -567,6 +610,12 @@
             "dataType": "dateTime",
             "sourceColumn": "month_start",
             "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
             "formatString": "yyyy-mm-dd"
           },
           {
@@ -707,6 +756,12 @@
             "dataType": "dateTime",
             "sourceColumn": "month_start",
             "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
             "formatString": "yyyy-mm-dd"
           },
           {
@@ -842,6 +897,12 @@
             "dataType": "dateTime",
             "sourceColumn": "snapshot_date",
             "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
             "formatString": "yyyy-mm-dd"
           },
           {
@@ -920,6 +981,7 @@
         "name": "_Measures",
         "columns": [
           {
+            "type": "calculatedTableColumn",
             "name": "Placeholder",
             "dataType": "int64",
             "isHidden": true,

@@ -39,6 +39,8 @@ def pg_partition(schema: str, table: str) -> dict:
 
 def col(name: str, dtype: str, **extra) -> dict:
     c = {"name": name, "dataType": dtype, "sourceColumn": name, "summarizeBy": "none"}
+    if dtype == "dateTime":
+        c["annotations"] = [{"name": "UnderlyingDateTimeDataType", "value": "Date"}]
     c.update(extra)
     return c
 
@@ -126,7 +128,7 @@ def main() -> int:
         json.dumps(
             {
                 "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/1.0.0/schema.json",
-                "version": "4.0",
+                "version": "1.0",
                 "datasetReference": {"byPath": {"path": "../MicroDW_MIS.SemanticModel"}, "byConnection": None},
             },
             indent=2,
@@ -307,6 +309,7 @@ def main() -> int:
             "name": "_Measures",
             "columns": [
                 {
+                    "type": "calculatedTableColumn",
                     "name": "Placeholder",
                     "dataType": "int64",
                     "isHidden": True,
@@ -434,6 +437,7 @@ def main() -> int:
         "compatibilityLevel": 1567,
         "model": {
             "culture": "en-US",
+            "sourceQueryCulture": "en-US",
             "dataAccessOptions": {"legacyRedirects": True, "returnErrorValuesAsNull": True},
             "defaultPowerBIDataSourceVersion": "powerBI_V3",
             "tables": tables,
@@ -450,6 +454,7 @@ def main() -> int:
         {
             "name": "Page1Overview",
             "displayName": "1. Portfolio Overview",
+            "ordinal": 0,
             "width": 1280, "height": 720, "displayOption": 1, "config": "{}", "filters": "[]",
             "visualContainers": [
                 card_visual("p1_c1", 20,   20, 240, 120, "Active Portfolio (BDT)", "Active Portfolio (BDT)"),
@@ -495,6 +500,7 @@ def main() -> int:
         {
             "name": "Page2PARRegion",
             "displayName": "2. PAR Trend by Region",
+            "ordinal": 1,
             "width": 1280, "height": 720, "displayOption": 1, "config": "{}", "filters": "[]",
             "visualContainers": [
                 slicer_visual("p2_s1", 20,   20, 260, 120, "Filter by Region", "dim_branch", "region_name"),
@@ -552,6 +558,7 @@ def main() -> int:
         {
             "name": "Page3Collections",
             "displayName": "3. Collection Performance",
+            "ordinal": 2,
             "width": 1280, "height": 720, "displayOption": 1, "config": "{}", "filters": "[]",
             "visualContainers": [
                 slicer_visual("p3_s1", 20,   20, 220, 120, "Year", "dim_date", "year"),
@@ -609,6 +616,7 @@ def main() -> int:
         {
             "name": "Page4BranchDrill",
             "displayName": "4. Branch Drill-Down",
+            "ordinal": 3,
             "width": 1280, "height": 720, "displayOption": 1, "config": "{}", "filters": "[]",
             "visualContainers": [
                 slicer_visual("p4_s1", 20,   20, 200, 120, "Region", "dim_branch", "region_name"),
@@ -669,7 +677,6 @@ def main() -> int:
         "config": json.dumps(
             {
                 "version": "5.54",
-                "themeCollection": {"baseTheme": {"name": "CY24SU06", "version": "5.54", "type": 2}},
                 "activeSectionIndex": 0,
                 "defaultDrillFilterOtherVisuals": True,
             }
