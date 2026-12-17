@@ -1,0 +1,199 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T10:50:00.000Z" agent="MicroDW" version="24.7.17" type="device">
+  <diagram id="microdw-arch-v1" name="MicroDW Architecture">
+    <mxGraphModel dx="1600" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="980" background="#0F172A" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== TOP HEADER BANNER ==================== -->
+        <mxCell id="hdr" value="&lt;div style=&quot;text-align:left;padding-left:18px;&quot;&gt;&lt;font style=&quot;font-size:26px;font-weight:800;&quot; color=&quot;#F8FAFC&quot;&gt;MicroDW — Microfinance Data Warehouse Architecture&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;&quot; color=&quot;#94A3B8&quot;&gt;PostgreSQL 16 Star Schema • Incremental Watermark ETL • 15-Check DQ Gate • Native Region RLS • PITR &amp;amp; Prometheus/Grafana Ops (100% Synthetic Data)&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131C31;strokeColor=#334155;strokeWidth=2;arcSize=14;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="28" y="20" width="1544" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Header KPI Pills -->
+        <mxCell id="pill1" value="3.12M+ Rows" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#0C4A6E;strokeColor=#38BDF8;strokeWidth=2;fontColor=#E0F2FE;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="36" width="126" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pill2" value="111x–199x Fast" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#064E3B;strokeColor=#34D399;strokeWidth=2;fontColor=#D1FAE5;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1168" y="36" width="134" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pill3" value="RBAC + RLS" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#4C1D95;strokeColor=#A78BFA;strokeWidth=2;fontColor=#EDE9FE;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1314" y="36" width="118" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pill4" value="PITR 45.6s" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#7C2D12;strokeColor=#FB923C;strokeWidth=2;fontColor=#FFEDD5;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1444" y="36" width="108" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE 1: SOURCE & STAGING (SKY BLUE) ==================== -->
+        <mxCell id="z1" value="1. SOURCE &amp; STAGING" style="swimlane;whiteSpace=wrap;html=1;startSize=40;rounded=1;arcSize=6;fillColor=#0C1B2E;strokeColor=#38BDF8;strokeWidth=3;swimlaneFillColor=#0C1B2E;gradientColor=#0284C7;fontColor=#FFFFFF;fontStyle=1;fontSize=15;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="28" y="138" width="280" height="462" as="geometry" />
+        </mxCell>
+
+        <mxCell id="src" value="&lt;b style=&quot;font-size:15px;color:#7DD3FC;&quot;&gt;src.* (Simulated LMS)&lt;/b&gt;&lt;hr style=&quot;border-color:#0369A1;&quot;/&gt;&lt;div style=&quot;text-align:left;padding:0 8px;font-size:12.5px;color:#E2E8F0;line-height:1.5;&quot;&gt;• 400 branches (6 regions)&lt;br/&gt;• 180K members • 240K loans&lt;br/&gt;• 3.12M weekly repayments&lt;br/&gt;• 900K savings transactions&lt;br/&gt;• Indexed &lt;code&gt;updated_at&lt;/code&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F2942;strokeColor=#0EA5E9;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z1">
+          <mxGeometry x="18" y="58" width="244" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="src_err" value="Planted: 200 NID • 500 NULL • 50 Neg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7F1D1D;strokeColor=#F87171;strokeWidth=1.5;fontColor=#FECACA;fontStyle=1;fontSize=11.5;" vertex="1" parent="z1">
+          <mxGeometry x="26" y="236" width="228" height="28" as="geometry" />
+        </mxCell>
+
+        <mxCell id="stg" value="&lt;b style=&quot;font-size:15px;color:#38BDF8;&quot;&gt;staging.* (UNLOGGED)&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12.5px;&quot; color=&quot;#CBD5E1&quot;&gt;Transient changed-row landing&lt;br/&gt;Zero WAL overhead • Fast load&lt;/font&gt;&lt;br/&gt;&lt;b style=&quot;font-size:12px;color:#7DD3FC;&quot;&gt;TRUNCATE staging.* per batch&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F2942;strokeColor=#38BDF8;strokeWidth=2;dashed=1;dashPattern=6 3;" vertex="1" parent="z1">
+          <mxGeometry x="18" y="326" width="244" height="114" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_src_stg" value="updated_at &gt; wm − 10m" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38BDF8;strokeWidth=3;fontColor=#7DD3FC;fontStyle=1;fontSize=11;labelBackgroundColor=#0B1120;labelBorderColor=#38BDF8;" edge="1" parent="z1" source="src_err" target="stg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE 2: CORE STAR SCHEMA & SECURITY (PURPLE) ==================== -->
+        <mxCell id="z2" value="2. CORE STAR SCHEMA &amp; SECURITY (POSTGRESQL 16)" style="swimlane;whiteSpace=wrap;html=1;startSize=40;rounded=1;arcSize=6;fillColor=#16112E;strokeColor=#A78BFA;strokeWidth=3;swimlaneFillColor=#16112E;gradientColor=#6D28D9;fontColor=#FFFFFF;fontStyle=1;fontSize=15;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="138" width="404" height="462" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dims" value="&lt;b style=&quot;font-size:14.5px;color:#C4B5FD;&quot;&gt;5 Dimensions&lt;/b&gt;&lt;hr style=&quot;border-color:#5B21B6;&quot;/&gt;&lt;div style=&quot;text-align:left;padding:0 8px;font-size:12.5px;color:#E2E8F0;line-height:1.45;&quot;&gt;&lt;b&gt;dim_date&lt;/b&gt; &lt;font color=&quot;#94A3B8&quot;&gt;(2022–2027)&lt;/font&gt;&lt;br/&gt;&lt;b&gt;dim_branch&lt;/b&gt; &lt;font color=&quot;#FDE68A&quot;&gt;(SCD2 + Hash)&lt;/font&gt;&lt;br/&gt;&lt;b&gt;dim_member&lt;/b&gt; &lt;font color=&quot;#FDE68A&quot;&gt;(SCD2 + PII)&lt;/font&gt;&lt;br/&gt;&lt;b&gt;dim_product&lt;/b&gt; &lt;font color=&quot;#94A3B8&quot;&gt;(SCD1)&lt;/font&gt;&lt;br/&gt;&lt;b&gt;dim_loan&lt;/b&gt; &lt;font color=&quot;#94A3B8&quot;&gt;(SCD1 • -1 Unk)&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#231942;strokeColor=#8B5CF6;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z2">
+          <mxGeometry x="18" y="58" width="176" height="252" as="geometry" />
+        </mxCell>
+
+        <mxCell id="facts" value="&lt;b style=&quot;font-size:14.5px;color:#C4B5FD;&quot;&gt;4 Fact Tables&lt;/b&gt;&lt;hr style=&quot;border-color:#5B21B6;&quot;/&gt;&lt;div style=&quot;text-align:left;padding:0 8px;font-size:12.5px;color:#E2E8F0;line-height:1.45;&quot;&gt;&lt;b&gt;fact_disbursement&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#94A3B8&quot;&gt;240K rows • 1/loan&lt;/font&gt;&lt;br/&gt;&lt;b&gt;fact_repayment&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#34D399&quot;&gt;&lt;b&gt;3.12M • 73 Parts/mo&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;fact_loan_snapshot&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#34D399&quot;&gt;&lt;b&gt;1.46M • 90d Daily&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;fact_savings&lt;/b&gt; &lt;font color=&quot;#94A3B8&quot;&gt;(900K)&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#231942;strokeColor=#A78BFA;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z2">
+          <mxGeometry x="210" y="58" width="176" height="252" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec" value="&lt;b style=&quot;font-size:14px;color:#F9A8D4;&quot;&gt;GOVERNANCE, PII MASKING &amp;amp; NATIVE RLS (19/19 PASS)&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;&quot; color=&quot;#FCE7F3&quot;&gt;• Masked View: core.v_dim_member_masked (NID &amp;amp; Phone hidden)&lt;br/&gt;• Native Region RLS via session_user (Padma / Meghna isolated)&lt;br/&gt;• Least-Privilege Roles + Connection &amp;amp; DDL Audit Logging&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E1065;strokeColor=#EC4899;strokeWidth=2.5;" vertex="1" parent="z2">
+          <mxGeometry x="18" y="328" width="368" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- Edge Zone 1 -> Zone 2 -->
+        <mxCell id="e_stg_core" value="Atomic&#xa;Upsert" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#A78BFA;strokeWidth=3.5;fontColor=#DDD6FE;fontStyle=1;fontSize=11;labelBackgroundColor=#1E1B4B;labelBorderColor=#A78BFA;" edge="1" parent="1" source="stg" target="z2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE 3: DATA QUALITY GATE (AMBER/GOLD) ==================== -->
+        <mxCell id="z3" value="3. DATA QUALITY GATE" style="swimlane;whiteSpace=wrap;html=1;startSize=40;rounded=1;arcSize=6;fillColor=#231907;strokeColor=#FBBF24;strokeWidth=3;swimlaneFillColor=#231907;gradientColor=#D97706;fontColor=#111827;fontStyle=1;fontSize=15;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="814" y="138" width="270" height="462" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dq" value="&lt;b style=&quot;font-size:15px;color:#FDE68A;&quot;&gt;dq.run_checks (15)&lt;/b&gt;&lt;hr style=&quot;border-color:#B45309;&quot;/&gt;&lt;div style=&quot;text-align:left;padding:0 8px;font-size:12.5px;color:#FEF3C7;line-height:1.45;&quot;&gt;&lt;b style=&quot;color:#86EFAC;&quot;&gt;9 CRITICAL (9/9 PASS):&lt;/b&gt;&lt;br/&gt;• Exact src vs core counts&lt;br/&gt;• Principal &amp;amp; paid sums&lt;br/&gt;• SCD2, -1 keys, &amp;gt;5% jump&lt;br/&gt;&lt;br/&gt;&lt;b style=&quot;color:#FDE047;&quot;&gt;6 WARNING (5 Caught):&lt;/b&gt;&lt;br/&gt;• 200 dup NIDs • 500 NULLs&lt;br/&gt;• 50 neg bal • 4 zero-loan&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#352408;strokeColor=#F59E0B;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z3">
+          <mxGeometry x="18" y="58" width="234" height="226" as="geometry" />
+        </mxCell>
+
+        <mxCell id="skip" value="&lt;b style=&quot;font-size:14.5px;color:#FDA4AF;&quot;&gt;MART REFRESH SKIPPED&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;&quot; color=&quot;#FECDD3&quot;&gt;Raises ALERT • Exit Code 2&lt;br/&gt;&lt;b&gt;Blocks bad data from BI&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4C0519;strokeColor=#F43F5E;strokeWidth=2.5;" vertex="1" parent="z3">
+          <mxGeometry x="18" y="346" width="234" height="96" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_dq_skip" value="Any CRITICAL fail" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#F43F5E;strokeWidth=3;dashed=1;dashPattern=6 4;fontColor=#FDA4AF;fontStyle=1;fontSize=11;labelBackgroundColor=#4C0519;labelBorderColor=#F43F5E;" edge="1" parent="z3" source="dq" target="skip">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge Zone 2 -> Zone 3 -->
+        <mxCell id="e_core_dq" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#FBBF24;strokeWidth=3.5;" edge="1" parent="1" source="z2" target="z3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE 4: MARTS & BI CONSUMERS (EMERALD GREEN) ==================== -->
+        <mxCell id="z4" value="4. REPORTING MARTS &amp; MIS CONSUMERS" style="swimlane;whiteSpace=wrap;html=1;startSize=40;rounded=1;arcSize=6;fillColor=#062019;strokeColor=#34D399;strokeWidth=3;swimlaneFillColor=#062019;gradientColor=#059669;fontColor=#FFFFFF;fontStyle=1;fontSize=15;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1148" y="138" width="424" height="462" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mart" value="&lt;b style=&quot;font-size:15px;color:#6EE7B7;&quot;&gt;mart.* Materialized Views (1.0–3.9 ms)&lt;/b&gt;&lt;hr style=&quot;border-color:#047857;&quot;/&gt;&lt;div style=&quot;text-align:left;padding:0 10px;font-size:12.5px;color:#ECFDF5;line-height:1.5;&quot;&gt;• &lt;b style=&quot;color:#A7F3D0;&quot;&gt;mart.par_by_branch&lt;/b&gt; (36.4K rows • 159.6x faster)&lt;br/&gt;• &lt;b style=&quot;color:#A7F3D0;&quot;&gt;mart.collection_rate&lt;/b&gt; (25.7K rows • 199.5x faster)&lt;br/&gt;• &lt;b style=&quot;color:#A7F3D0;&quot;&gt;mart.portfolio_summary&lt;/b&gt; + &lt;b style=&quot;color:#A7F3D0;&quot;&gt;v_par_by_branch_scoped&lt;/b&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0A3327;strokeColor=#10B981;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z4">
+          <mxGeometry x="18" y="58" width="388" height="132" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mb" value="&lt;b style=&quot;font-size:15px;color:#7DD3FC;&quot;&gt;Metabase BI&lt;/b&gt;&lt;br/&gt;&lt;b style=&quot;font-size:12px;color:#38BDF8;&quot;&gt;localhost:3000&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;&quot; color=&quot;#E2E8F0&quot;&gt;4 Tabs • 12 SQL Cards&lt;br/&gt;Region → Branch Drill&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F2D3D;strokeColor=#38BDF8;strokeWidth=2;" vertex="1" parent="z4">
+          <mxGeometry x="18" y="242" width="186" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="xl" value="&lt;b style=&quot;font-size:15px;color:#6EE7B7;&quot;&gt;Excel MIS Pack&lt;/b&gt;&lt;br/&gt;&lt;b style=&quot;font-size:12px;color:#34D399;&quot;&gt;Python + OpenPyXL&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;&quot; color=&quot;#E2E8F0&quot;&gt;5 Sheets • 30 SUMIFS&lt;br/&gt;Pivot Table + PAR CF&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0A3327;strokeColor=#34D399;strokeWidth=2;" vertex="1" parent="z4">
+          <mxGeometry x="220" y="242" width="186" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="analysts" value="&lt;b style=&quot;font-size:13.5px;color:#F9A8D4;&quot;&gt;Regional Analysts (branch_analyst — No Shared Logins)&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;&quot; color=&quot;#FCE7F3&quot;&gt;analyst_padma → Padma only (72 branches) • analyst_meghna → Meghna only&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E1065;strokeColor=#EC4899;strokeWidth=2;" vertex="1" parent="z4">
+          <mxGeometry x="18" y="370" width="388" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_mart_mb" value="report_reader" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34D399;strokeWidth=2.5;fontColor=#D1FAE5;fontStyle=1;fontSize=11;labelBackgroundColor=#064E3B;labelBorderColor=#34D399;" edge="1" parent="z4" source="mart" target="mb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mart_xl" value="report_reader" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34D399;strokeWidth=2.5;fontColor=#D1FAE5;fontStyle=1;fontSize=11;labelBackgroundColor=#064E3B;labelBorderColor=#34D399;" edge="1" parent="z4" source="mart" target="xl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge Zone 3 -> Zone 4 -->
+        <mxCell id="e_dq_mart" value="0 CRIT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34D399;strokeWidth=3.5;fontColor=#A7F3D0;fontStyle=1;fontSize=11;labelBackgroundColor=#064E3B;labelBorderColor=#34D399;" edge="1" parent="1" source="z3" target="z4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE 5: ORCHESTRATION & AUDIT (CYAN) ==================== -->
+        <mxCell id="z5" value="5. ETL ORCHESTRATION, CRON &amp; AUDIT LOG" style="swimlane;whiteSpace=wrap;html=1;startSize=38;rounded=1;arcSize=6;fillColor=#071E26;strokeColor=#22D3EE;strokeWidth=3;swimlaneFillColor=#071E26;gradientColor=#0891B2;fontColor=#FFFFFF;fontStyle=1;fontSize=14.5;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="28" y="636" width="460" height="252" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cron" value="&lt;b style=&quot;font-size:14.5px;color:#67E8F9;&quot;&gt;etl-cron Container&lt;/b&gt;&lt;br/&gt;&lt;div style=&quot;text-align:left;padding:6px 8px;font-size:12px;color:#E0F2FE;line-height:1.55;&quot;&gt;• Nightly 02:30 Asia/Dhaka&lt;br/&gt;• scripts/run_etl.sh + flock&lt;br/&gt;• Runs as etl_runner role&lt;br/&gt;• Out-of-band FAILED log&lt;br/&gt;&lt;b style=&quot;color:#67E8F9;&quot;&gt;Idempotent &amp;amp; Kill-Tested&lt;/b&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0C2D3A;strokeColor=#06B6D4;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z5">
+          <mxGeometry x="18" y="56" width="204" height="174" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ctrl" value="&lt;b style=&quot;font-size:14.5px;color:#67E8F9;&quot;&gt;etl.* Control Tables&lt;/b&gt;&lt;br/&gt;&lt;div style=&quot;text-align:left;padding:6px 8px;font-size:12px;color:#E0F2FE;line-height:1.55;&quot;&gt;• etl.watermark (6 tables)&lt;br/&gt;• etl.run_log (rows &amp;amp; ms)&lt;br/&gt;• etl.backup_log (SLA)&lt;br/&gt;• dq.check_result history&lt;br/&gt;&lt;b style=&quot;color:#A5F3FC;&quot;&gt;Zero Partial Commits&lt;/b&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0C2D3A;strokeColor=#22D3EE;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z5">
+          <mxGeometry x="238" y="56" width="204" height="174" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_cron_up" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22D3EE;strokeWidth=3;dashed=1;dashPattern=5 3;" edge="1" parent="1" source="z5" target="z1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE 6: BACKUP, WAL & PITR (ROSE/CORAL) ==================== -->
+        <mxCell id="z6" value="6. BACKUP, WAL ARCHIVING &amp; PITR RECOVERY" style="swimlane;whiteSpace=wrap;html=1;startSize=38;rounded=1;arcSize=6;fillColor=#240A14;strokeColor=#FB7185;strokeWidth=3;swimlaneFillColor=#240A14;gradientColor=#E11D48;fontColor=#FFFFFF;fontStyle=1;fontSize=14.5;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="514" y="636" width="490" height="252" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bkp1" value="&lt;b style=&quot;font-size:14.5px;color:#FDA4AF;&quot;&gt;Logical &amp;amp; Physical&lt;/b&gt;&lt;br/&gt;&lt;div style=&quot;text-align:left;padding:6px 8px;font-size:12px;color:#FFE4E6;line-height:1.55;&quot;&gt;• pg_dump -Fc (157 MB, 39s)&lt;br/&gt;• Verified: pg_restore --list&lt;br/&gt;• 7-day retention + atomic tmp&lt;br/&gt;• pg_basebackup (389 MB, 64s)&lt;br/&gt;&lt;b style=&quot;color:#FDA4AF;&quot;&gt;Restore Drill: 61.74s (0 diffs)&lt;/b&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B0D1E;strokeColor=#F43F5E;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z6">
+          <mxGeometry x="18" y="56" width="218" height="174" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bkp2" value="&lt;b style=&quot;font-size:14.5px;color:#FDA4AF;&quot;&gt;WAL Archive &amp;amp; PITR&lt;/b&gt;&lt;br/&gt;&lt;div style=&quot;text-align:left;padding:6px 8px;font-size:12px;color:#FFE4E6;line-height:1.55;&quot;&gt;• wal_level=replica + archive&lt;br/&gt;• Isolated PG 16 PITR drill&lt;br/&gt;• Recovered 100 deleted rows&lt;br/&gt;  to -1 min in 45.56 seconds&lt;br/&gt;&lt;b style=&quot;color:#FDE047;&quot;&gt;NEVER delete WAL by hand!&lt;/b&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B0D1E;strokeColor=#FB7185;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z6">
+          <mxGeometry x="254" y="56" width="218" height="174" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_core_bkp" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#FB7185;strokeWidth=3;" edge="1" parent="1" source="z2" target="z6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE 7: MONITORING, ALERTS & RUNBOOKS (ORANGE) ==================== -->
+        <mxCell id="z7" value="7. OBSERVABILITY, ALERTS &amp; INCIDENT RUNBOOKS" style="swimlane;whiteSpace=wrap;html=1;startSize=38;rounded=1;arcSize=6;fillColor=#241206;strokeColor=#FB923C;strokeWidth=3;swimlaneFillColor=#241206;gradientColor=#EA580C;fontColor=#FFFFFF;fontStyle=1;fontSize=14.5;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="636" width="542" height="252" as="geometry" />
+        </mxCell>
+
+        <mxCell id="exp" value="&lt;b style=&quot;font-size:14px;color:#FDBA74;&quot;&gt;Exporters&lt;/b&gt;&lt;br/&gt;&lt;div style=&quot;text-align:left;padding:6px 6px;font-size:11.5px;color:#FFEDD5;line-height:1.55;&quot;&gt;• pg_stat_statements&lt;br/&gt;• postgres_exporter&lt;br/&gt;  (dwh_monitor role)&lt;br/&gt;• node_exporter&lt;br/&gt;&lt;b style=&quot;color:#FDE68A;&quot;&gt;Custom SLA Metrics&lt;/b&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3D1C09;strokeColor=#F97316;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z7">
+          <mxGeometry x="16" y="56" width="160" height="174" as="geometry" />
+        </mxCell>
+
+        <mxCell id="prom" value="&lt;b style=&quot;font-size:14px;color:#FDBA74;&quot;&gt;Prometheus&lt;/b&gt;&lt;br/&gt;&lt;b style=&quot;font-size:11px;color:#FB923C;&quot;&gt;localhost:9090&lt;/b&gt;&lt;br/&gt;&lt;div style=&quot;text-align:left;padding:4px 6px;font-size:11.5px;color:#FFEDD5;line-height:1.55;&quot;&gt;• Disk &amp;gt; 80% alert&lt;br/&gt;• Backup &amp;gt; 26h alert&lt;br/&gt;• WAL archive fail&lt;br/&gt;• ETL stale &amp;gt; 26h&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3D1C09;strokeColor=#FB923C;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z7">
+          <mxGeometry x="200" y="56" width="156" height="174" as="geometry" />
+        </mxCell>
+
+        <mxCell id="graf" value="&lt;b style=&quot;font-size:14px;color:#FDE68A;&quot;&gt;Grafana&lt;/b&gt;&lt;br/&gt;&lt;b style=&quot;font-size:11px;color:#FBBF24;&quot;&gt;localhost:3001&lt;/b&gt;&lt;br/&gt;&lt;div style=&quot;text-align:left;padding:4px 6px;font-size:11.5px;color:#FFEDD5;line-height:1.55;&quot;&gt;• 6 Ops Panels&lt;br/&gt;• Connections&lt;br/&gt;• Longest Query&lt;br/&gt;&lt;b style=&quot;color:#86EFAC;&quot;&gt;3 Tested Runbooks&lt;/b&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3D1C09;strokeColor=#FBBF24;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="z7">
+          <mxGeometry x="380" y="56" width="144" height="174" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_exp_prom" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#FB923C;strokeWidth=2.5;" edge="1" parent="z7" source="exp" target="prom">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_prom_graf" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#FB923C;strokeWidth=2.5;" edge="1" parent="z7" source="prom" target="graf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_mon_core" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#FB923C;strokeWidth=2.5;dashed=1;dashPattern=5 3;" edge="1" parent="1" source="z7" target="z2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="618" />
+              <mxPoint x="720" y="618" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== FOOTER LEGEND BAR ==================== -->
+        <mxCell id="legend" value="&lt;span style=&quot;color:#38BDF8;&quot;&gt;■&lt;/span&gt; Source &amp;amp; Staging   &lt;span style=&quot;color:#A78BFA;&quot;&gt;■&lt;/span&gt; Core Star Schema   &lt;span style=&quot;color:#EC4899;&quot;&gt;■&lt;/span&gt; Security &amp;amp; Native RLS   &lt;span style=&quot;color:#FBBF24;&quot;&gt;■&lt;/span&gt; Data Quality Gate   &lt;span style=&quot;color:#34D399;&quot;&gt;■&lt;/span&gt; Marts, Metabase &amp;amp; Excel   &lt;span style=&quot;color:#22D3EE;&quot;&gt;■&lt;/span&gt; Cron ETL &amp;amp; Audit   &lt;span style=&quot;color:#FB7185;&quot;&gt;■&lt;/span&gt; Backup &amp;amp; PITR   &lt;span style=&quot;color:#FB923C;&quot;&gt;■&lt;/span&gt; Prometheus &amp;amp; Grafana" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131C31;strokeColor=#334155;strokeWidth=1.5;fontColor=#E2E8F0;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="28" y="908" width="1544" height="46" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

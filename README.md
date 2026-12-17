@@ -37,8 +37,18 @@ A microfinance institution running **400 branches across 6 regions** manages hun
 ## Architecture
 
 <p align="center">
-  <a href="docs/architecture.svg">
-    <img src="docs/architecture.svg" alt="MicroDW Multi-Colored End-to-End Architecture Diagram" width="100%" />
+  <a href="docs/architecture.drawio.svg">
+    <img src="docs/architecture.drawio.svg" alt="MicroDW Multi-Colored draw.io Architecture Diagram" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAmit20111%2FMicroDW%2Fmain%2Fdocs%2Farchitecture.drawio">
+    <img src="https://img.shields.io/badge/Open_%26_Edit_in-draw.io-F08705?style=for-the-badge&logo=diagramsdotnet&logoColor=white" alt="Open and Edit in draw.io" />
+  </a>
+  &nbsp;
+  <a href="docs/architecture.drawio">
+    <img src="https://img.shields.io/badge/Source-docs%2Farchitecture.drawio-334155?style=for-the-badge" alt="draw.io Source File" />
   </a>
 </p>
 
