@@ -1,11 +1,26 @@
 {
-  "id": 0,
-  "config": "{\"version\": \"5.54\", \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true}",
+  "config": "{\"version\": \"5.59\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY26SU12\", \"version\": \"5.59\", \"type\": 2}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useNewFilterPaneExperience\": true, \"allowChangeFilterTypes\": true, \"useStylableVisualContainerHeader\": true}}",
+  "filters": "[]",
   "layoutOptimization": 0,
-  "resourcePackages": [],
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY26SU12",
+            "path": "BaseThemes/CY26SU12.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
   "sections": [
     {
-      "name": "Page1Overview",
+      "name": "ReportSection1",
       "displayName": "1. Portfolio Overview",
       "ordinal": 0,
       "width": 1280,
@@ -20,7 +35,7 @@
           "z": 0,
           "width": 240,
           "height": 120,
-          "config": "{\"name\": \"p1_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Active Portfolio (BDT)'\"}}}}}]}}}",
+          "config": "{\"name\": \"p1c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Active Portfolio (BDT)'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -29,7 +44,7 @@
           "z": 0,
           "width": 220,
           "height": 120,
-          "config": "{\"name\": \"p1_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 275, \"y\": 20, \"z\": 0, \"width\": 220, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Active Loans\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Loans\"}, \"Name\": \"_Measures.Active Loans\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Active Loans'\"}}}}}]}}}",
+          "config": "{\"name\": \"p1c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 275, \"y\": 20, \"z\": 0, \"width\": 220, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Active Loans\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Loans\"}, \"Name\": \"_Measures.Active Loans\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Active Loans'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -38,7 +53,7 @@
           "z": 0,
           "width": 220,
           "height": 120,
-          "config": "{\"name\": \"p1_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 510, \"y\": 20, \"z\": 0, \"width\": 220, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'PAR30 %'\"}}}}}]}}}",
+          "config": "{\"name\": \"p1c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 510, \"y\": 20, \"z\": 0, \"width\": 220, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'PAR30 %'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -47,7 +62,7 @@
           "z": 0,
           "width": 240,
           "height": 120,
-          "config": "{\"name\": \"p1_c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 745, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Collection Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Collection Rate %'\"}}}}}]}}}",
+          "config": "{\"name\": \"p1c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 745, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Collection Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Collection Rate %'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -56,40 +71,40 @@
           "z": 0,
           "width": 260,
           "height": 120,
-          "config": "{\"name\": \"p1_c5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 20, \"z\": 0, \"width\": 260, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Branches Above 10% PAR30\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Branches Above 10% PAR30\"}, \"Name\": \"_Measures.Branches Above 10% PAR30\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Branches > 10% PAR30'\"}}}}}]}}}",
+          "config": "{\"name\": \"p1c5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 20, \"z\": 0, \"width\": 260, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Branches Above 10% PAR30\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Branches Above 10% PAR30\"}, \"Name\": \"_Measures.Branches Above 10% PAR30\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Branches > 10% PAR30'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 20,
           "y": 160,
-          "z": 0,
+          "z": 1000,
           "width": 740,
           "height": 270,
-          "config": "{\"name\": \"p1_disb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 160, \"z\": 0, \"width\": 740, \"height\": 270}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\"}], \"Y\": [{\"queryRef\": \"_Measures.Principal Disbursed (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Principal Disbursed (BDT)\"}, \"Name\": \"_Measures.Principal Disbursed (BDT)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly Principal Disbursed (2022\\u20132026)'\"}}}}}]}}}",
+          "config": "{\"name\": \"p1disb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 160, \"z\": 1000, \"width\": 740, \"height\": 270, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Principal Disbursed (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Principal Disbursed (BDT)\"}, \"Name\": \"_Measures.Principal Disbursed (BDT)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly Principal Disbursed (2022\\u20132026)'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 780,
           "y": 160,
-          "z": 0,
+          "z": 2000,
           "width": 480,
           "height": 270,
-          "config": "{\"name\": \"p1_dpd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 160, \"z\": 0, \"width\": 480, \"height\": 270}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Y\": [{\"queryRef\": \"_Measures.DPD Current (BDT)\"}, {\"queryRef\": \"_Measures.DPD 1-30 (BDT)\"}, {\"queryRef\": \"_Measures.DPD 31-60 (BDT)\"}, {\"queryRef\": \"_Measures.DPD 61-90 (BDT)\"}, {\"queryRef\": \"_Measures.DPD 90+ (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD Current (BDT)\"}, \"Name\": \"_Measures.DPD Current (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD 1-30 (BDT)\"}, \"Name\": \"_Measures.DPD 1-30 (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD 31-60 (BDT)\"}, \"Name\": \"_Measures.DPD 31-60 (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD 61-90 (BDT)\"}, \"Name\": \"_Measures.DPD 61-90 (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD 90+ (BDT)\"}, \"Name\": \"_Measures.DPD 90+ (BDT)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Latest Overdue Buckets (Principal BDT)'\"}}}}}]}}}",
+          "config": "{\"name\": \"p1dpd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 160, \"z\": 2000, \"width\": 480, \"height\": 270, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Y\": [{\"queryRef\": \"_Measures.DPD Current (BDT)\"}, {\"queryRef\": \"_Measures.DPD 1-30 (BDT)\"}, {\"queryRef\": \"_Measures.DPD 31-60 (BDT)\"}, {\"queryRef\": \"_Measures.DPD 61-90 (BDT)\"}, {\"queryRef\": \"_Measures.DPD 90+ (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD Current (BDT)\"}, \"Name\": \"_Measures.DPD Current (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD 1-30 (BDT)\"}, \"Name\": \"_Measures.DPD 1-30 (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD 31-60 (BDT)\"}, \"Name\": \"_Measures.DPD 31-60 (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD 61-90 (BDT)\"}, \"Name\": \"_Measures.DPD 61-90 (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD 90+ (BDT)\"}, \"Name\": \"_Measures.DPD 90+ (BDT)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Latest Overdue Buckets (Principal BDT)'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 20,
           "y": 450,
-          "z": 0,
+          "z": 3000,
           "width": 1240,
           "height": 250,
-          "config": "{\"name\": \"p1_drop\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 450, \"z\": 0, \"width\": 1240, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\"}], \"Y\": [{\"queryRef\": \"_Measures.Dropout Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Dropout Rate %\"}, \"Name\": \"_Measures.Dropout Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly Dropout Rate %'\"}}}}}]}}}",
+          "config": "{\"name\": \"p1drop\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 450, \"z\": 3000, \"width\": 1240, \"height\": 250, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Dropout Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Dropout Rate %\"}, \"Name\": \"_Measures.Dropout Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly Dropout Rate %'\"}}}}}]}}}",
           "filters": "[]"
         }
       ]
     },
     {
-      "name": "Page2PARRegion",
+      "name": "ReportSection2",
       "displayName": "2. PAR Trend by Region",
       "ordinal": 1,
       "width": 1280,
@@ -104,7 +119,7 @@
           "z": 0,
           "width": 260,
           "height": 120,
-          "config": "{\"name\": \"p2_s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 260, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.region_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_branch\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Filter by Region'\"}}}}}]}}}",
+          "config": "{\"name\": \"p2s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 260, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.region_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_branch\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Filter by Region'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -113,7 +128,7 @@
           "z": 0,
           "width": 220,
           "height": 120,
-          "config": "{\"name\": \"p2_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 300, \"y\": 20, \"z\": 0, \"width\": 220, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'PAR30 %'\"}}}}}]}}}",
+          "config": "{\"name\": \"p2c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 300, \"y\": 20, \"z\": 0, \"width\": 220, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'PAR30 %'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -122,7 +137,7 @@
           "z": 0,
           "width": 220,
           "height": 120,
-          "config": "{\"name\": \"p2_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 540, \"y\": 20, \"z\": 0, \"width\": 220, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR90 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR90 %\"}, \"Name\": \"_Measures.PAR90 %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'PAR90 %'\"}}}}}]}}}",
+          "config": "{\"name\": \"p2c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 540, \"y\": 20, \"z\": 0, \"width\": 220, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR90 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR90 %\"}, \"Name\": \"_Measures.PAR90 %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'PAR90 %'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -131,7 +146,7 @@
           "z": 0,
           "width": 230,
           "height": 120,
-          "config": "{\"name\": \"p2_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 20, \"z\": 0, \"width\": 230, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR30 WoW (bps)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 WoW (bps)\"}, \"Name\": \"_Measures.PAR30 WoW (bps)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'PAR30 WoW (bps)'\"}}}}}]}}}",
+          "config": "{\"name\": \"p2c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 20, \"z\": 0, \"width\": 230, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR30 WoW (bps)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 WoW (bps)\"}, \"Name\": \"_Measures.PAR30 WoW (bps)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'PAR30 WoW (bps)'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -140,31 +155,31 @@
           "z": 0,
           "width": 230,
           "height": 120,
-          "config": "{\"name\": \"p2_c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1030, \"y\": 20, \"z\": 0, \"width\": 230, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Active Portfolio (BDT)'\"}}}}}]}}}",
+          "config": "{\"name\": \"p2c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1030, \"y\": 20, \"z\": 0, \"width\": 230, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Active Portfolio (BDT)'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 20,
           "y": 155,
-          "z": 0,
+          "z": 1000,
           "width": 1240,
           "height": 275,
-          "config": "{\"name\": \"p2_trend\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 155, \"z\": 0, \"width\": 1240, \"height\": 275}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.full_date\"}], \"Series\": [{\"queryRef\": \"dim_branch.region_name\"}], \"Y\": [{\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"b\", \"Entity\": \"dim_branch\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"full_date\"}, \"Name\": \"dim_date.full_date\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Daily PAR30 % Trend by Region (90-Day Snapshot Window)'\"}}}}}]}}}",
+          "config": "{\"name\": \"p2trend\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 155, \"z\": 1000, \"width\": 1240, \"height\": 275, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.full_date\", \"active\": true}], \"Series\": [{\"queryRef\": \"dim_branch.region_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"b\", \"Entity\": \"dim_branch\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"full_date\"}, \"Name\": \"dim_date.full_date\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Daily PAR30 % Trend by Region (90-Day Snapshot Window)'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 20,
           "y": 445,
-          "z": 0,
+          "z": 2000,
           "width": 1240,
           "height": 255,
-          "config": "{\"name\": \"p2_tbl\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 445, \"z\": 0, \"width\": 1240, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"dim_branch.region_name\"}, {\"queryRef\": \"dim_branch.area_name\"}, {\"queryRef\": \"dim_branch.branch_name\"}], \"Values\": [{\"queryRef\": \"_Measures.Active Loans\"}, {\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}, {\"queryRef\": \"_Measures.PAR30 Principal\"}, {\"queryRef\": \"_Measures.PAR30 %\"}, {\"queryRef\": \"_Measures.PAR90 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"b\", \"Entity\": \"dim_branch\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"area_name\"}, \"Name\": \"dim_branch.area_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"branch_name\"}, \"Name\": \"dim_branch.branch_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Loans\"}, \"Name\": \"_Measures.Active Loans\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 Principal\"}, \"Name\": \"_Measures.PAR30 Principal\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR90 %\"}, \"Name\": \"_Measures.PAR90 %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Regional PAR & Overdue Matrix (Region -> Area -> Branch)'\"}}}}}]}}}",
+          "config": "{\"name\": \"p2tbl\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 445, \"z\": 2000, \"width\": 1240, \"height\": 255, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"dim_branch.region_name\", \"active\": true}, {\"queryRef\": \"dim_branch.area_name\", \"active\": true}, {\"queryRef\": \"dim_branch.branch_name\", \"active\": true}], \"Values\": [{\"queryRef\": \"_Measures.Active Loans\"}, {\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}, {\"queryRef\": \"_Measures.PAR30 Principal\"}, {\"queryRef\": \"_Measures.PAR30 %\"}, {\"queryRef\": \"_Measures.PAR90 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"b\", \"Entity\": \"dim_branch\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"area_name\"}, \"Name\": \"dim_branch.area_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"branch_name\"}, \"Name\": \"dim_branch.branch_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Loans\"}, \"Name\": \"_Measures.Active Loans\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 Principal\"}, \"Name\": \"_Measures.PAR30 Principal\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR90 %\"}, \"Name\": \"_Measures.PAR90 %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Regional PAR & Overdue Matrix (Region -> Area -> Branch)'\"}}}}}]}}}",
           "filters": "[]"
         }
       ]
     },
     {
-      "name": "Page3Collections",
+      "name": "ReportSection3",
       "displayName": "3. Collection Performance",
       "ordinal": 2,
       "width": 1280,
@@ -179,7 +194,7 @@
           "z": 0,
           "width": 220,
           "height": 120,
-          "config": "{\"name\": \"p3_s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 220, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"year\"}, \"Name\": \"dim_date.year\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Year'\"}}}}}]}}}",
+          "config": "{\"name\": \"p3s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 220, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"year\"}, \"Name\": \"dim_date.year\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Year'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -188,7 +203,7 @@
           "z": 0,
           "width": 240,
           "height": 120,
-          "config": "{\"name\": \"p3_s2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 255, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.region_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_branch\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Region'\"}}}}}]}}}",
+          "config": "{\"name\": \"p3s2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 255, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.region_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_branch\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Region'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -197,7 +212,7 @@
           "z": 0,
           "width": 240,
           "height": 120,
-          "config": "{\"name\": \"p3_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 510, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Due (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Due (BDT)\"}, \"Name\": \"_Measures.Total Due (BDT)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total Due (BDT)'\"}}}}}]}}}",
+          "config": "{\"name\": \"p3c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 510, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Due (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Due (BDT)\"}, \"Name\": \"_Measures.Total Due (BDT)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total Due (BDT)'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -206,7 +221,7 @@
           "z": 0,
           "width": 240,
           "height": 120,
-          "config": "{\"name\": \"p3_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 765, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Collection Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Collection Rate %'\"}}}}}]}}}",
+          "config": "{\"name\": \"p3c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 765, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Collection Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Collection Rate %'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -215,40 +230,40 @@
           "z": 0,
           "width": 240,
           "height": 120,
-          "config": "{\"name\": \"p3_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.On-Time Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"On-Time Rate %\"}, \"Name\": \"_Measures.On-Time Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'On-Time Rate %'\"}}}}}]}}}",
+          "config": "{\"name\": \"p3c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 20, \"z\": 0, \"width\": 240, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.On-Time Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"On-Time Rate %\"}, \"Name\": \"_Measures.On-Time Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'On-Time Rate %'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 20,
           "y": 155,
-          "z": 0,
+          "z": 1000,
           "width": 760,
           "height": 275,
-          "config": "{\"name\": \"p3_line\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 155, \"z\": 0, \"width\": 760, \"height\": 275}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\"}], \"Y\": [{\"queryRef\": \"_Measures.Collection Rate %\"}, {\"queryRef\": \"_Measures.On-Time Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"On-Time Rate %\"}, \"Name\": \"_Measures.On-Time Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly Collection Rate % vs On-Time Rate %'\"}}}}}]}}}",
+          "config": "{\"name\": \"p3line\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 155, \"z\": 1000, \"width\": 760, \"height\": 275, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Collection Rate %\"}, {\"queryRef\": \"_Measures.On-Time Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"On-Time Rate %\"}, \"Name\": \"_Measures.On-Time Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly Collection Rate % vs On-Time Rate %'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 800,
           "y": 155,
-          "z": 0,
+          "z": 2000,
           "width": 460,
           "height": 275,
-          "config": "{\"name\": \"p3_bar\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 155, \"z\": 0, \"width\": 460, \"height\": 275}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_branch.region_name\"}], \"Y\": [{\"queryRef\": \"_Measures.Collection Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"b\", \"Entity\": \"dim_branch\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Collection Rate % by Region'\"}}}}}]}}}",
+          "config": "{\"name\": \"p3bar\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 155, \"z\": 2000, \"width\": 460, \"height\": 275, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_branch.region_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Collection Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"b\", \"Entity\": \"dim_branch\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Collection Rate % by Region'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 20,
           "y": 445,
-          "z": 0,
+          "z": 3000,
           "width": 1240,
           "height": 255,
-          "config": "{\"name\": \"p3_tbl\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 445, \"z\": 0, \"width\": 1240, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.region_name\"}, {\"queryRef\": \"dim_branch.branch_code\"}, {\"queryRef\": \"dim_branch.branch_name\"}, {\"queryRef\": \"_Measures.Collected Capped (BDT)\"}, {\"queryRef\": \"_Measures.Collection Rate %\"}, {\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}, {\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"b\", \"Entity\": \"dim_branch\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"branch_code\"}, \"Name\": \"dim_branch.branch_code\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"branch_name\"}, \"Name\": \"dim_branch.branch_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collected Capped (BDT)\"}, \"Name\": \"_Measures.Collected Capped (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Branch Collection & Portfolio Leaderboard'\"}}}}}]}}}",
+          "config": "{\"name\": \"p3tbl\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 445, \"z\": 3000, \"width\": 1240, \"height\": 255, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.region_name\"}, {\"queryRef\": \"dim_branch.branch_code\"}, {\"queryRef\": \"dim_branch.branch_name\"}, {\"queryRef\": \"_Measures.Collected Capped (BDT)\"}, {\"queryRef\": \"_Measures.Collection Rate %\"}, {\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}, {\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"b\", \"Entity\": \"dim_branch\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"branch_code\"}, \"Name\": \"dim_branch.branch_code\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"branch_name\"}, \"Name\": \"dim_branch.branch_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collected Capped (BDT)\"}, \"Name\": \"_Measures.Collected Capped (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Branch Collection & Portfolio Leaderboard'\"}}}}}]}}}",
           "filters": "[]"
         }
       ]
     },
     {
-      "name": "Page4BranchDrill",
+      "name": "ReportSection4",
       "displayName": "4. Branch Drill-Down",
       "ordinal": 3,
       "width": 1280,
@@ -263,7 +278,7 @@
           "z": 0,
           "width": 200,
           "height": 120,
-          "config": "{\"name\": \"p4_s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 200, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.region_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_branch\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Region'\"}}}}}]}}}",
+          "config": "{\"name\": \"p4s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 200, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.region_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_branch\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Region'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -272,7 +287,7 @@
           "z": 0,
           "width": 200,
           "height": 120,
-          "config": "{\"name\": \"p4_s2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 230, \"y\": 20, \"z\": 0, \"width\": 200, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.area_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_branch\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"area_name\"}, \"Name\": \"dim_branch.area_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Area'\"}}}}}]}}}",
+          "config": "{\"name\": \"p4s2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 230, \"y\": 20, \"z\": 0, \"width\": 200, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.area_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_branch\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"area_name\"}, \"Name\": \"dim_branch.area_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Area'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -281,7 +296,7 @@
           "z": 0,
           "width": 200,
           "height": 120,
-          "config": "{\"name\": \"p4_s3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 20, \"z\": 0, \"width\": 200, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.branch_code\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_branch\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"branch_code\"}, \"Name\": \"dim_branch.branch_code\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Branch Code'\"}}}}}]}}}",
+          "config": "{\"name\": \"p4s3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 20, \"z\": 0, \"width\": 200, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.branch_code\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_branch\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"branch_code\"}, \"Name\": \"dim_branch.branch_code\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Branch Code'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -290,7 +305,7 @@
           "z": 0,
           "width": 195,
           "height": 120,
-          "config": "{\"name\": \"p4_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 655, \"y\": 20, \"z\": 0, \"width\": 195, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Active Portfolio'\"}}}}}]}}}",
+          "config": "{\"name\": \"p4c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 655, \"y\": 20, \"z\": 0, \"width\": 195, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Active Portfolio'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -299,7 +314,7 @@
           "z": 0,
           "width": 195,
           "height": 120,
-          "config": "{\"name\": \"p4_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 860, \"y\": 20, \"z\": 0, \"width\": 195, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'PAR30 %'\"}}}}}]}}}",
+          "config": "{\"name\": \"p4c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 860, \"y\": 20, \"z\": 0, \"width\": 195, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'PAR30 %'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -308,34 +323,34 @@
           "z": 0,
           "width": 195,
           "height": 120,
-          "config": "{\"name\": \"p4_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1065, \"y\": 20, \"z\": 0, \"width\": 195, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR30 Alert Flag\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 Alert Flag\"}, \"Name\": \"_Measures.PAR30 Alert Flag\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Alert Flag'\"}}}}}]}}}",
+          "config": "{\"name\": \"p4c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1065, \"y\": 20, \"z\": 0, \"width\": 195, \"height\": 120, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.PAR30 Alert Flag\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 Alert Flag\"}, \"Name\": \"_Measures.PAR30 Alert Flag\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Alert Flag'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 20,
           "y": 155,
-          "z": 0,
+          "z": 1000,
           "width": 610,
           "height": 265,
-          "config": "{\"name\": \"p4_par\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 155, \"z\": 0, \"width\": 610, \"height\": 265}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.full_date\"}], \"Y\": [{\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"full_date\"}, \"Name\": \"dim_date.full_date\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Selected Branch \\u2014 Daily PAR30 % Trend'\"}}}}}]}}}",
+          "config": "{\"name\": \"p4par\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 155, \"z\": 1000, \"width\": 610, \"height\": 265, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.full_date\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.PAR30 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"full_date\"}, \"Name\": \"dim_date.full_date\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Selected Branch \\u2014 Daily PAR30 % Trend'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 650,
           "y": 155,
-          "z": 0,
+          "z": 2000,
           "width": 610,
           "height": 265,
-          "config": "{\"name\": \"p4_coll\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 155, \"z\": 0, \"width\": 610, \"height\": 265}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\"}], \"Y\": [{\"queryRef\": \"_Measures.Collection Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Selected Branch \\u2014 Monthly Collection Rate %'\"}}}}}]}}}",
+          "config": "{\"name\": \"p4coll\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 155, \"z\": 2000, \"width\": 610, \"height\": 265, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Collection Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Collection Rate %\"}, \"Name\": \"_Measures.Collection Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Selected Branch \\u2014 Monthly Collection Rate %'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 20,
           "y": 435,
-          "z": 0,
+          "z": 3000,
           "width": 1240,
           "height": 265,
-          "config": "{\"name\": \"p4_tbl\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 435, \"z\": 0, \"width\": 1240, \"height\": 265}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.region_name\"}, {\"queryRef\": \"dim_branch.area_name\"}, {\"queryRef\": \"dim_branch.branch_code\"}, {\"queryRef\": \"dim_branch.branch_name\"}, {\"queryRef\": \"_Measures.Active Loans\"}, {\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}, {\"queryRef\": \"_Measures.PAR30 %\"}, {\"queryRef\": \"_Measures.DPD 90+ (BDT)\"}, {\"queryRef\": \"_Measures.PAR30 Alert Flag\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"b\", \"Entity\": \"dim_branch\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"area_name\"}, \"Name\": \"dim_branch.area_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"branch_code\"}, \"Name\": \"dim_branch.branch_code\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"branch_name\"}, \"Name\": \"dim_branch.branch_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Loans\"}, \"Name\": \"_Measures.Active Loans\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD 90+ (BDT)\"}, \"Name\": \"_Measures.DPD 90+ (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 Alert Flag\"}, \"Name\": \"_Measures.PAR30 Alert Flag\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Branch Risk & Overdue Breakdown'\"}}}}}]}}}",
+          "config": "{\"name\": \"p4tbl\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 435, \"z\": 3000, \"width\": 1240, \"height\": 265, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_branch.region_name\"}, {\"queryRef\": \"dim_branch.area_name\"}, {\"queryRef\": \"dim_branch.branch_code\"}, {\"queryRef\": \"dim_branch.branch_name\"}, {\"queryRef\": \"_Measures.Active Loans\"}, {\"queryRef\": \"_Measures.Active Portfolio (BDT)\"}, {\"queryRef\": \"_Measures.PAR30 %\"}, {\"queryRef\": \"_Measures.DPD 90+ (BDT)\"}, {\"queryRef\": \"_Measures.PAR30 Alert Flag\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"b\", \"Entity\": \"dim_branch\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"region_name\"}, \"Name\": \"dim_branch.region_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"area_name\"}, \"Name\": \"dim_branch.area_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"branch_code\"}, \"Name\": \"dim_branch.branch_code\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"b\"}}, \"Property\": \"branch_name\"}, \"Name\": \"dim_branch.branch_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Loans\"}, \"Name\": \"_Measures.Active Loans\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Active Portfolio (BDT)\"}, \"Name\": \"_Measures.Active Portfolio (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 %\"}, \"Name\": \"_Measures.PAR30 %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DPD 90+ (BDT)\"}, \"Name\": \"_Measures.DPD 90+ (BDT)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"PAR30 Alert Flag\"}, \"Name\": \"_Measures.PAR30 Alert Flag\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Branch Risk & Overdue Breakdown'\"}}}}}]}}}",
           "filters": "[]"
         }
       ]

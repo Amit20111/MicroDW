@@ -17,6 +17,7 @@ least-privilege read-only role `report_reader`.
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 
@@ -50,14 +51,15 @@ def measure(name: str, expr: str, fmt: str, folder: str) -> dict:
 
 
 def make_visual(vid: str, vtype: str, x: int, y: int, w: int, h: int, title: str,
-                projections: dict, selects: list, froms: list) -> dict:
+                projections: dict, selects: list, froms: list, tab_order: int = 0) -> dict:
     cfg = {
         "name": vid,
-        "layouts": [{"id": 0, "position": {"x": x, "y": y, "z": 0, "width": w, "height": h}}],
+        "layouts": [{"id": 0, "position": {"x": x, "y": y, "z": tab_order, "width": w, "height": h, "tabOrder": tab_order}}],
         "singleVisual": {
             "visualType": vtype,
             "projections": projections,
             "prototypeQuery": {"Version": 2, "From": froms, "Select": selects},
+            "drillFilterOtherVisuals": True,
             "vcObjects": {
                 "title": [
                     {
@@ -70,7 +72,7 @@ def make_visual(vid: str, vtype: str, x: int, y: int, w: int, h: int, title: str
             },
         },
     }
-    return {"x": x, "y": y, "z": 0, "width": w, "height": h, "config": json.dumps(cfg), "filters": "[]"}
+    return {"x": x, "y": y, "z": tab_order, "width": w, "height": h, "config": json.dumps(cfg), "filters": "[]"}
 
 
 def card_visual(vid: str, x: int, y: int, w: int, h: int, title: str, m_name: str) -> dict:
@@ -452,28 +454,29 @@ def main() -> int:
 
     pages = [
         {
-            "name": "Page1Overview",
+            "name": "ReportSection1",
             "displayName": "1. Portfolio Overview",
             "ordinal": 0,
             "width": 1280, "height": 720, "displayOption": 1, "config": "{}", "filters": "[]",
             "visualContainers": [
-                card_visual("p1_c1", 20,   20, 240, 120, "Active Portfolio (BDT)", "Active Portfolio (BDT)"),
-                card_visual("p1_c2", 275,  20, 220, 120, "Active Loans", "Active Loans"),
-                card_visual("p1_c3", 510,  20, 220, 120, "PAR30 %", "PAR30 %"),
-                card_visual("p1_c4", 745,  20, 240, 120, "Collection Rate %", "Collection Rate %"),
-                card_visual("p1_c5", 1000, 20, 260, 120, "Branches > 10% PAR30", "Branches Above 10% PAR30"),
+                card_visual("p1c1", 20,   20, 240, 120, "Active Portfolio (BDT)", "Active Portfolio (BDT)"),
+                card_visual("p1c2", 275,  20, 220, 120, "Active Loans", "Active Loans"),
+                card_visual("p1c3", 510,  20, 220, 120, "PAR30 %", "PAR30 %"),
+                card_visual("p1c4", 745,  20, 240, 120, "Collection Rate %", "Collection Rate %"),
+                card_visual("p1c5", 1000, 20, 260, 120, "Branches > 10% PAR30", "Branches Above 10% PAR30"),
                 make_visual(
-                    "p1_disb", "clusteredColumnChart", 20, 160, 740, 270,
+                    "p1disb", "clusteredColumnChart", 20, 160, 740, 270,
                     "Monthly Principal Disbursed (2022–2026)",
-                    {"Category": [{"queryRef": "dim_date.year_month"}], "Y": [{"queryRef": "_Measures.Principal Disbursed (BDT)"}]},
+                    {"Category": [{"queryRef": "dim_date.year_month", "active": True}], "Y": [{"queryRef": "_Measures.Principal Disbursed (BDT)"}]},
                     [
                         {"Column": {"Expression": {"SourceRef": {"Source": "d"}}, "Property": "year_month"}, "Name": "dim_date.year_month"},
                         {"Measure": {"Expression": {"SourceRef": {"Source": "m"}}, "Property": "Principal Disbursed (BDT)"}, "Name": "_Measures.Principal Disbursed (BDT)"},
                     ],
                     [{"Name": "d", "Entity": "dim_date", "Type": 0}, {"Name": "m", "Entity": "_Measures", "Type": 0}],
+                    tab_order=1000,
                 ),
                 make_visual(
-                    "p1_dpd", "clusteredBarChart", 780, 160, 480, 270,
+                    "p1dpd", "clusteredBarChart", 780, 160, 480, 270,
                     "Latest Overdue Buckets (Principal BDT)",
                     {"Y": [
                         {"queryRef": f"_Measures.{m}"}
@@ -484,36 +487,38 @@ def main() -> int:
                         for m in ["DPD Current (BDT)", "DPD 1-30 (BDT)", "DPD 31-60 (BDT)", "DPD 61-90 (BDT)", "DPD 90+ (BDT)"]
                     ],
                     [{"Name": "m", "Entity": "_Measures", "Type": 0}],
+                    tab_order=2000,
                 ),
                 make_visual(
-                    "p1_drop", "lineChart", 20, 450, 1240, 250,
+                    "p1drop", "lineChart", 20, 450, 1240, 250,
                     "Monthly Dropout Rate %",
-                    {"Category": [{"queryRef": "dim_date.year_month"}], "Y": [{"queryRef": "_Measures.Dropout Rate %"}]},
+                    {"Category": [{"queryRef": "dim_date.year_month", "active": True}], "Y": [{"queryRef": "_Measures.Dropout Rate %"}]},
                     [
                         {"Column": {"Expression": {"SourceRef": {"Source": "d"}}, "Property": "year_month"}, "Name": "dim_date.year_month"},
                         {"Measure": {"Expression": {"SourceRef": {"Source": "m"}}, "Property": "Dropout Rate %"}, "Name": "_Measures.Dropout Rate %"},
                     ],
                     [{"Name": "d", "Entity": "dim_date", "Type": 0}, {"Name": "m", "Entity": "_Measures", "Type": 0}],
+                    tab_order=3000,
                 ),
             ],
         },
         {
-            "name": "Page2PARRegion",
+            "name": "ReportSection2",
             "displayName": "2. PAR Trend by Region",
             "ordinal": 1,
             "width": 1280, "height": 720, "displayOption": 1, "config": "{}", "filters": "[]",
             "visualContainers": [
-                slicer_visual("p2_s1", 20,   20, 260, 120, "Filter by Region", "dim_branch", "region_name"),
-                card_visual("p2_c1",   300,  20, 220, 120, "PAR30 %", "PAR30 %"),
-                card_visual("p2_c2",   540,  20, 220, 120, "PAR90 %", "PAR90 %"),
-                card_visual("p2_c3",   780,  20, 230, 120, "PAR30 WoW (bps)", "PAR30 WoW (bps)"),
-                card_visual("p2_c4",   1030, 20, 230, 120, "Active Portfolio (BDT)", "Active Portfolio (BDT)"),
+                slicer_visual("p2s1", 20,   20, 260, 120, "Filter by Region", "dim_branch", "region_name"),
+                card_visual("p2c1",   300,  20, 220, 120, "PAR30 %", "PAR30 %"),
+                card_visual("p2c2",   540,  20, 220, 120, "PAR90 %", "PAR90 %"),
+                card_visual("p2c3",   780,  20, 230, 120, "PAR30 WoW (bps)", "PAR30 WoW (bps)"),
+                card_visual("p2c4",   1030, 20, 230, 120, "Active Portfolio (BDT)", "Active Portfolio (BDT)"),
                 make_visual(
-                    "p2_trend", "lineChart", 20, 155, 1240, 275,
+                    "p2trend", "lineChart", 20, 155, 1240, 275,
                     "Daily PAR30 % Trend by Region (90-Day Snapshot Window)",
                     {
-                        "Category": [{"queryRef": "dim_date.full_date"}],
-                        "Series": [{"queryRef": "dim_branch.region_name"}],
+                        "Category": [{"queryRef": "dim_date.full_date", "active": True}],
+                        "Series": [{"queryRef": "dim_branch.region_name", "active": True}],
                         "Y": [{"queryRef": "_Measures.PAR30 %"}],
                     },
                     [
@@ -526,15 +531,16 @@ def main() -> int:
                         {"Name": "b", "Entity": "dim_branch", "Type": 0},
                         {"Name": "m", "Entity": "_Measures", "Type": 0},
                     ],
+                    tab_order=1000,
                 ),
                 make_visual(
-                    "p2_tbl", "pivotTable", 20, 445, 1240, 255,
+                    "p2tbl", "pivotTable", 20, 445, 1240, 255,
                     "Regional PAR & Overdue Matrix (Region -> Area -> Branch)",
                     {
                         "Rows": [
-                            {"queryRef": "dim_branch.region_name"},
-                            {"queryRef": "dim_branch.area_name"},
-                            {"queryRef": "dim_branch.branch_name"},
+                            {"queryRef": "dim_branch.region_name", "active": True},
+                            {"queryRef": "dim_branch.area_name", "active": True},
+                            {"queryRef": "dim_branch.branch_name", "active": True},
                         ],
                         "Values": [
                             {"queryRef": "_Measures.Active Loans"},
@@ -552,25 +558,26 @@ def main() -> int:
                         for m in ["Active Loans", "Active Portfolio (BDT)", "PAR30 Principal", "PAR30 %", "PAR90 %"]
                     ],
                     [{"Name": "b", "Entity": "dim_branch", "Type": 0}, {"Name": "m", "Entity": "_Measures", "Type": 0}],
+                    tab_order=2000,
                 ),
             ],
         },
         {
-            "name": "Page3Collections",
+            "name": "ReportSection3",
             "displayName": "3. Collection Performance",
             "ordinal": 2,
             "width": 1280, "height": 720, "displayOption": 1, "config": "{}", "filters": "[]",
             "visualContainers": [
-                slicer_visual("p3_s1", 20,   20, 220, 120, "Year", "dim_date", "year"),
-                slicer_visual("p3_s2", 255,  20, 240, 120, "Region", "dim_branch", "region_name"),
-                card_visual("p3_c1",   510,  20, 240, 120, "Total Due (BDT)", "Total Due (BDT)"),
-                card_visual("p3_c2",   765,  20, 240, 120, "Collection Rate %", "Collection Rate %"),
-                card_visual("p3_c3",   1020, 20, 240, 120, "On-Time Rate %", "On-Time Rate %"),
+                slicer_visual("p3s1", 20,   20, 220, 120, "Year", "dim_date", "year"),
+                slicer_visual("p3s2", 255,  20, 240, 120, "Region", "dim_branch", "region_name"),
+                card_visual("p3c1",   510,  20, 240, 120, "Total Due (BDT)", "Total Due (BDT)"),
+                card_visual("p3c2",   765,  20, 240, 120, "Collection Rate %", "Collection Rate %"),
+                card_visual("p3c3",   1020, 20, 240, 120, "On-Time Rate %", "On-Time Rate %"),
                 make_visual(
-                    "p3_line", "lineChart", 20, 155, 760, 275,
+                    "p3line", "lineChart", 20, 155, 760, 275,
                     "Monthly Collection Rate % vs On-Time Rate %",
                     {
-                        "Category": [{"queryRef": "dim_date.year_month"}],
+                        "Category": [{"queryRef": "dim_date.year_month", "active": True}],
                         "Y": [{"queryRef": "_Measures.Collection Rate %"}, {"queryRef": "_Measures.On-Time Rate %"}],
                     },
                     [
@@ -579,19 +586,21 @@ def main() -> int:
                         {"Measure": {"Expression": {"SourceRef": {"Source": "m"}}, "Property": "On-Time Rate %"}, "Name": "_Measures.On-Time Rate %"},
                     ],
                     [{"Name": "d", "Entity": "dim_date", "Type": 0}, {"Name": "m", "Entity": "_Measures", "Type": 0}],
+                    tab_order=1000,
                 ),
                 make_visual(
-                    "p3_bar", "clusteredBarChart", 800, 155, 460, 275,
+                    "p3bar", "clusteredBarChart", 800, 155, 460, 275,
                     "Collection Rate % by Region",
-                    {"Category": [{"queryRef": "dim_branch.region_name"}], "Y": [{"queryRef": "_Measures.Collection Rate %"}]},
+                    {"Category": [{"queryRef": "dim_branch.region_name", "active": True}], "Y": [{"queryRef": "_Measures.Collection Rate %"}]},
                     [
                         {"Column": {"Expression": {"SourceRef": {"Source": "b"}}, "Property": "region_name"}, "Name": "dim_branch.region_name"},
                         {"Measure": {"Expression": {"SourceRef": {"Source": "m"}}, "Property": "Collection Rate %"}, "Name": "_Measures.Collection Rate %"},
                     ],
                     [{"Name": "b", "Entity": "dim_branch", "Type": 0}, {"Name": "m", "Entity": "_Measures", "Type": 0}],
+                    tab_order=2000,
                 ),
                 make_visual(
-                    "p3_tbl", "tableEx", 20, 445, 1240, 255,
+                    "p3tbl", "tableEx", 20, 445, 1240, 255,
                     "Branch Collection & Portfolio Leaderboard",
                     {"Values": [
                         {"queryRef": "dim_branch.region_name"},
@@ -610,43 +619,46 @@ def main() -> int:
                         for m in ["Collected Capped (BDT)", "Collection Rate %", "Active Portfolio (BDT)", "PAR30 %"]
                     ],
                     [{"Name": "b", "Entity": "dim_branch", "Type": 0}, {"Name": "m", "Entity": "_Measures", "Type": 0}],
+                    tab_order=3000,
                 ),
             ],
         },
         {
-            "name": "Page4BranchDrill",
+            "name": "ReportSection4",
             "displayName": "4. Branch Drill-Down",
             "ordinal": 3,
             "width": 1280, "height": 720, "displayOption": 1, "config": "{}", "filters": "[]",
             "visualContainers": [
-                slicer_visual("p4_s1", 20,   20, 200, 120, "Region", "dim_branch", "region_name"),
-                slicer_visual("p4_s2", 230,  20, 200, 120, "Area", "dim_branch", "area_name"),
-                slicer_visual("p4_s3", 440,  20, 200, 120, "Branch Code", "dim_branch", "branch_code"),
-                card_visual("p4_c1",   655,  20, 195, 120, "Active Portfolio", "Active Portfolio (BDT)"),
-                card_visual("p4_c2",   860,  20, 195, 120, "PAR30 %", "PAR30 %"),
-                card_visual("p4_c3",   1065, 20, 195, 120, "Alert Flag", "PAR30 Alert Flag"),
+                slicer_visual("p4s1", 20,   20, 200, 120, "Region", "dim_branch", "region_name"),
+                slicer_visual("p4s2", 230,  20, 200, 120, "Area", "dim_branch", "area_name"),
+                slicer_visual("p4s3", 440,  20, 200, 120, "Branch Code", "dim_branch", "branch_code"),
+                card_visual("p4c1",   655,  20, 195, 120, "Active Portfolio", "Active Portfolio (BDT)"),
+                card_visual("p4c2",   860,  20, 195, 120, "PAR30 %", "PAR30 %"),
+                card_visual("p4c3",   1065, 20, 195, 120, "Alert Flag", "PAR30 Alert Flag"),
                 make_visual(
-                    "p4_par", "lineChart", 20, 155, 610, 265,
+                    "p4par", "lineChart", 20, 155, 610, 265,
                     "Selected Branch — Daily PAR30 % Trend",
-                    {"Category": [{"queryRef": "dim_date.full_date"}], "Y": [{"queryRef": "_Measures.PAR30 %"}]},
+                    {"Category": [{"queryRef": "dim_date.full_date", "active": True}], "Y": [{"queryRef": "_Measures.PAR30 %"}]},
                     [
                         {"Column": {"Expression": {"SourceRef": {"Source": "d"}}, "Property": "full_date"}, "Name": "dim_date.full_date"},
                         {"Measure": {"Expression": {"SourceRef": {"Source": "m"}}, "Property": "PAR30 %"}, "Name": "_Measures.PAR30 %"},
                     ],
                     [{"Name": "d", "Entity": "dim_date", "Type": 0}, {"Name": "m", "Entity": "_Measures", "Type": 0}],
+                    tab_order=1000,
                 ),
                 make_visual(
-                    "p4_coll", "clusteredColumnChart", 650, 155, 610, 265,
+                    "p4coll", "clusteredColumnChart", 650, 155, 610, 265,
                     "Selected Branch — Monthly Collection Rate %",
-                    {"Category": [{"queryRef": "dim_date.year_month"}], "Y": [{"queryRef": "_Measures.Collection Rate %"}]},
+                    {"Category": [{"queryRef": "dim_date.year_month", "active": True}], "Y": [{"queryRef": "_Measures.Collection Rate %"}]},
                     [
                         {"Column": {"Expression": {"SourceRef": {"Source": "d"}}, "Property": "year_month"}, "Name": "dim_date.year_month"},
                         {"Measure": {"Expression": {"SourceRef": {"Source": "m"}}, "Property": "Collection Rate %"}, "Name": "_Measures.Collection Rate %"},
                     ],
                     [{"Name": "d", "Entity": "dim_date", "Type": 0}, {"Name": "m", "Entity": "_Measures", "Type": 0}],
+                    tab_order=2000,
                 ),
                 make_visual(
-                    "p4_tbl", "tableEx", 20, 435, 1240, 265,
+                    "p4tbl", "tableEx", 20, 435, 1240, 265,
                     "Branch Risk & Overdue Breakdown",
                     {"Values": [
                         {"queryRef": "dim_branch.region_name"},
@@ -667,22 +679,47 @@ def main() -> int:
                         for m in ["Active Loans", "Active Portfolio (BDT)", "PAR30 %", "DPD 90+ (BDT)", "PAR30 Alert Flag"]
                     ],
                     [{"Name": "b", "Entity": "dim_branch", "Type": 0}, {"Name": "m", "Entity": "_Measures", "Type": 0}],
+                    tab_order=3000,
                 ),
             ],
         },
     ]
 
+    # Copy official BaseTheme JSON so Power BI Desktop resolves SharedResources cleanly
+    theme_name = "CY26SU12"
+    src_theme = Path(r"C:\Program Files\Microsoft Power BI Desktop\bin\WebView2Resources\minerva\sharedresources\BaseThemes") / f"{theme_name}.json"
+    dst_theme_dir = rp_dir / "StaticResources" / "SharedResources" / "BaseThemes"
+    dst_theme_dir.mkdir(parents=True, exist_ok=True)
+    dst_theme = dst_theme_dir / f"{theme_name}.json"
+    if src_theme.exists():
+        shutil.copyfile(src_theme, dst_theme)
+
     report_json = {
-        "id": 0,
         "config": json.dumps(
             {
-                "version": "5.54",
+                "version": "5.59",
+                "themeCollection": {"baseTheme": {"name": theme_name, "version": "5.59", "type": 2}},
                 "activeSectionIndex": 0,
                 "defaultDrillFilterOtherVisuals": True,
+                "settings": {
+                    "useNewFilterPaneExperience": True,
+                    "allowChangeFilterTypes": True,
+                    "useStylableVisualContainerHeader": True,
+                },
             }
         ),
+        "filters": "[]",
         "layoutOptimization": 0,
-        "resourcePackages": [],
+        "resourcePackages": [
+            {
+                "resourcePackage": {
+                    "disabled": False,
+                    "items": [{"name": theme_name, "path": f"BaseThemes/{theme_name}.json", "type": 202}],
+                    "name": "SharedResources",
+                    "type": 2,
+                }
+            }
+        ],
         "sections": pages,
     }
     (rp_dir / "report.json").write_text(json.dumps(report_json, indent=2), encoding="utf-8")
