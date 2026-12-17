@@ -36,24 +36,46 @@ A microfinance institution running **400 branches across 6 regions** manages hun
 
 ## Architecture
 
+<p align="center">
+  <a href="docs/architecture.svg">
+    <img src="docs/architecture.svg" alt="MicroDW Multi-Colored End-to-End Architecture Diagram" width="100%" />
+  </a>
+</p>
+
+<details>
+<summary><b>View Interactive Color-Coded Mermaid Diagram</b></summary>
+
 ```mermaid
 flowchart LR
-    SRC[("src.*<br/>Simulated LMS<br/>(6 tables + updated_at)")] -->|"watermark - 10 min<br/>(PL/pgSQL)"| STG["staging.*<br/>(UNLOGGED)"]
-    STG -->|"Upsert + SCD Type 2<br/>(atomic CALL)"| CORE[("core.*<br/>Star Schema + RLS<br/>5 dims + 4 facts")]
-    CORE -->|"90-day daily<br/>snapshot"| SNAP["core.fact_loan_snapshot<br/>(monthly partitions)"]
-    CORE --> DQ["dq.run_checks<br/>(15 checks)"]
+    classDef srcStyle fill:#0284C7,stroke:#38BDF8,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
+    classDef stgStyle fill:#0369A1,stroke:#7DD3FC,stroke-width:2px,stroke-dasharray:5 3,color:#E0F2FE,font-weight:bold
+    classDef coreStyle fill:#6D28D9,stroke:#A78BFA,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
+    classDef dqStyle fill:#D97706,stroke:#FBBF24,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
+    classDef skipStyle fill:#BE123C,stroke:#FB7185,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
+    classDef martStyle fill:#059669,stroke:#34D399,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
+    classDef rlsStyle fill:#9D174D,stroke:#F472B6,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
+    classDef cronStyle fill:#0891B2,stroke:#22D3EE,stroke-width:2px,color:#FFFFFF,font-weight:bold
+    classDef bkpStyle fill:#E11D48,stroke:#FDA4AF,stroke-width:2px,color:#FFFFFF,font-weight:bold
+    classDef monStyle fill:#EA580C,stroke:#FB923C,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
+
+    SRC[("src.*<br/>Simulated LMS<br/>6 tables + updated_at")]:::srcStyle -->|"watermark - 10 min"| STG["staging.*<br/>UNLOGGED"]:::stgStyle
+    STG -->|"Atomic Upsert + SCD2"| CORE[("core.*<br/>Star Schema + RLS<br/>5 dims + 4 facts")]:::coreStyle
+    CORE -->|"90-day daily"| SNAP["core.fact_loan_snapshot<br/>Monthly Partitions"]:::coreStyle
+    CORE --> DQ["dq.run_checks<br/>15 Checks"]:::dqStyle
     SNAP --> DQ
-    DQ -->|"0 CRITICAL fails"| MART[("mart.*<br/>3 Materialized Views<br/>+ Scoped Views")]
-    DQ -->|"Any CRITICAL fail"| SKIP["SKIPPED + ALERT"]
-    MART -->|"report_reader<br/>(read-only, masked PII)"| MB["Metabase<br/>4-Tab MIS Dashboard<br/>:3000"]
-    MART -->|"report_reader"| XL["Excel MIS Pack<br/>SUMIFS + Pivot + CF"]
-    CORE -->|"branch_analyst<br/>(native region RLS)"| ANA["analyst_padma /<br/>analyst_meghna"]
-    CRON["etl-cron<br/>scripts/run_etl.sh<br/>(02:30 Dhaka)"] -.orchestrates & logs<br/>FAILED out-of-band.-> LOG[("etl.run_log")]
-    CORE -->|"pg_dump -Fc +<br/>pg_basebackup + WAL"| BKP[("Backups &<br/>WAL Archive<br/>(PITR)")]
-    CORE -->|"dwh_monitor<br/>pg_stat_statements"| EXP["postgres_exporter +<br/>node_exporter"]
-    EXP --> PROM["Prometheus :9090<br/>(4 Alert Rules)"]
-    PROM --> GRAF["Grafana :3001<br/>6-Panel Ops Dashboard"]
+    DQ -->|"0 CRITICAL fails"| MART[("mart.*<br/>3 Materialized Views<br/>1.0–3.9 ms")]:::martStyle
+    DQ -->|"Any CRITICAL fail"| SKIP["SKIPPED + ALERT"]:::skipStyle
+    MART -->|"report_reader"| MB["Metabase :3000<br/>4-Tab MIS Dashboard"]:::martStyle
+    MART -->|"report_reader"| XL["Excel MIS Pack<br/>30 SUMIFS + Pivot + CF"]:::martStyle
+    CORE -->|"branch_analyst RLS"| ANA["analyst_padma /<br/>analyst_meghna"]:::rlsStyle
+    CRON["etl-cron 02:30 Dhaka<br/>scripts/run_etl.sh"]:::cronStyle -.orchestrates & logs<br/>FAILED out-of-band.-> LOG[("etl.run_log")]:::cronStyle
+    CORE -->|"pg_dump + basebackup + WAL"| BKP[("Backups & PITR<br/>Restore 61.7s / PITR 45.6s")]:::bkpStyle
+    CORE -->|"dwh_monitor"| EXP["postgres_exporter +<br/>node_exporter"]:::monStyle
+    EXP --> PROM["Prometheus :9090<br/>4 Alert Rules"]:::monStyle
+    PROM --> GRAF["Grafana :3001<br/>6-Panel Ops Dashboard"]:::monStyle
 ```
+
+</details>
 
 ---
 

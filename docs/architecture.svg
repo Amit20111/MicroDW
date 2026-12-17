@@ -1,0 +1,442 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+
+    <!-- Subtle grid pattern -->
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1E293B"/>
+    </pattern>
+
+    <!-- Zone header gradients -->
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="roseGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+
+    <!-- Card glow / shadow -->
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="glowBlue" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#38BDF8" flood-opacity="0.35"/>
+    </filter>
+    <filter id="glowPurple" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#A78BFA" flood-opacity="0.40"/>
+    </filter>
+    <filter id="glowAmber" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#FBBF24" flood-opacity="0.38"/>
+    </filter>
+    <filter id="glowGreen" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#34D399" flood-opacity="0.35"/>
+    </filter>
+    <filter id="glowRose" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#FB7185" flood-opacity="0.35"/>
+    </filter>
+    <filter id="glowOrange" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#FB923C" flood-opacity="0.35"/>
+    </filter>
+
+    <!-- Arrowhead markers (colored) -->
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/>
+    </marker>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FB923C"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1600" height="980" rx="20" fill="url(#bgGrad)"/>
+  <rect width="1600" height="980" rx="20" fill="url(#dotGrid)"/>
+  <rect x="6" y="6" width="1588" height="968" rx="16" fill="none" stroke="#334155" stroke-width="2"/>
+
+  <!-- ==================== TOP HEADER BANNER ==================== -->
+  <rect x="28" y="24" width="1544" height="92" rx="14" fill="#131C31" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="54" y="64" fill="#F8FAFC" font-size="30" font-weight="800" letter-spacing="0.4">MicroDW — Microfinance Data Warehouse Architecture</text>
+  <text x="54" y="96" fill="#94A3B8" font-size="15" font-weight="500">PostgreSQL 16 Star Schema  •  Incremental Watermark ETL  •  15-Check DQ Gate  •  Native Region RLS  •  PITR &amp; Prometheus/Grafana Ops</text>
+
+  <!-- Top-Right Highlight Pills -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="1028" y="42" width="130" height="32" rx="16" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="1093" y="63" fill="#E0F2FE">3.12M+ Rows</text>
+
+    <rect x="1170" y="42" width="136" height="32" rx="16" fill="#064E3B" stroke="#34D399" stroke-width="1.5"/>
+    <text x="1238" y="63" fill="#D1FAE5">111x–199x Fast</text>
+
+    <rect x="1318" y="42" width="118" height="32" rx="16" fill="#4C1D95" stroke="#A78BFA" stroke-width="1.5"/>
+    <text x="1377" y="63" fill="#EDE9FE">RBAC + RLS</text>
+
+    <rect x="1448" y="42" width="106" height="32" rx="16" fill="#7C2D12" stroke="#FB923C" stroke-width="1.5"/>
+    <text x="1501" y="63" fill="#FFEDD5">PITR 45.6s</text>
+
+    <text x="1290" y="99" fill="#64748B" font-size="12" font-weight="600">100% Synthetic Data  •  7 Docker Compose Services</text>
+  </g>
+
+  <!-- ==================== MAIN PIPELINE ROW (y = 140..610) ==================== -->
+
+  <!-- ========== ZONE 1: SOURCE & STAGING (SKY BLUE) ========== -->
+  <g filter="url(#glowBlue)">
+    <rect x="28" y="142" width="280" height="460" rx="16" fill="#0C1B2E" stroke="#38BDF8" stroke-width="2.5"/>
+    <rect x="28" y="142" width="280" height="44" rx="14" fill="url(#blueGrad)"/>
+    <rect x="28" y="170" width="280" height="16" fill="url(#blueGrad)"/>
+    <text x="168" y="171" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">1. SOURCE &amp; STAGING</text>
+  </g>
+
+  <!-- src.* box -->
+  <rect x="48" y="206" width="240" height="202" rx="12" fill="#0F2942" stroke="#0EA5E9" stroke-width="2"/>
+  <text x="168" y="233" text-anchor="middle" fill="#7DD3FC" font-size="17" font-weight="800">src.* (Simulated LMS)</text>
+  <line x1="66" y1="245" x2="270" y2="245" stroke="#0369A1" stroke-width="1.2"/>
+  <g fill="#E2E8F0" font-size="13.5" font-weight="500">
+    <text x="64" y="269">• 400 branches (6 regions)</text>
+    <text x="64" y="292">• 180K members • 240K loans</text>
+    <text x="64" y="315">• 3.12M weekly repayments</text>
+    <text x="64" y="338">• 900K savings transactions</text>
+    <text x="64" y="361">• Indexed updated_at column</text>
+  </g>
+  <rect x="64" y="373" width="208" height="24" rx="6" fill="#7F1D1D" stroke="#F87171" stroke-width="1"/>
+  <text x="168" y="390" text-anchor="middle" fill="#FECACA" font-size="12" font-weight="700">Planted: 200 NID • 500 NULL • 50 Neg</text>
+
+  <!-- Arrow src -> staging -->
+  <line x1="168" y1="408" x2="168" y2="452" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <rect x="82" y="416" width="172" height="22" rx="6" fill="#0B1120" stroke="#38BDF8" stroke-width="1"/>
+  <text x="168" y="431" text-anchor="middle" fill="#7DD3FC" font-size="11.5" font-weight="700">updated_at &gt; wm − 10m</text>
+
+  <!-- staging.* box -->
+  <rect x="48" y="458" width="240" height="122" rx="12" fill="#0F2942" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="168" y="486" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="800">staging.* (UNLOGGED)</text>
+  <g fill="#CBD5E1" font-size="13" text-anchor="middle">
+    <text x="168" y="512">Transient changed-row landing</text>
+    <text x="168" y="534">Zero WAL overhead • Fast load</text>
+    <text x="168" y="558" fill="#7DD3FC" font-weight="700">TRUNCATE staging.* per batch</text>
+  </g>
+
+  <!-- Arrow Zone 1 -> Zone 2 -->
+  <path d="M 288 518 L 333 518 L 333 365 L 352 365" fill="none" stroke="#A78BFA" stroke-width="3.5" marker-end="url(#arrPurple)"/>
+  <rect x="303" y="424" width="60" height="34" rx="7" fill="#1E1B4B" stroke="#A78BFA" stroke-width="1.3"/>
+  <text x="333" y="439" text-anchor="middle" fill="#DDD6FE" font-size="10.5" font-weight="800">Atomic</text>
+  <text x="333" y="452" text-anchor="middle" fill="#DDD6FE" font-size="10.5" font-weight="800">Upsert</text>
+
+  <!-- ========== ZONE 2: CORE STAR SCHEMA + SECURITY (PURPLE/INDIGO) ========== -->
+  <g filter="url(#glowPurple)">
+    <rect x="358" y="142" width="406" height="460" rx="16" fill="#16112E" stroke="#A78BFA" stroke-width="2.5"/>
+    <rect x="358" y="142" width="406" height="44" rx="14" fill="url(#purpleGrad)"/>
+    <rect x="358" y="170" width="406" height="16" fill="url(#purpleGrad)"/>
+    <text x="561" y="171" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">2. CORE STAR SCHEMA &amp; SECURITY (PG 16)</text>
+  </g>
+
+  <!-- Dimensions card -->
+  <rect x="378" y="206" width="176" height="252" rx="12" fill="#231942" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="466" y="232" text-anchor="middle" fill="#C4B5FD" font-size="15.5" font-weight="800">5 Dimensions</text>
+  <line x1="392" y1="243" x2="540" y2="243" stroke="#5B21B6" stroke-width="1.2"/>
+  <g fill="#E2E8F0" font-size="13">
+    <text x="392" y="268" font-weight="700" fill="#DDD6FE">dim_date</text>
+    <text x="392" y="286" fill="#94A3B8" font-size="11.5">2022–2027 • Fri wknd</text>
+
+    <text x="392" y="313" font-weight="700" fill="#DDD6FE">dim_branch</text>
+    <text x="392" y="331" fill="#FDE68A" font-size="11.5" font-weight="700">SCD Type 2 + Hash</text>
+
+    <text x="392" y="358" font-weight="700" fill="#DDD6FE">dim_member</text>
+    <text x="392" y="376" fill="#FDE68A" font-size="11.5" font-weight="700">SCD Type 2 + PII</text>
+
+    <text x="392" y="403" font-weight="700" fill="#DDD6FE">dim_product</text>
+    <text x="392" y="426" font-weight="700" fill="#DDD6FE">dim_loan</text>
+    <text x="392" y="445" fill="#94A3B8" font-size="11.5">SCD Type 1 • -1 Unk</text>
+  </g>
+
+  <!-- Facts card -->
+  <rect x="568" y="206" width="176" height="252" rx="12" fill="#231942" stroke="#A78BFA" stroke-width="2"/>
+  <text x="656" y="232" text-anchor="middle" fill="#C4B5FD" font-size="15.5" font-weight="800">4 Fact Tables</text>
+  <line x1="582" y1="243" x2="730" y2="243" stroke="#5B21B6" stroke-width="1.2"/>
+  <g fill="#E2E8F0" font-size="13">
+    <text x="582" y="268" font-weight="700" fill="#DDD6FE">fact_disbursement</text>
+    <text x="582" y="286" fill="#94A3B8" font-size="11.5">240K rows • 1/loan</text>
+
+    <text x="582" y="313" font-weight="700" fill="#DDD6FE">fact_repayment</text>
+    <text x="582" y="331" fill="#34D399" font-size="11.5" font-weight="700">3.12M • 73 Parts/mo</text>
+
+    <text x="582" y="358" font-weight="700" fill="#DDD6FE">fact_loan_snapshot</text>
+    <text x="582" y="376" fill="#34D399" font-size="11.5" font-weight="700">1.46M • 90d Daily</text>
+
+    <text x="582" y="403" font-weight="700" fill="#DDD6FE">fact_savings</text>
+    <text x="582" y="421" fill="#94A3B8" font-size="11.5">900K signed txns</text>
+    <text x="582" y="445" fill="#7DD3FC" font-size="11.5" font-weight="700">Covering Indexes</text>
+  </g>
+
+  <!-- Security Highlight Bar inside Core -->
+  <rect x="378" y="474" width="366" height="108" rx="12" fill="#2E1065" stroke="#EC4899" stroke-width="2"/>
+  <text x="561" y="500" text-anchor="middle" fill="#F9A8D4" font-size="15" font-weight="800">GOVERNANCE, MASKING &amp; NATIVE RLS (19/19 PASS)</text>
+  <g fill="#FCE7F3" font-size="12.5" text-anchor="middle">
+    <text x="561" y="524">• PII Masked View: core.v_dim_member_masked (NID &amp; Phone hidden)</text>
+    <text x="561" y="545">• Native Row-Level Security via session_user (Padma / Meghna isolated)</text>
+    <text x="561" y="566">• Least-Privilege Roles + Connection &amp; DDL Audit Logging</text>
+  </g>
+
+  <!-- Arrow Zone 2 -> Zone 3 -->
+  <line x1="764" y1="330" x2="808" y2="330" stroke="#FBBF24" stroke-width="3.5" marker-end="url(#arrAmber)"/>
+
+  <!-- ========== ZONE 3: DATA QUALITY GATE (AMBER/GOLD) ========== -->
+  <g filter="url(#glowAmber)">
+    <rect x="814" y="142" width="270" height="460" rx="16" fill="#231907" stroke="#FBBF24" stroke-width="2.5"/>
+    <rect x="814" y="142" width="270" height="44" rx="14" fill="url(#amberGrad)"/>
+    <rect x="814" y="170" width="270" height="16" fill="url(#amberGrad)"/>
+    <text x="949" y="171" text-anchor="middle" fill="#111827" font-size="16" font-weight="800">3. DATA QUALITY GATE</text>
+  </g>
+
+  <!-- dq.run_checks box -->
+  <rect x="834" y="206" width="230" height="222" rx="12" fill="#352408" stroke="#F59E0B" stroke-width="2"/>
+  <text x="949" y="233" text-anchor="middle" fill="#FDE68A" font-size="16.5" font-weight="800">dq.run_checks (15)</text>
+  <line x1="850" y1="245" x2="1048" y2="245" stroke="#B45309" stroke-width="1.2"/>
+  <g font-size="13">
+    <text x="848" y="270" fill="#86EFAC" font-weight="800">9 CRITICAL (9/9 PASS):</text>
+    <text x="854" y="291" fill="#FEF3C7">• Exact src vs core counts</text>
+    <text x="854" y="311" fill="#FEF3C7">• Principal &amp; paid sums</text>
+    <text x="854" y="331" fill="#FEF3C7">• SCD2, -1 keys, &gt;5% jump</text>
+
+    <text x="848" y="361" fill="#FDE047" font-weight="800">6 WARNING (5 Caught):</text>
+    <text x="854" y="382" fill="#FEF3C7">• 200 dup NIDs • 500 NULLs</text>
+    <text x="854" y="402" fill="#FEF3C7">• 50 neg bal • 4 zero-loan</text>
+  </g>
+
+  <!-- Fail branch inside DQ Zone -->
+  <line x1="949" y1="428" x2="949" y2="482" stroke="#F43F5E" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arrRed)"/>
+  <rect x="875" y="440" width="148" height="22" rx="6" fill="#4C0519" stroke="#F43F5E" stroke-width="1"/>
+  <text x="949" y="455" text-anchor="middle" fill="#FDA4AF" font-size="11.5" font-weight="700">Any CRITICAL fail</text>
+
+  <rect x="834" y="488" width="230" height="94" rx="12" fill="#4C0519" stroke="#F43F5E" stroke-width="2"/>
+  <text x="949" y="516" text-anchor="middle" fill="#FDA4AF" font-size="15.5" font-weight="800">MART REFRESH SKIPPED</text>
+  <text x="949" y="540" text-anchor="middle" fill="#FECDD3" font-size="12.5">Raises ALERT • Exit Code 2</text>
+  <text x="949" y="563" text-anchor="middle" fill="#FCA5A5" font-size="12" font-weight="700">Blocks bad data from BI</text>
+
+  <!-- Pass branch Zone 3 -> Zone 4 -->
+  <line x1="1084" y1="304" x2="1142" y2="304" stroke="#34D399" stroke-width="3.5" marker-end="url(#arrGreen)"/>
+  <rect x="1086" y="268" width="60" height="24" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
+  <text x="1116" y="284" text-anchor="middle" fill="#A7F3D0" font-size="11" font-weight="800">0 CRIT</text>
+
+  <!-- ========== ZONE 4: MARTS & BI CONSUMERS (EMERALD GREEN) ========== -->
+  <g filter="url(#glowGreen)">
+    <rect x="1148" y="142" width="424" height="460" rx="16" fill="#062019" stroke="#34D399" stroke-width="2.5"/>
+    <rect x="1148" y="142" width="424" height="44" rx="14" fill="url(#greenGrad)"/>
+    <rect x="1148" y="170" width="424" height="16" fill="url(#greenGrad)"/>
+    <text x="1360" y="171" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">4. REPORTING MARTS &amp; MIS CONSUMERS</text>
+  </g>
+
+  <!-- mart.* box -->
+  <rect x="1168" y="206" width="384" height="132" rx="12" fill="#0A3327" stroke="#10B981" stroke-width="2"/>
+  <text x="1360" y="232" text-anchor="middle" fill="#6EE7B7" font-size="16.5" font-weight="800">mart.* Materialized Views (1.0–3.9 ms)</text>
+  <line x1="1186" y1="244" x2="1534" y2="244" stroke="#047857" stroke-width="1.2"/>
+  <g fill="#ECFDF5" font-size="13">
+    <text x="1184" y="268">• <tspan font-weight="700" fill="#A7F3D0">mart.par_by_branch</tspan> (36.4K rows • 159.6x faster)</text>
+    <text x="1184" y="292">• <tspan font-weight="700" fill="#A7F3D0">mart.collection_rate</tspan> (25.7K rows • 199.5x faster)</text>
+    <text x="1184" y="316">• <tspan font-weight="700" fill="#A7F3D0">mart.portfolio_summary</tspan> + <tspan font-weight="700" fill="#A7F3D0">v_par_by_branch_scoped</tspan></text>
+  </g>
+
+  <!-- Arrows mart -> consumers -->
+  <line x1="1264" y1="338" x2="1264" y2="380" stroke="#34D399" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <line x1="1456" y1="338" x2="1456" y2="380" stroke="#34D399" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <rect x="1282" y="346" width="156" height="22" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+  <text x="1360" y="361" text-anchor="middle" fill="#D1FAE5" font-size="11.5" font-weight="700">report_reader (RO)</text>
+
+  <!-- Metabase card -->
+  <rect x="1168" y="386" width="186" height="110" rx="12" fill="#0F2D3D" stroke="#38BDF8" stroke-width="2"/>
+  <text x="1261" y="412" text-anchor="middle" fill="#7DD3FC" font-size="15.5" font-weight="800">Metabase BI</text>
+  <text x="1261" y="432" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="700">localhost:3000</text>
+  <g fill="#E2E8F0" font-size="12" text-anchor="middle">
+    <text x="1261" y="454">4 Tabs • 12 SQL Cards</text>
+    <text x="1261" y="474">Region → Branch Drill</text>
+  </g>
+
+  <!-- Excel MIS Pack card -->
+  <rect x="1366" y="386" width="186" height="110" rx="12" fill="#0A3327" stroke="#34D399" stroke-width="2"/>
+  <text x="1459" y="412" text-anchor="middle" fill="#6EE7B7" font-size="15.5" font-weight="800">Excel MIS Pack</text>
+  <text x="1459" y="432" text-anchor="middle" fill="#34D399" font-size="12" font-weight="700">Python + OpenPyXL</text>
+  <g fill="#E2E8F0" font-size="12" text-anchor="middle">
+    <text x="1459" y="454">5 Sheets • 30 SUMIFS</text>
+    <text x="1459" y="474">Pivot Table + PAR CF</text>
+  </g>
+
+  <!-- Regional Analysts (RLS) bar -->
+  <rect x="1168" y="510" width="384" height="72" rx="12" fill="#2E1065" stroke="#EC4899" stroke-width="2"/>
+  <text x="1360" y="536" text-anchor="middle" fill="#F9A8D4" font-size="14.5" font-weight="800">Regional Analysts (branch_analyst — No Shared Logins)</text>
+  <text x="1360" y="560" text-anchor="middle" fill="#FCE7F3" font-size="12.5">analyst_padma → Padma only (72 branches)  •  analyst_meghna → Meghna only</text>
+
+  <!-- ==================== OPERATIONS & PLATFORM ROW (y = 636..896) ==================== -->
+
+  <!-- ========== ZONE 5: ORCHESTRATION & AUDIT (CYAN/TEAL) ========== -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="636" width="460" height="252" rx="16" fill="#071E26" stroke="#22D3EE" stroke-width="2.5"/>
+    <rect x="28" y="636" width="460" height="42" rx="14" fill="url(#cyanGrad)"/>
+    <rect x="28" y="662" width="460" height="16" fill="url(#cyanGrad)"/>
+    <text x="258" y="663" text-anchor="middle" fill="#083344" font-size="15.5" font-weight="800">5. ETL ORCHESTRATION, CRON &amp; AUDIT LOG</text>
+  </g>
+
+  <rect x="48" y="696" width="204" height="172" rx="12" fill="#0C2D3A" stroke="#06B6D4" stroke-width="1.8"/>
+  <text x="150" y="723" text-anchor="middle" fill="#67E8F9" font-size="15" font-weight="800">etl-cron Container</text>
+  <g fill="#E0F2FE" font-size="12.5">
+    <text x="62" y="750">• Nightly 02:30 Asia/Dhaka</text>
+    <text x="62" y="773">• scripts/run_etl.sh + flock</text>
+    <text x="62" y="796">• Runs as etl_runner role</text>
+    <text x="62" y="819">• Out-of-band FAILED log</text>
+    <text x="62" y="844" fill="#67E8F9" font-weight="700">Idempotent &amp; Kill-Tested</text>
+  </g>
+
+  <rect x="266" y="696" width="202" height="172" rx="12" fill="#0C2D3A" stroke="#22D3EE" stroke-width="1.8"/>
+  <text x="367" y="723" text-anchor="middle" fill="#67E8F9" font-size="15" font-weight="800">etl.* Control Tables</text>
+  <g fill="#E0F2FE" font-size="12.5">
+    <text x="280" y="750">• etl.watermark (6 tables)</text>
+    <text x="280" y="773">• etl.run_log (rows &amp; ms)</text>
+    <text x="280" y="796">• etl.backup_log (SLA)</text>
+    <text x="280" y="819">• dq.check_result history</text>
+    <text x="280" y="844" fill="#A5F3FC" font-weight="700">Zero Partial Commits</text>
+  </g>
+
+  <!-- Connector Zone 5 -> Zone 1/2 -->
+  <line x1="258" y1="636" x2="258" y2="606" stroke="#22D3EE" stroke-width="3" stroke-dasharray="5,3" marker-end="url(#arrCyan)"/>
+
+  <!-- ========== ZONE 6: BACKUP, WAL & PITR (ROSE/CORAL) ========== -->
+  <g filter="url(#glowRose)">
+    <rect x="514" y="636" width="490" height="252" rx="16" fill="#240A14" stroke="#FB7185" stroke-width="2.5"/>
+    <rect x="514" y="636" width="490" height="42" rx="14" fill="url(#roseGrad)"/>
+    <rect x="514" y="662" width="490" height="16" fill="url(#roseGrad)"/>
+    <text x="759" y="663" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="800">6. BACKUP, WAL ARCHIVING &amp; PITR RECOVERY</text>
+  </g>
+
+  <rect x="534" y="696" width="218" height="172" rx="12" fill="#3B0D1E" stroke="#F43F5E" stroke-width="1.8"/>
+  <text x="643" y="723" text-anchor="middle" fill="#FDA4AF" font-size="15" font-weight="800">Logical &amp; Physical</text>
+  <g fill="#FFE4E6" font-size="12.5">
+    <text x="548" y="750">• pg_dump -Fc (157 MB, 39s)</text>
+    <text x="548" y="773">• Verified: pg_restore --list</text>
+    <text x="548" y="796">• 7-day retention + atomic tmp</text>
+    <text x="548" y="819">• pg_basebackup (389 MB, 64s)</text>
+    <text x="548" y="844" fill="#FDA4AF" font-weight="700">Restore Drill: 61.74s (0 diffs)</text>
+  </g>
+
+  <rect x="766" y="696" width="218" height="172" rx="12" fill="#3B0D1E" stroke="#FB7185" stroke-width="1.8"/>
+  <text x="875" y="723" text-anchor="middle" fill="#FDA4AF" font-size="15" font-weight="800">WAL Archive &amp; PITR</text>
+  <g fill="#FFE4E6" font-size="12.5">
+    <text x="780" y="750">• wal_level=replica + archive</text>
+    <text x="780" y="773">• Isolated PG 16 PITR drill</text>
+    <text x="780" y="796">• Recovered 100 deleted rows</text>
+    <text x="780" y="819">  to -1 min in 45.56 seconds</text>
+    <text x="780" y="844" fill="#FDE047" font-weight="700">NEVER delete WAL by hand!</text>
+  </g>
+
+  <!-- Connector Core -> Backup -->
+  <line x1="656" y1="602" x2="656" y2="632" stroke="#FB7185" stroke-width="3" marker-end="url(#arrRed)"/>
+
+  <!-- ========== ZONE 7: MONITORING, ALERTS & RUNBOOKS (VIVID ORANGE) ========== -->
+  <g filter="url(#glowOrange)">
+    <rect x="1030" y="636" width="542" height="252" rx="16" fill="#241206" stroke="#FB923C" stroke-width="2.5"/>
+    <rect x="1030" y="636" width="542" height="42" rx="14" fill="url(#orangeGrad)"/>
+    <rect x="1030" y="662" width="542" height="16" fill="url(#orangeGrad)"/>
+    <text x="1301" y="663" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="800">7. OBSERVABILITY, ALERTS &amp; INCIDENT RUNBOOKS</text>
+  </g>
+
+  <rect x="1050" y="696" width="160" height="172" rx="12" fill="#3D1C09" stroke="#F97316" stroke-width="1.8"/>
+  <text x="1130" y="723" text-anchor="middle" fill="#FDBA74" font-size="14.5" font-weight="800">Exporters</text>
+  <g fill="#FFEDD5" font-size="12">
+    <text x="1062" y="750">• pg_stat_statements</text>
+    <text x="1062" y="773">• postgres_exporter</text>
+    <text x="1062" y="794" fill="#FDBA74">  (dwh_monitor role)</text>
+    <text x="1062" y="819">• node_exporter</text>
+    <text x="1062" y="844" fill="#FDE68A" font-weight="700">Custom SLA Metrics</text>
+  </g>
+
+  <line x1="1210" y1="782" x2="1230" y2="782" stroke="#FB923C" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+
+  <rect x="1236" y="696" width="154" height="172" rx="12" fill="#3D1C09" stroke="#FB923C" stroke-width="1.8"/>
+  <text x="1313" y="723" text-anchor="middle" fill="#FDBA74" font-size="14.5" font-weight="800">Prometheus</text>
+  <text x="1313" y="741" text-anchor="middle" fill="#FB923C" font-size="11.5" font-weight="700">localhost:9090</text>
+  <g fill="#FFEDD5" font-size="12">
+    <text x="1248" y="768">• Disk &gt; 80% alert</text>
+    <text x="1248" y="791">• Backup &gt; 26h alert</text>
+    <text x="1248" y="814">• WAL archive fail</text>
+    <text x="1248" y="837">• ETL stale &gt; 26h</text>
+  </g>
+
+  <line x1="1390" y1="782" x2="1410" y2="782" stroke="#FB923C" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+
+  <rect x="1416" y="696" width="138" height="172" rx="12" fill="#3D1C09" stroke="#FBBF24" stroke-width="1.8"/>
+  <text x="1485" y="723" text-anchor="middle" fill="#FDE68A" font-size="14.5" font-weight="800">Grafana</text>
+  <text x="1485" y="741" text-anchor="middle" fill="#FBBF24" font-size="11.5" font-weight="700">localhost:3001</text>
+  <g fill="#FFEDD5" font-size="12">
+    <text x="1426" y="768">• 6 Ops Panels</text>
+    <text x="1426" y="791">• Connections</text>
+    <text x="1426" y="814">• Longest Query</text>
+    <text x="1426" y="839" fill="#86EFAC" font-weight="700">3 Tested Runbooks</text>
+  </g>
+
+  <!-- Connector Monitoring -> Core/Backup -->
+  <path d="M 1130 636 L 1130 618 L 730 618 L 730 606" fill="none" stroke="#FB923C" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arrOrange)"/>
+
+  <!-- ==================== COLOR LEGEND FOOTER BAR ==================== -->
+  <rect x="28" y="908" width="1544" height="48" rx="12" fill="#131C31" stroke="#334155" stroke-width="1.2"/>
+  <g font-size="13" font-weight="700" fill="#E2E8F0">
+    <rect x="52" y="924" width="16" height="16" rx="4" fill="#38BDF8"/>
+    <text x="76" y="937">Source &amp; Staging</text>
+
+    <rect x="228" y="924" width="16" height="16" rx="4" fill="#A78BFA"/>
+    <text x="252" y="937">Core Star Schema</text>
+
+    <rect x="412" y="924" width="16" height="16" rx="4" fill="#EC4899"/>
+    <text x="436" y="937">Security &amp; Native RLS</text>
+
+    <rect x="616" y="924" width="16" height="16" rx="4" fill="#FBBF24"/>
+    <text x="640" y="937">Data Quality Gate</text>
+
+    <rect x="798" y="924" width="16" height="16" rx="4" fill="#34D399"/>
+    <text x="822" y="937">Marts, Metabase &amp; Excel</text>
+
+    <rect x="1024" y="924" width="16" height="16" rx="4" fill="#22D3EE"/>
+    <text x="1048" y="937">Cron ETL &amp; Audit</text>
+
+    <rect x="1202" y="924" width="16" height="16" rx="4" fill="#FB7185"/>
+    <text x="1226" y="937">Backup &amp; PITR</text>
+
+    <rect x="1364" y="924" width="16" height="16" rx="4" fill="#FB923C"/>
+    <text x="1388" y="937">Prometheus &amp; Grafana</text>
+  </g>
+</svg>
