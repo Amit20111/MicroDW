@@ -98,7 +98,7 @@
           <mxGeometry x="18" y="58" width="388" height="132" as="geometry" />
         </mxCell>
 
-        <mxCell id="mb" value="&lt;b style=&quot;font-size:15px;color:#7DD3FC;&quot;&gt;Metabase BI&lt;/b&gt;&lt;br/&gt;&lt;b style=&quot;font-size:12px;color:#38BDF8;&quot;&gt;localhost:3000&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;&quot; color=&quot;#E2E8F0&quot;&gt;4 Tabs • 12 SQL Cards&lt;br/&gt;Region → Branch Drill&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F2D3D;strokeColor=#38BDF8;strokeWidth=2;" vertex="1" parent="z4">
+        <mxCell id="pbi" value="&lt;b style=&quot;font-size:15px;color:#FDE047;&quot;&gt;Power BI Desktop&lt;/b&gt;&lt;br/&gt;&lt;b style=&quot;font-size:12px;color:#F2C811;&quot;&gt;.pbip • 26 DAX&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;&quot; color=&quot;#FEF9C3&quot;&gt;4 Pages • Star Model&lt;br/&gt;Region → Branch + RLS&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2B2106;strokeColor=#F2C811;strokeWidth=2.5;" vertex="1" parent="z4">
           <mxGeometry x="18" y="242" width="186" height="110" as="geometry" />
         </mxCell>
 
@@ -110,7 +110,7 @@
           <mxGeometry x="18" y="370" width="388" height="72" as="geometry" />
         </mxCell>
 
-        <mxCell id="e_mart_mb" value="report_reader" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34D399;strokeWidth=2.5;fontColor=#D1FAE5;fontStyle=1;fontSize=11;labelBackgroundColor=#064E3B;labelBorderColor=#34D399;" edge="1" parent="z4" source="mart" target="mb">
+        <mxCell id="e_mart_pbi" value="report_reader" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34D399;strokeWidth=2.5;fontColor=#D1FAE5;fontStyle=1;fontSize=11;labelBackgroundColor=#064E3B;labelBorderColor=#34D399;" edge="1" parent="z4" source="mart" target="pbi">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_mart_xl" value="report_reader" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34D399;strokeWidth=2.5;fontColor=#D1FAE5;fontStyle=1;fontSize=11;labelBackgroundColor=#064E3B;labelBorderColor=#34D399;" edge="1" parent="z4" source="mart" target="xl">
@@ -190,7 +190,7 @@
         </mxCell>
 
         <!-- ==================== FOOTER LEGEND BAR ==================== -->
-        <mxCell id="legend" value="&lt;span style=&quot;color:#38BDF8;&quot;&gt;■&lt;/span&gt; Source &amp;amp; Staging   &lt;span style=&quot;color:#A78BFA;&quot;&gt;■&lt;/span&gt; Core Star Schema   &lt;span style=&quot;color:#EC4899;&quot;&gt;■&lt;/span&gt; Security &amp;amp; Native RLS   &lt;span style=&quot;color:#FBBF24;&quot;&gt;■&lt;/span&gt; Data Quality Gate   &lt;span style=&quot;color:#34D399;&quot;&gt;■&lt;/span&gt; Marts, Metabase &amp;amp; Excel   &lt;span style=&quot;color:#22D3EE;&quot;&gt;■&lt;/span&gt; Cron ETL &amp;amp; Audit   &lt;span style=&quot;color:#FB7185;&quot;&gt;■&lt;/span&gt; Backup &amp;amp; PITR   &lt;span style=&quot;color:#FB923C;&quot;&gt;■&lt;/span&gt; Prometheus &amp;amp; Grafana" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131C31;strokeColor=#334155;strokeWidth=1.5;fontColor=#E2E8F0;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="legend" value="&lt;span style=&quot;color:#38BDF8;&quot;&gt;■&lt;/span&gt; Source &amp;amp; Staging   &lt;span style=&quot;color:#A78BFA;&quot;&gt;■&lt;/span&gt; Core Star Schema   &lt;span style=&quot;color:#EC4899;&quot;&gt;■&lt;/span&gt; Security &amp;amp; Native RLS   &lt;span style=&quot;color:#FBBF24;&quot;&gt;■&lt;/span&gt; Data Quality Gate   &lt;span style=&quot;color:#34D399;&quot;&gt;■&lt;/span&gt; Marts, Power BI &amp;amp; Excel   &lt;span style=&quot;color:#22D3EE;&quot;&gt;■&lt;/span&gt; Cron ETL &amp;amp; Audit   &lt;span style=&quot;color:#FB7185;&quot;&gt;■&lt;/span&gt; Backup &amp;amp; PITR   &lt;span style=&quot;color:#FB923C;&quot;&gt;■&lt;/span&gt; Prometheus &amp;amp; Grafana" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131C31;strokeColor=#334155;strokeWidth=1.5;fontColor=#E2E8F0;fontStyle=1;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="28" y="908" width="1544" height="46" as="geometry" />
         </mxCell>
       </root>

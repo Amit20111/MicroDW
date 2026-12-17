@@ -1,0 +1,177 @@
+-- =====================================================================
+-- MicroDW Power BI — Complete DAX Measure Library
+-- Model tables: dim_date, dim_branch, dim_product, v_dim_member_masked,
+--               mart_par_by_branch, mart_collection_rate, mart_portfolio_summary
+-- All ratios divide summed numerators by summed denominators (NEVER AVERAGE %).
+-- All snapshot balances filter to Latest Snapshot Date (SEMI-ADDITIVE).
+-- =====================================================================
+
+-- ---------------------------------------------------------------------
+-- 01 Portfolio & Risk (Semi-Additive Snapshot Pattern)
+-- ---------------------------------------------------------------------
+Latest Snapshot Date =
+MAX ( 'mart_par_by_branch'[snapshot_date] )
+
+Active Portfolio (BDT) =
+VAR MaxDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( 'mart_par_by_branch'[principal_outstanding] ),
+        'mart_par_by_branch'[snapshot_date] = MaxDate
+    )
+
+Active Loans =
+VAR MaxDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( 'mart_par_by_branch'[active_loans] ),
+        'mart_par_by_branch'[snapshot_date] = MaxDate
+    )
+
+PAR1 Principal =
+VAR MaxDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( 'mart_par_by_branch'[par1_principal] ),
+        'mart_par_by_branch'[snapshot_date] = MaxDate
+    )
+
+PAR30 Principal =
+VAR MaxDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( 'mart_par_by_branch'[par30_principal] ),
+        'mart_par_by_branch'[snapshot_date] = MaxDate
+    )
+
+PAR90 Principal =
+VAR MaxDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( 'mart_par_by_branch'[par90_principal] ),
+        'mart_par_by_branch'[snapshot_date] = MaxDate
+    )
+
+PAR1 % =
+DIVIDE ( [PAR1 Principal], [Active Portfolio (BDT)], 0 )
+
+PAR30 % =
+DIVIDE ( [PAR30 Principal], [Active Portfolio (BDT)], 0 )
+
+PAR90 % =
+DIVIDE ( [PAR90 Principal], [Active Portfolio (BDT)], 0 )
+
+-- ---------------------------------------------------------------------
+-- 02 Overdue Buckets (Latest Snapshot)
+-- ---------------------------------------------------------------------
+DPD Current (BDT) =
+VAR MaxDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( 'mart_par_by_branch'[current_principal] ),
+        'mart_par_by_branch'[snapshot_date] = MaxDate
+    )
+
+DPD 1-30 (BDT) =
+VAR MaxDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( 'mart_par_by_branch'[dpd_1_30_principal] ),
+        'mart_par_by_branch'[snapshot_date] = MaxDate
+    )
+
+DPD 31-60 (BDT) =
+VAR MaxDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( 'mart_par_by_branch'[dpd_31_60_principal] ),
+        'mart_par_by_branch'[snapshot_date] = MaxDate
+    )
+
+DPD 61-90 (BDT) =
+VAR MaxDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( 'mart_par_by_branch'[dpd_61_90_principal] ),
+        'mart_par_by_branch'[snapshot_date] = MaxDate
+    )
+
+DPD 90+ (BDT) =
+VAR MaxDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( 'mart_par_by_branch'[dpd_90_plus_principal] ),
+        'mart_par_by_branch'[snapshot_date] = MaxDate
+    )
+
+-- ---------------------------------------------------------------------
+-- 03 Collections (Capped per instalment via mart.collection_rate)
+-- ---------------------------------------------------------------------
+Total Due (BDT) =
+SUM ( 'mart_collection_rate'[due_amount] )
+
+Collected Capped (BDT) =
+SUM ( 'mart_collection_rate'[collected_capped] )
+
+Collection Rate % =
+DIVIDE ( [Collected Capped (BDT)], [Total Due (BDT)], 0 )
+
+On-Time Rate % =
+DIVIDE (
+    SUM ( 'mart_collection_rate'[on_time_collected_capped] ),
+    [Total Due (BDT)],
+    0
+)
+
+-- ---------------------------------------------------------------------
+-- 04 Disbursements, Members & Savings
+-- ---------------------------------------------------------------------
+Principal Disbursed (BDT) =
+SUM ( 'mart_portfolio_summary'[principal_disbursed] )
+
+Loans Disbursed =
+SUM ( 'mart_portfolio_summary'[loans_disbursed] )
+
+Dropout Rate % =
+DIVIDE (
+    SUM ( 'mart_portfolio_summary'[dropped_members] ),
+    AVERAGEX (
+        'mart_portfolio_summary',
+        ( 'mart_portfolio_summary'[active_members_start] + 'mart_portfolio_summary'[active_members_end] ) / 2
+    ),
+    0
+)
+
+Net Savings Flow (BDT) =
+SUM ( 'mart_portfolio_summary'[net_savings_flow] )
+
+-- ---------------------------------------------------------------------
+-- 05 Alerts & Time-Intelligence Deltas
+-- ---------------------------------------------------------------------
+PAR30 % 7d Ago =
+VAR TargetDate = [Latest Snapshot Date] - 7
+RETURN
+    CALCULATE (
+        [PAR30 %],
+        REMOVEFILTERS ( 'dim_date' ),
+        'dim_date'[full_date] = TargetDate
+    )
+
+PAR30 WoW (bps) =
+( [PAR30 %] - [PAR30 % 7d Ago] ) * 10000
+
+PAR30 Alert Flag =
+IF ( [PAR30 %] > 0.10, "ABOVE 10% THRESHOLD", "OK" )
+
+Branches Above 10% PAR30 =
+VAR MaxDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        COUNTROWS (
+            FILTER (
+                'mart_par_by_branch',
+                'mart_par_by_branch'[snapshot_date] = MaxDate
+                    && 'mart_par_by_branch'[par30_pct] > 10
+            )
+        )
+    )

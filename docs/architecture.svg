@@ -113,7 +113,7 @@
     <rect x="1448" y="42" width="106" height="32" rx="16" fill="#7C2D12" stroke="#FB923C" stroke-width="1.5"/>
     <text x="1501" y="63" fill="#FFEDD5">PITR 45.6s</text>
 
-    <text x="1290" y="99" fill="#64748B" font-size="12" font-weight="600">100% Synthetic Data  •  7 Docker Compose Services</text>
+    <text x="1290" y="99" fill="#64748B" font-size="12" font-weight="600">100% Synthetic Data  •  6 Docker Services + Power BI Desktop</text>
   </g>
 
   <!-- ==================== MAIN PIPELINE ROW (y = 140..610) ==================== -->
@@ -280,13 +280,13 @@
   <rect x="1282" y="346" width="156" height="22" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
   <text x="1360" y="361" text-anchor="middle" fill="#D1FAE5" font-size="11.5" font-weight="700">report_reader (RO)</text>
 
-  <!-- Metabase card -->
-  <rect x="1168" y="386" width="186" height="110" rx="12" fill="#0F2D3D" stroke="#38BDF8" stroke-width="2"/>
-  <text x="1261" y="412" text-anchor="middle" fill="#7DD3FC" font-size="15.5" font-weight="800">Metabase BI</text>
-  <text x="1261" y="432" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="700">localhost:3000</text>
-  <g fill="#E2E8F0" font-size="12" text-anchor="middle">
-    <text x="1261" y="454">4 Tabs • 12 SQL Cards</text>
-    <text x="1261" y="474">Region → Branch Drill</text>
+  <!-- Power BI Desktop card -->
+  <rect x="1168" y="386" width="186" height="110" rx="12" fill="#2B2106" stroke="#F2C811" stroke-width="2.2"/>
+  <text x="1261" y="412" text-anchor="middle" fill="#FDE047" font-size="15.5" font-weight="800">Power BI Desktop</text>
+  <text x="1261" y="432" text-anchor="middle" fill="#F2C811" font-size="12" font-weight="700">.pbip • 26 DAX</text>
+  <g fill="#FEF9C3" font-size="12" text-anchor="middle">
+    <text x="1261" y="454">4 Pages • Star Model</text>
+    <text x="1261" y="474">Region → Branch + RLS</text>
   </g>
 
   <!-- Excel MIS Pack card -->
@@ -428,7 +428,7 @@
     <text x="640" y="937">Data Quality Gate</text>
 
     <rect x="798" y="924" width="16" height="16" rx="4" fill="#34D399"/>
-    <text x="822" y="937">Marts, Metabase &amp; Excel</text>
+    <text x="822" y="937">Marts, Power BI &amp; Excel</text>
 
     <rect x="1024" y="924" width="16" height="16" rx="4" fill="#22D3EE"/>
     <text x="1048" y="937">Cron ETL &amp; Audit</text>

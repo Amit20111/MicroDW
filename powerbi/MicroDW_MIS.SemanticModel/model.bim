@@ -1,0 +1,1166 @@
+{
+  "name": "MicroDW_MIS",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "dim_date",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "full_date",
+            "dataType": "dateTime",
+            "sourceColumn": "full_date",
+            "summarizeBy": "none",
+            "isKey": true,
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none",
+            "sortByColumn": "month"
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "iso_week",
+            "dataType": "int64",
+            "sourceColumn": "iso_week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_of_month",
+            "dataType": "int64",
+            "sourceColumn": "day_of_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "summarizeBy": "none",
+            "sortByColumn": "day_of_week"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "boolean",
+            "sourceColumn": "is_weekend",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fiscal_year",
+            "dataType": "string",
+            "sourceColumn": "fiscal_year",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "core_dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5433\", \"microdw\", [CreateNavigationProperties=false]),",
+                "    Data = Source{[Schema=\"core\", Item=\"dim_date\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_branch",
+        "columns": [
+          {
+            "name": "branch_key",
+            "dataType": "int64",
+            "sourceColumn": "branch_key",
+            "summarizeBy": "none",
+            "isKey": true
+          },
+          {
+            "name": "branch_id",
+            "dataType": "int64",
+            "sourceColumn": "branch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "branch_code",
+            "dataType": "string",
+            "sourceColumn": "branch_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "branch_name",
+            "dataType": "string",
+            "sourceColumn": "branch_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "area_name",
+            "dataType": "string",
+            "sourceColumn": "area_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_name",
+            "dataType": "string",
+            "sourceColumn": "region_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "opened_date",
+            "dataType": "dateTime",
+            "sourceColumn": "opened_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "valid_from",
+            "dataType": "dateTime",
+            "sourceColumn": "valid_from",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "valid_to",
+            "dataType": "dateTime",
+            "sourceColumn": "valid_to",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "is_current",
+            "dataType": "boolean",
+            "sourceColumn": "is_current",
+            "summarizeBy": "none"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Region Hierarchy",
+            "levels": [
+              {
+                "name": "Region",
+                "ordinal": 0,
+                "column": "region_name"
+              },
+              {
+                "name": "Area",
+                "ordinal": 1,
+                "column": "area_name"
+              },
+              {
+                "name": "Branch",
+                "ordinal": 2,
+                "column": "branch_name"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "core_dim_branch",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5433\", \"microdw\", [CreateNavigationProperties=false]),",
+                "    Data = Source{[Schema=\"core\", Item=\"dim_branch\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_product",
+        "columns": [
+          {
+            "name": "product_key",
+            "dataType": "int64",
+            "sourceColumn": "product_key",
+            "summarizeBy": "none",
+            "isKey": true
+          },
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_code",
+            "dataType": "string",
+            "sourceColumn": "product_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "interest_rate_flat",
+            "dataType": "double",
+            "sourceColumn": "interest_rate_flat",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "core_dim_product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5433\", \"microdw\", [CreateNavigationProperties=false]),",
+                "    Data = Source{[Schema=\"core\", Item=\"dim_product\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_dim_member_masked",
+        "columns": [
+          {
+            "name": "member_key",
+            "dataType": "int64",
+            "sourceColumn": "member_key",
+            "summarizeBy": "none",
+            "isKey": true
+          },
+          {
+            "name": "member_id",
+            "dataType": "int64",
+            "sourceColumn": "member_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "member_code",
+            "dataType": "string",
+            "sourceColumn": "member_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "full_name_masked",
+            "dataType": "string",
+            "sourceColumn": "full_name_masked",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "national_id_masked",
+            "dataType": "string",
+            "sourceColumn": "national_id_masked",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "phone_masked",
+            "dataType": "string",
+            "sourceColumn": "phone_masked",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gender",
+            "dataType": "string",
+            "sourceColumn": "gender",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "birth_year",
+            "dataType": "int64",
+            "sourceColumn": "birth_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "branch_id",
+            "dataType": "int64",
+            "sourceColumn": "branch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "join_date",
+            "dataType": "dateTime",
+            "sourceColumn": "join_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dropout_date",
+            "dataType": "dateTime",
+            "sourceColumn": "dropout_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "is_current",
+            "dataType": "boolean",
+            "sourceColumn": "is_current",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "core_v_dim_member_masked",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5433\", \"microdw\", [CreateNavigationProperties=false]),",
+                "    Data = Source{[Schema=\"core\", Item=\"v_dim_member_masked\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "mart_par_by_branch",
+        "columns": [
+          {
+            "name": "snapshot_date",
+            "dataType": "dateTime",
+            "sourceColumn": "snapshot_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "branch_key",
+            "dataType": "int64",
+            "sourceColumn": "branch_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "branch_id",
+            "dataType": "int64",
+            "sourceColumn": "branch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "branch_code",
+            "dataType": "string",
+            "sourceColumn": "branch_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "branch_name",
+            "dataType": "string",
+            "sourceColumn": "branch_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "area_name",
+            "dataType": "string",
+            "sourceColumn": "area_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_name",
+            "dataType": "string",
+            "sourceColumn": "region_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "active_loans",
+            "dataType": "int64",
+            "sourceColumn": "active_loans",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "negative_balance_loans",
+            "dataType": "int64",
+            "sourceColumn": "negative_balance_loans",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "principal_outstanding",
+            "dataType": "double",
+            "sourceColumn": "principal_outstanding",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "total_outstanding",
+            "dataType": "double",
+            "sourceColumn": "total_outstanding",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "overdue_amount",
+            "dataType": "double",
+            "sourceColumn": "overdue_amount",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "current_principal",
+            "dataType": "double",
+            "sourceColumn": "current_principal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "dpd_1_30_principal",
+            "dataType": "double",
+            "sourceColumn": "dpd_1_30_principal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "dpd_31_60_principal",
+            "dataType": "double",
+            "sourceColumn": "dpd_31_60_principal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "dpd_61_90_principal",
+            "dataType": "double",
+            "sourceColumn": "dpd_61_90_principal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "dpd_90_plus_principal",
+            "dataType": "double",
+            "sourceColumn": "dpd_90_plus_principal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "par1_principal",
+            "dataType": "double",
+            "sourceColumn": "par1_principal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "par30_principal",
+            "dataType": "double",
+            "sourceColumn": "par30_principal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "par60_principal",
+            "dataType": "double",
+            "sourceColumn": "par60_principal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "par90_principal",
+            "dataType": "double",
+            "sourceColumn": "par90_principal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "par1_pct",
+            "dataType": "double",
+            "sourceColumn": "par1_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "par30_pct",
+            "dataType": "double",
+            "sourceColumn": "par30_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "par60_pct",
+            "dataType": "double",
+            "sourceColumn": "par60_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "par90_pct",
+            "dataType": "double",
+            "sourceColumn": "par90_pct",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "mart_par_by_branch",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5433\", \"microdw\", [CreateNavigationProperties=false]),",
+                "    Data = Source{[Schema=\"mart\", Item=\"par_by_branch\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "mart_collection_rate",
+        "columns": [
+          {
+            "name": "month_start",
+            "dataType": "dateTime",
+            "sourceColumn": "month_start",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "branch_key",
+            "dataType": "int64",
+            "sourceColumn": "branch_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "branch_id",
+            "dataType": "int64",
+            "sourceColumn": "branch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "branch_code",
+            "dataType": "string",
+            "sourceColumn": "branch_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "branch_name",
+            "dataType": "string",
+            "sourceColumn": "branch_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "area_name",
+            "dataType": "string",
+            "sourceColumn": "area_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_name",
+            "dataType": "string",
+            "sourceColumn": "region_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "instalments_due",
+            "dataType": "int64",
+            "sourceColumn": "instalments_due",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "instalments_paid",
+            "dataType": "int64",
+            "sourceColumn": "instalments_paid",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "instalments_on_time",
+            "dataType": "int64",
+            "sourceColumn": "instalments_on_time",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "due_amount",
+            "dataType": "double",
+            "sourceColumn": "due_amount",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "collected_capped",
+            "dataType": "double",
+            "sourceColumn": "collected_capped",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "raw_paid_amount",
+            "dataType": "double",
+            "sourceColumn": "raw_paid_amount",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "on_time_collected_capped",
+            "dataType": "double",
+            "sourceColumn": "on_time_collected_capped",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "collection_rate_pct",
+            "dataType": "double",
+            "sourceColumn": "collection_rate_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "on_time_rate_pct",
+            "dataType": "double",
+            "sourceColumn": "on_time_rate_pct",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "mart_collection_rate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5433\", \"microdw\", [CreateNavigationProperties=false]),",
+                "    Data = Source{[Schema=\"mart\", Item=\"collection_rate\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "mart_portfolio_summary",
+        "columns": [
+          {
+            "name": "month_start",
+            "dataType": "dateTime",
+            "sourceColumn": "month_start",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "loans_disbursed",
+            "dataType": "int64",
+            "sourceColumn": "loans_disbursed",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "principal_disbursed",
+            "dataType": "double",
+            "sourceColumn": "principal_disbursed",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "total_repayable_disbursed",
+            "dataType": "double",
+            "sourceColumn": "total_repayable_disbursed",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "avg_loan_size",
+            "dataType": "double",
+            "sourceColumn": "avg_loan_size",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "instalments_due",
+            "dataType": "int64",
+            "sourceColumn": "instalments_due",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "due_amount",
+            "dataType": "double",
+            "sourceColumn": "due_amount",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "collected_capped",
+            "dataType": "double",
+            "sourceColumn": "collected_capped",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "collection_rate_pct",
+            "dataType": "double",
+            "sourceColumn": "collection_rate_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "on_time_rate_pct",
+            "dataType": "double",
+            "sourceColumn": "on_time_rate_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "active_members_start",
+            "dataType": "int64",
+            "sourceColumn": "active_members_start",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "active_members_end",
+            "dataType": "int64",
+            "sourceColumn": "active_members_end",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "new_members",
+            "dataType": "int64",
+            "sourceColumn": "new_members",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "dropped_members",
+            "dataType": "int64",
+            "sourceColumn": "dropped_members",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "dropout_rate_pct",
+            "dataType": "double",
+            "sourceColumn": "dropout_rate_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "savings_deposits",
+            "dataType": "double",
+            "sourceColumn": "savings_deposits",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "savings_withdrawals",
+            "dataType": "double",
+            "sourceColumn": "savings_withdrawals",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "net_savings_flow",
+            "dataType": "double",
+            "sourceColumn": "net_savings_flow",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "snapshot_date",
+            "dataType": "dateTime",
+            "sourceColumn": "snapshot_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "active_loans",
+            "dataType": "int64",
+            "sourceColumn": "active_loans",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "principal_outstanding",
+            "dataType": "double",
+            "sourceColumn": "principal_outstanding",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "par30_principal",
+            "dataType": "double",
+            "sourceColumn": "par30_principal",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "par30_pct",
+            "dataType": "double",
+            "sourceColumn": "par30_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dpd_1_30_principal",
+            "dataType": "double",
+            "sourceColumn": "dpd_1_30_principal",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "dpd_31_60_principal",
+            "dataType": "double",
+            "sourceColumn": "dpd_31_60_principal",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "dpd_61_90_principal",
+            "dataType": "double",
+            "sourceColumn": "dpd_61_90_principal",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "dpd_90_plus_principal",
+            "dataType": "double",
+            "sourceColumn": "dpd_90_plus_principal",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "mart_portfolio_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5433\", \"microdw\", [CreateNavigationProperties=false]),",
+                "    Data = Source{[Schema=\"mart\", Item=\"portfolio_summary\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "Placeholder",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "[Placeholder]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Placeholder\", INTEGER, {{1}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Latest Snapshot Date",
+            "expression": "MAX('mart_par_by_branch'[snapshot_date])",
+            "formatString": "yyyy-mm-dd",
+            "displayFolder": "01 Portfolio & Risk"
+          },
+          {
+            "name": "Active Portfolio (BDT)",
+            "expression": "VAR MaxDate = [Latest Snapshot Date] RETURN CALCULATE(SUM('mart_par_by_branch'[principal_outstanding]), 'mart_par_by_branch'[snapshot_date] = MaxDate)",
+            "formatString": "#,##0.00",
+            "displayFolder": "01 Portfolio & Risk"
+          },
+          {
+            "name": "Active Loans",
+            "expression": "VAR MaxDate = [Latest Snapshot Date] RETURN CALCULATE(SUM('mart_par_by_branch'[active_loans]), 'mart_par_by_branch'[snapshot_date] = MaxDate)",
+            "formatString": "#,##0",
+            "displayFolder": "01 Portfolio & Risk"
+          },
+          {
+            "name": "PAR1 Principal",
+            "expression": "VAR MaxDate = [Latest Snapshot Date] RETURN CALCULATE(SUM('mart_par_by_branch'[par1_principal]), 'mart_par_by_branch'[snapshot_date] = MaxDate)",
+            "formatString": "#,##0.00",
+            "displayFolder": "01 Portfolio & Risk"
+          },
+          {
+            "name": "PAR30 Principal",
+            "expression": "VAR MaxDate = [Latest Snapshot Date] RETURN CALCULATE(SUM('mart_par_by_branch'[par30_principal]), 'mart_par_by_branch'[snapshot_date] = MaxDate)",
+            "formatString": "#,##0.00",
+            "displayFolder": "01 Portfolio & Risk"
+          },
+          {
+            "name": "PAR90 Principal",
+            "expression": "VAR MaxDate = [Latest Snapshot Date] RETURN CALCULATE(SUM('mart_par_by_branch'[par90_principal]), 'mart_par_by_branch'[snapshot_date] = MaxDate)",
+            "formatString": "#,##0.00",
+            "displayFolder": "01 Portfolio & Risk"
+          },
+          {
+            "name": "PAR1 %",
+            "expression": "DIVIDE([PAR1 Principal], [Active Portfolio (BDT)], 0)",
+            "formatString": "0.00%",
+            "displayFolder": "01 Portfolio & Risk"
+          },
+          {
+            "name": "PAR30 %",
+            "expression": "DIVIDE([PAR30 Principal], [Active Portfolio (BDT)], 0)",
+            "formatString": "0.00%",
+            "displayFolder": "01 Portfolio & Risk"
+          },
+          {
+            "name": "PAR90 %",
+            "expression": "DIVIDE([PAR90 Principal], [Active Portfolio (BDT)], 0)",
+            "formatString": "0.00%",
+            "displayFolder": "01 Portfolio & Risk"
+          },
+          {
+            "name": "DPD Current (BDT)",
+            "expression": "VAR MaxDate = [Latest Snapshot Date] RETURN CALCULATE(SUM('mart_par_by_branch'[current_principal]), 'mart_par_by_branch'[snapshot_date] = MaxDate)",
+            "formatString": "#,##0.00",
+            "displayFolder": "02 Overdue Buckets"
+          },
+          {
+            "name": "DPD 1-30 (BDT)",
+            "expression": "VAR MaxDate = [Latest Snapshot Date] RETURN CALCULATE(SUM('mart_par_by_branch'[dpd_1_30_principal]), 'mart_par_by_branch'[snapshot_date] = MaxDate)",
+            "formatString": "#,##0.00",
+            "displayFolder": "02 Overdue Buckets"
+          },
+          {
+            "name": "DPD 31-60 (BDT)",
+            "expression": "VAR MaxDate = [Latest Snapshot Date] RETURN CALCULATE(SUM('mart_par_by_branch'[dpd_31_60_principal]), 'mart_par_by_branch'[snapshot_date] = MaxDate)",
+            "formatString": "#,##0.00",
+            "displayFolder": "02 Overdue Buckets"
+          },
+          {
+            "name": "DPD 61-90 (BDT)",
+            "expression": "VAR MaxDate = [Latest Snapshot Date] RETURN CALCULATE(SUM('mart_par_by_branch'[dpd_61_90_principal]), 'mart_par_by_branch'[snapshot_date] = MaxDate)",
+            "formatString": "#,##0.00",
+            "displayFolder": "02 Overdue Buckets"
+          },
+          {
+            "name": "DPD 90+ (BDT)",
+            "expression": "VAR MaxDate = [Latest Snapshot Date] RETURN CALCULATE(SUM('mart_par_by_branch'[dpd_90_plus_principal]), 'mart_par_by_branch'[snapshot_date] = MaxDate)",
+            "formatString": "#,##0.00",
+            "displayFolder": "02 Overdue Buckets"
+          },
+          {
+            "name": "Total Due (BDT)",
+            "expression": "SUM('mart_collection_rate'[due_amount])",
+            "formatString": "#,##0.00",
+            "displayFolder": "03 Collections"
+          },
+          {
+            "name": "Collected Capped (BDT)",
+            "expression": "SUM('mart_collection_rate'[collected_capped])",
+            "formatString": "#,##0.00",
+            "displayFolder": "03 Collections"
+          },
+          {
+            "name": "Collection Rate %",
+            "expression": "DIVIDE([Collected Capped (BDT)], [Total Due (BDT)], 0)",
+            "formatString": "0.00%",
+            "displayFolder": "03 Collections"
+          },
+          {
+            "name": "On-Time Rate %",
+            "expression": "DIVIDE(SUM('mart_collection_rate'[on_time_collected_capped]), [Total Due (BDT)], 0)",
+            "formatString": "0.00%",
+            "displayFolder": "03 Collections"
+          },
+          {
+            "name": "Principal Disbursed (BDT)",
+            "expression": "SUM('mart_portfolio_summary'[principal_disbursed])",
+            "formatString": "#,##0.00",
+            "displayFolder": "04 Disbursements & Members"
+          },
+          {
+            "name": "Loans Disbursed",
+            "expression": "SUM('mart_portfolio_summary'[loans_disbursed])",
+            "formatString": "#,##0",
+            "displayFolder": "04 Disbursements & Members"
+          },
+          {
+            "name": "Dropout Rate %",
+            "expression": "DIVIDE(SUM('mart_portfolio_summary'[dropped_members]), AVERAGEX('mart_portfolio_summary', ('mart_portfolio_summary'[active_members_start] + 'mart_portfolio_summary'[active_members_end]) / 2), 0)",
+            "formatString": "0.00%",
+            "displayFolder": "04 Disbursements & Members"
+          },
+          {
+            "name": "Net Savings Flow (BDT)",
+            "expression": "SUM('mart_portfolio_summary'[net_savings_flow])",
+            "formatString": "#,##0.00",
+            "displayFolder": "04 Disbursements & Members"
+          },
+          {
+            "name": "PAR30 % 7d Ago",
+            "expression": "VAR TargetDate = [Latest Snapshot Date] - 7 RETURN CALCULATE([PAR30 %], REMOVEFILTERS('dim_date'), 'dim_date'[full_date] = TargetDate)",
+            "formatString": "0.00%",
+            "displayFolder": "05 Alerts & Deltas"
+          },
+          {
+            "name": "PAR30 WoW (bps)",
+            "expression": "([PAR30 %] - [PAR30 % 7d Ago]) * 10000",
+            "formatString": "+#,##0.0;-#,##0.0;0.0",
+            "displayFolder": "05 Alerts & Deltas"
+          },
+          {
+            "name": "PAR30 Alert Flag",
+            "expression": "IF([PAR30 %] > 0.10, \"ABOVE 10% THRESHOLD\", \"OK\")",
+            "formatString": "@",
+            "displayFolder": "05 Alerts & Deltas"
+          },
+          {
+            "name": "Branches Above 10% PAR30",
+            "expression": "VAR MaxDate = [Latest Snapshot Date] RETURN CALCULATE(COUNTROWS(FILTER('mart_par_by_branch', 'mart_par_by_branch'[snapshot_date] = MaxDate && 'mart_par_by_branch'[par30_pct] > 10)))",
+            "formatString": "#,##0",
+            "displayFolder": "05 Alerts & Deltas"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel_par_date",
+        "fromTable": "mart_par_by_branch",
+        "fromColumn": "snapshot_date",
+        "toTable": "dim_date",
+        "toColumn": "full_date"
+      },
+      {
+        "name": "rel_coll_date",
+        "fromTable": "mart_collection_rate",
+        "fromColumn": "month_start",
+        "toTable": "dim_date",
+        "toColumn": "full_date"
+      },
+      {
+        "name": "rel_port_date",
+        "fromTable": "mart_portfolio_summary",
+        "fromColumn": "month_start",
+        "toTable": "dim_date",
+        "toColumn": "full_date"
+      },
+      {
+        "name": "rel_par_branch",
+        "fromTable": "mart_par_by_branch",
+        "fromColumn": "branch_key",
+        "toTable": "dim_branch",
+        "toColumn": "branch_key"
+      },
+      {
+        "name": "rel_coll_branch",
+        "fromTable": "mart_collection_rate",
+        "fromColumn": "branch_key",
+        "toTable": "dim_branch",
+        "toColumn": "branch_key"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Padma_Analyst",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_branch",
+            "filterExpression": "[region_name] = \"Padma\""
+          }
+        ]
+      },
+      {
+        "name": "Meghna_Analyst",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_branch",
+            "filterExpression": "[region_name] = \"Meghna\""
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"dim_date\", \"dim_branch\", \"dim_product\", \"v_dim_member_masked\", \"mart_par_by_branch\", \"mart_collection_rate\", \"mart_portfolio_summary\"]"
+      }
+    ]
+  }
+}

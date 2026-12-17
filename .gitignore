@@ -5,3 +5,6 @@ logs/
 __pycache__/
 .venv/
 .vscode/
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+*.abf
