@@ -1,4 +1,5 @@
-# Shell scripts and SQL run inside Linux containers: force LF so bash does not choke on \r
-*.sh  text eol=lf
-*.sql text eol=lf
-*.conf text eol=lf
+# Shell scripts, SQL and cron files run inside Linux containers: force LF so bash/cron do not choke on \r
+*.sh    text eol=lf
+*.sql   text eol=lf
+*.conf  text eol=lf
+crontab text eol=lf

@@ -33,11 +33,29 @@ services:
       - ./sql:/microdw/sql:ro
       - ./scripts:/microdw/scripts:ro
       - ./docs:/microdw/docs                 # build scripts write row counts here
+      - ./tests:/microdw/tests:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 20
+    restart: unless-stopped
+
+  # Nightly ETL scheduler (cron). Logs go to ./logs/etl.log on the host.
+  etl-cron:
+    build: ./docker/etl-cron
+    container_name: microdw-etl-cron
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    volumes:
+      - ./scripts:/microdw/scripts:ro
+      - ./logs:/var/log/microdw
     restart: unless-stopped
 
 volumes:

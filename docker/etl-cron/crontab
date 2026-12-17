@@ -1,0 +1,5 @@
+# MicroDW nightly ETL. Container clock is UTC: 20:30 UTC = 02:30 Asia/Dhaka.
+# cron starts jobs with an almost empty environment, so connection
+# settings are sourced from /etc/microdw.env (written by the entrypoint).
+# m  h  dom mon dow user command
+30 20 * * * root . /etc/microdw.env && bash /microdw/scripts/run_etl.sh >> /var/log/microdw/etl.log 2>&1
