@@ -1,0 +1,44 @@
+# MicroDW - PostgreSQL 16 data warehouse (synthetic microfinance data)
+# Start:   docker compose up -d
+# Build:   docker compose exec db bash /microdw/scripts/build_m1.sh
+services:
+  db:
+    image: postgres:16
+    container_name: microdw-db
+    env_file: .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      REPAY_TARGET: ${REPAY_TARGET:-3000000}
+    ports:
+      - "${PG_PORT:-5432}:5432"
+    # /dev/shm default (64MB) is too small for parallel hash joins on millions of rows
+    shm_size: 1g
+    # Moderate settings for a laptop; documented in docs/design_notes_m1.md
+    command:
+      - postgres
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - work_mem=64MB
+      - -c
+      - maintenance_work_mem=512MB
+      - -c
+      - max_wal_size=4GB
+      - -c
+      - effective_cache_size=2GB
+    volumes:
+      - pgdata:/var/lib/postgresql/data      # named volume = data survives container rebuilds
+      - ./sql:/microdw/sql:ro
+      - ./scripts:/microdw/scripts:ro
+      - ./docs:/microdw/docs                 # build scripts write row counts here
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  pgdata:

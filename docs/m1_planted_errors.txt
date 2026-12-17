@@ -1,0 +1,60 @@
+﻿# MicroDW M1 planted-error verification  (generated 2026-12-17T09:07:39Z)
+== Planted errors in src ==
+                    check_name                     | found | expected 
+---------------------------------------------------+-------+----------
+ null phone numbers                                |   500 |      500
+ negative loan balances                            |    50 |       50
+ duplicate national IDs (NIDs shared by >1 member) |   200 |      200
+(3 rows)
+
+== Same errors carried into core (warehouse loads data as-is; DQ in M2 flags it) ==
+                 check_name                  | found 
+---------------------------------------------+-------
+ core dup NIDs (current versions)            |   200
+ core null phones                            |   500
+ core negative outstanding (latest snapshot) |    50
+(3 rows)
+
+== Late payers: share of loans with an instalment paid >7 days late, or unpaid >7 days past due ==
+   (on-time payers may slip 1-3 days now and then; that is not counted as a late payer)
+ pct_loans_late 
+----------------
+           9.82
+(1 row)
+
+== DPD bucket distribution on the latest snapshot day (long tail past 90) ==
+ dpd_bucket | loans | principal_outstanding 
+------------+-------+-----------------------
+ current    | 13660 |          335184410.03
+ 1-30       |  1450 |           37791644.99
+ 31-60      |   284 |            6541666.23
+ 61-90      |   111 |            2402645.65
+ 90+        |  1501 |           36312766.68
+(5 rows)
+
+== Seasonality: loans disbursed per month (2025) ==
+  month  | loans 
+---------+-------
+ 2025-01 |  3508
+ 2025-02 |  3653
+ 2025-03 |  6570
+ 2025-04 |  4935
+ 2025-05 |  5264
+ 2025-06 |  4343
+ 2025-07 |  3349
+ 2025-08 |  3663
+ 2025-09 |  3888
+ 2025-10 |  4855
+ 2025-11 |  5338
+ 2025-12 |  4413
+(12 rows)
+
+== Branches with zero loans ==
+ branch_code | opened_date 
+-------------+-------------
+ BR0397      | 2026-12-01
+ BR0398      | 2026-12-01
+ BR0399      | 2026-12-01
+ BR0400      | 2026-12-01
+(4 rows)
+

@@ -1,0 +1,97 @@
+# MicroDW M1 row counts  (generated 2026-12-17T09:06:37Z, REPAY_TARGET=3000000, AS_OF=2026-12-15)
+       table_name        |    kind     | row_count 
+-------------------------+-------------+-----------
+ src.branch              | table       |       400
+ src.loan                | table       |    240000
+ src.member              | table       |    180000
+ src.product             | table       |         5
+ src.repayment           | table       |   3119656
+ src.savings_txn         | table       |    900077
+ core.dim_branch         | table       |       401
+ core.dim_date           | table       |      2191
+ core.dim_loan           | table       |    240001
+ core.dim_member         | table       |    180001
+ core.dim_product        | table       |         6
+ core.fact_disbursement  | table       |    240000
+ core.fact_loan_snapshot | partitioned |   1426533
+ core.fact_repayment     | partitioned |   3119656
+ core.fact_savings       | table       |    900077
+(15 rows)
+
+       partition        | row_count 
+------------------------+-----------
+ fact_repayment_202201  |      4414
+ fact_repayment_202202  |     14182
+ fact_repayment_202203  |     27007
+ fact_repayment_202204  |     32901
+ fact_repayment_202205  |     44481
+ fact_repayment_202206  |     43574
+ fact_repayment_202207  |     43278
+ fact_repayment_202208  |     41430
+ fact_repayment_202209  |     36318
+ fact_repayment_202210  |     38968
+ fact_repayment_202211  |     41204
+ fact_repayment_202212  |     43610
+ fact_repayment_202301  |     43289
+ fact_repayment_202302  |     36894
+ fact_repayment_202303  |     40779
+ fact_repayment_202304  |     47535
+ fact_repayment_202305  |     54109
+ fact_repayment_202306  |     48725
+ fact_repayment_202307  |     51376
+ fact_repayment_202308  |     46926
+ fact_repayment_202309  |     40457
+ fact_repayment_202310  |     43777
+ fact_repayment_202311  |     46970
+ fact_repayment_202312  |     49257
+ fact_repayment_202401  |     49219
+ fact_repayment_202402  |     43758
+ fact_repayment_202403  |     46566
+ fact_repayment_202404  |     55951
+ fact_repayment_202405  |     58523
+ fact_repayment_202406  |     58772
+ fact_repayment_202407  |     56726
+ fact_repayment_202408  |     49761
+ fact_repayment_202409  |     45864
+ fact_repayment_202410  |     48712
+ fact_repayment_202411  |     49704
+ fact_repayment_202412  |     56394
+ fact_repayment_202501  |     52755
+ fact_repayment_202502  |     46328
+ fact_repayment_202503  |     55906
+ fact_repayment_202504  |     63829
+ fact_repayment_202505  |     65152
+ fact_repayment_202506  |     65904
+ fact_repayment_202507  |     62609
+ fact_repayment_202508  |     54283
+ fact_repayment_202509  |     50374
+ fact_repayment_202510  |     52283
+ fact_repayment_202511  |     56723
+ fact_repayment_202512  |     62445
+ fact_repayment_202601  |     58339
+ fact_repayment_202602  |     51361
+ fact_repayment_202603  |     64527
+ fact_repayment_202604  |     70174
+ fact_repayment_202605  |     72868
+ fact_repayment_202606  |     72043
+ fact_repayment_202607  |     66273
+ fact_repayment_202608  |     60628
+ fact_repayment_202609  |     54284
+ fact_repayment_202610  |     56926
+ fact_repayment_202611  |     62300
+ fact_repayment_202612  |     66126
+ fact_repayment_202701  |     45755
+ fact_repayment_202702  |     23650
+ fact_repayment_202703  |     13703
+ fact_repayment_202704  |      7615
+ fact_repayment_202705  |      3052
+ fact_repayment_202706  |        30
+ fact_repayment_202707  |         0
+ fact_repayment_202708  |         0
+ fact_repayment_202709  |         0
+ fact_repayment_202710  |         0
+ fact_repayment_202711  |         0
+ fact_repayment_202712  |         0
+ fact_repayment_default |         0
+(73 rows)
+
