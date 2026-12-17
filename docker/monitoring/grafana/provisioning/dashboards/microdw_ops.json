@@ -1,0 +1,134 @@
+{
+  "uid": "microdw-ops",
+  "title": "MicroDW — PostgreSQL & Operations",
+  "tags": ["microdw", "postgresql", "ops"],
+  "timezone": "Asia/Dhaka",
+  "schemaVersion": 39,
+  "refresh": "15s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "PostgreSQL Connections (Active vs Idle)",
+      "datasource": { "type": "prometheus", "uid": "microdw-prom" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum by (state) (pg_stat_activity_count{datname=\"microdw\"})",
+          "legendFormat": "{{state}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "gauge",
+      "title": "Disk Usage % (Alert > 80%)",
+      "datasource": { "type": "prometheus", "uid": "microdw-prom" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 70 },
+              { "color": "red", "value": 80 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "max((1 - (node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|proc|sysfs|cgroup.*\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|proc|sysfs|cgroup.*\"})) * 100)",
+          "legendFormat": "Max Disk Used %",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Longest Active Query (seconds)",
+      "datasource": { "type": "prometheus", "uid": "microdw-prom" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [
+        {
+          "expr": "microdw_longest_query_seconds",
+          "legendFormat": "Longest Query (s)",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Last Successful ETL Age (hours)",
+      "datasource": { "type": "prometheus", "uid": "microdw-prom" },
+      "gridPos": { "h": 8, "w": 6, "x": 12, "y": 8 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "h",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 24 },
+              { "color": "red", "value": 26 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "microdw_etl_last_success_age_seconds / 3600",
+          "legendFormat": "Hours since last ETL",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Last Verified Backup Age (hours, Alert > 26h)",
+      "datasource": { "type": "prometheus", "uid": "microdw-prom" },
+      "gridPos": { "h": 8, "w": 6, "x": 18, "y": 8 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "h",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 24 },
+              { "color": "red", "value": 26 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "microdw_backup_last_success_age_seconds / 3600",
+          "legendFormat": "Hours since backup",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "WAL Archiver (Archived vs Failed)",
+      "datasource": { "type": "prometheus", "uid": "microdw-prom" },
+      "gridPos": { "h": 7, "w": 24, "x": 0, "y": 16 },
+      "targets": [
+        { "expr": "microdw_wal_archiver_archived_count", "legendFormat": "WAL Archived", "refId": "A" },
+        { "expr": "microdw_wal_archiver_failed_count",   "legendFormat": "WAL Archive Failures", "refId": "B" }
+      ]
+    }
+  ]
+}

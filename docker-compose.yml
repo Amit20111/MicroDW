@@ -15,21 +15,17 @@ services:
       - "${PG_PORT:-5432}:5432"
     # /dev/shm default (64MB) is too small for parallel hash joins on millions of rows
     shm_size: 1g
-    # Moderate settings for a laptop; documented in docs/design_notes_m1.md
+    # Configuration loaded from docker/postgres/postgresql.conf + conf.d/microdw.conf
+    # (memory tuning, pg_stat_statements, WAL archiving, connection/DDL logging)
     command:
       - postgres
       - -c
-      - shared_buffers=512MB
-      - -c
-      - work_mem=64MB
-      - -c
-      - maintenance_work_mem=512MB
-      - -c
-      - max_wal_size=4GB
-      - -c
-      - effective_cache_size=2GB
+      - config_file=/etc/postgresql/postgresql.conf
     volumes:
       - pgdata:/var/lib/postgresql/data      # named volume = data survives container rebuilds
+      - wal_archive:/var/lib/postgresql/wal_archive
+      - ./docker/postgres:/etc/postgresql:ro
+      - ./backups:/backups
       - ./sql:/microdw/sql:ro
       - ./scripts:/microdw/scripts:ro
       - ./docs:/microdw/docs                 # build scripts write row counts here
@@ -81,6 +77,64 @@ services:
       retries: 30
     restart: unless-stopped
 
+  # --- Milestone 4 Monitoring Stack (Prometheus + Exporters + Grafana) ---
+  postgres_exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.15.0
+    container_name: microdw-pg-exporter
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATA_SOURCE_URI: "db:5432/${POSTGRES_DB}?sslmode=disable"
+      DATA_SOURCE_USER: dwh_monitor
+      DATA_SOURCE_PASS: ${PG_EXPORTER_PASSWORD}
+      PG_EXPORTER_EXTEND_QUERY_PATH: /etc/postgres_exporter/queries.yaml
+    volumes:
+      - ./docker/monitoring/queries.yaml:/etc/postgres_exporter/queries.yaml:ro
+    restart: unless-stopped
+
+  node_exporter:
+    image: prom/node-exporter:v1.8.2
+    container_name: microdw-node-exporter
+    # Exposes Docker VM filesystem metrics (including the pgdata volume)
+    # without rslave bind mounts, so it works cleanly on Docker Desktop Windows & Linux.
+    volumes:
+      - pgdata:/pgdata:ro
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: microdw-prometheus
+    depends_on:
+      - postgres_exporter
+      - node_exporter
+    ports:
+      - "${PROM_PORT:-9090}:9090"
+    volumes:
+      - ./docker/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./docker/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prom_data:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    container_name: microdw-grafana
+    depends_on:
+      - prometheus
+    ports:
+      - "${GRAFANA_PORT:-3001}:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./docker/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    restart: unless-stopped
+
 volumes:
   pgdata:
+  wal_archive:
   metabase_data:
+  prom_data:
+  grafana_data:

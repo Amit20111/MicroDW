@@ -1,0 +1,59 @@
+# =====================================================================
+# docker/monitoring/queries.yaml - Custom metrics for postgres_exporter
+# Exposes MicroDW operational SLAs: longest query, last successful ETL,
+# last successful backup (>26h alert), and WAL archiver health.
+# =====================================================================
+microdw_etl:
+  query: |
+    SELECT
+      COALESCE(EXTRACT(EPOCH FROM (now() - MAX(finished_at) FILTER (WHERE status = 'SUCCESS'))), 9999999)::double precision AS last_success_age_seconds,
+      COUNT(*) FILTER (WHERE status = 'FAILED' AND started_at > now() - interval '24 hours')::double precision AS failed_runs_24h
+    FROM etl.run_log
+  metrics:
+    - last_success_age_seconds:
+        usage: "GAUGE"
+        description: "Seconds elapsed since the last successful ETL step in etl.run_log"
+    - failed_runs_24h:
+        usage: "GAUGE"
+        description: "Count of FAILED ETL runs in the last 24 hours"
+
+microdw_backup:
+  query: |
+    SELECT
+      COALESCE(EXTRACT(EPOCH FROM (now() - MAX(finished_at) FILTER (WHERE status = 'SUCCESS' AND verified))), 9999999)::double precision AS last_success_age_seconds,
+      COALESCE(MAX(size_bytes) FILTER (WHERE status = 'SUCCESS' AND backup_type = 'logical_pg_dump'), 0)::double precision AS latest_dump_size_bytes
+    FROM etl.backup_log
+  metrics:
+    - last_success_age_seconds:
+        usage: "GAUGE"
+        description: "Seconds elapsed since the last verified successful backup (alert > 26h = 93600s)"
+    - latest_dump_size_bytes:
+        usage: "GAUGE"
+        description: "Size in bytes of the latest logical pg_dump backup"
+
+microdw_longest_query:
+  query: |
+    SELECT
+      COALESCE(MAX(EXTRACT(EPOCH FROM (now() - query_start))), 0)::double precision AS seconds
+    FROM pg_stat_activity
+    WHERE state = 'active'
+      AND pid <> pg_backend_pid()
+      AND backend_type = 'client backend'
+  metrics:
+    - seconds:
+        usage: "GAUGE"
+        description: "Duration in seconds of the longest currently running client query"
+
+microdw_wal_archiver:
+  query: |
+    SELECT
+      archived_count::double precision AS archived_count,
+      failed_count::double precision   AS failed_count
+    FROM pg_stat_archiver
+  metrics:
+    - archived_count:
+        usage: "COUNTER"
+        description: "Total WAL segments archived by archive_command"
+    - failed_count:
+        usage: "COUNTER"
+        description: "Total failed WAL archive attempts"

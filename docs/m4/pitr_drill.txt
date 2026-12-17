@@ -1,0 +1,107 @@
+﻿=== MicroDW Point-in-Time Recovery (PITR) Drill ===
+Base backup                  : /backups/physical/base_20261217T100217Z
+Inserted 100 rows at (UTC)   : 2026-12-17 10:08:32+00
+Accidental DELETE at (UTC)   : 2026-12-17 10:09:37+00 (live rows after delete: 0)
+PITR target (-1 minute UTC)  : 2026-12-17 10:08:37+00
+=== Isolated Recovery Container Output ===
+waiting for server to start....... done
+server started
+--- Recovery log highlights ---
+2026-12-17 10:10:45.445 UTC [28] LOG:  starting point-in-time recovery to 2026-12-17 10:08:37+00
+2026-12-17 10:10:45.467 UTC [28] LOG:  restored log file "0000000100000000000000C4" from archive
+2026-12-17 10:10:45.510 UTC [28] LOG:  restored log file "0000000100000000000000C5" from archive
+2026-12-17 10:10:45.537 UTC [25] LOG:  database system is ready to accept read-only connections
+2026-12-17 10:10:45.726 UTC [28] LOG:  restored log file "0000000100000000000000C6" from archive
+2026-12-17 10:10:45.913 UTC [28] LOG:  restored log file "0000000100000000000000C7" from archive
+2026-12-17 10:10:46.069 UTC [28] LOG:  restored log file "0000000100000000000000C8" from archive
+2026-12-17 10:10:46.204 UTC [28] LOG:  restored log file "0000000100000000000000C9" from archive
+2026-12-17 10:10:46.335 UTC [28] LOG:  restored log file "0000000100000000000000CA" from archive
+2026-12-17 10:10:46.494 UTC [28] LOG:  restored log file "0000000100000000000000CB" from archive
+2026-12-17 10:10:46.646 UTC [28] LOG:  restored log file "0000000100000000000000CC" from archive
+2026-12-17 10:10:46.805 UTC [28] LOG:  restored log file "0000000100000000000000CD" from archive
+2026-12-17 10:10:46.961 UTC [28] LOG:  restored log file "0000000100000000000000CE" from archive
+2026-12-17 10:10:47.113 UTC [28] LOG:  restored log file "0000000100000000000000CF" from archive
+2026-12-17 10:10:47.334 UTC [28] LOG:  restored log file "0000000100000000000000D0" from archive
+2026-12-17 10:10:47.483 UTC [28] LOG:  restored log file "0000000100000000000000D1" from archive
+2026-12-17 10:10:47.624 UTC [28] LOG:  restored log file "0000000100000000000000D2" from archive
+2026-12-17 10:10:47.792 UTC [28] LOG:  restored log file "0000000100000000000000D3" from archive
+2026-12-17 10:10:47.967 UTC [28] LOG:  restored log file "0000000100000000000000D4" from archive
+2026-12-17 10:10:48.083 UTC [28] LOG:  restored log file "0000000100000000000000D5" from archive
+2026-12-17 10:10:48.218 UTC [28] LOG:  restored log file "0000000100000000000000D6" from archive
+2026-12-17 10:10:48.379 UTC [28] LOG:  restored log file "0000000100000000000000D7" from archive
+2026-12-17 10:10:48.508 UTC [28] LOG:  restored log file "0000000100000000000000D8" from archive
+2026-12-17 10:10:48.633 UTC [28] LOG:  restored log file "0000000100000000000000D9" from archive
+2026-12-17 10:10:48.735 UTC [28] LOG:  restored log file "0000000100000000000000DA" from archive
+2026-12-17 10:10:48.905 UTC [28] LOG:  restored log file "0000000100000000000000DB" from archive
+2026-12-17 10:10:51.546 UTC [28] LOG:  restored log file "0000000100000000000000DC" from archive
+2026-12-17 10:10:52.197 UTC [28] LOG:  restored log file "0000000100000000000000DD" from archive
+2026-12-17 10:10:52.482 UTC [28] LOG:  restored log file "0000000100000000000000DE" from archive
+2026-12-17 10:10:52.751 UTC [28] LOG:  restored log file "0000000100000000000000DF" from archive
+2026-12-17 10:10:53.084 UTC [28] LOG:  restored log file "0000000100000000000000E0" from archive
+2026-12-17 10:10:53.371 UTC [28] LOG:  restored log file "0000000100000000000000E1" from archive
+2026-12-17 10:10:53.696 UTC [28] LOG:  restored log file "0000000100000000000000E2" from archive
+2026-12-17 10:10:53.951 UTC [28] LOG:  restored log file "0000000100000000000000E3" from archive
+2026-12-17 10:10:54.208 UTC [28] LOG:  restored log file "0000000100000000000000E4" from archive
+2026-12-17 10:10:54.495 UTC [28] LOG:  restored log file "0000000100000000000000E5" from archive
+2026-12-17 10:10:54.792 UTC [28] LOG:  restored log file "0000000100000000000000E6" from archive
+2026-12-17 10:10:55.075 UTC [28] LOG:  restored log file "0000000100000000000000E7" from archive
+2026-12-17 10:10:55.320 UTC [28] LOG:  restored log file "0000000100000000000000E8" from archive
+2026-12-17 10:10:55.531 UTC [28] LOG:  restored log file "0000000100000000000000E9" from archive
+2026-12-17 10:10:56.002 UTC [28] LOG:  restored log file "0000000100000000000000EA" from archive
+2026-12-17 10:10:56.340 UTC [28] LOG:  restored log file "0000000100000000000000EB" from archive
+2026-12-17 10:10:56.653 UTC [28] LOG:  restored log file "0000000100000000000000EC" from archive
+2026-12-17 10:10:56.828 UTC [28] LOG:  restored log file "0000000100000000000000ED" from archive
+2026-12-17 10:10:57.083 UTC [28] LOG:  restored log file "0000000100000000000000EE" from archive
+2026-12-17 10:10:57.934 UTC [28] LOG:  restored log file "0000000100000000000000EF" from archive
+2026-12-17 10:10:58.440 UTC [28] LOG:  restored log file "0000000100000000000000F0" from archive
+2026-12-17 10:11:01.895 UTC [28] LOG:  restored log file "0000000100000000000000F1" from archive
+2026-12-17 10:11:03.405 UTC [28] LOG:  restored log file "0000000100000000000000F2" from archive
+2026-12-17 10:11:03.828 UTC [28] LOG:  restored log file "0000000100000000000000F3" from archive
+2026-12-17 10:11:04.560 UTC [28] LOG:  restored log file "0000000100000000000000F4" from archive
+2026-12-17 10:11:04.914 UTC [28] LOG:  restored log file "0000000100000000000000F5" from archive
+2026-12-17 10:11:05.335 UTC [28] LOG:  restored log file "0000000100000000000000F6" from archive
+2026-12-17 10:11:05.884 UTC [28] LOG:  restored log file "0000000100000000000000F7" from archive
+2026-12-17 10:11:06.097 UTC [28] LOG:  restored log file "0000000100000000000000F8" from archive
+2026-12-17 10:11:06.356 UTC [28] LOG:  restored log file "0000000100000000000000F9" from archive
+2026-12-17 10:11:06.516 UTC [28] LOG:  restored log file "0000000100000000000000FA" from archive
+2026-12-17 10:11:06.572 UTC [28] LOG:  restored log file "0000000100000000000000FB" from archive
+2026-12-17 10:11:06.639 UTC [28] LOG:  restored log file "0000000100000000000000FC" from archive
+2026-12-17 10:11:06.714 UTC [28] LOG:  restored log file "0000000100000000000000FD" from archive
+2026-12-17 10:11:06.829 UTC [28] LOG:  restored log file "0000000100000000000000FE" from archive
+2026-12-17 10:11:06.996 UTC [28] LOG:  restored log file "0000000100000000000000FF" from archive
+2026-12-17 10:11:07.156 UTC [28] LOG:  restored log file "000000010000000100000000" from archive
+2026-12-17 10:11:07.473 UTC [28] LOG:  restored log file "000000010000000100000001" from archive
+2026-12-17 10:11:07.884 UTC [28] LOG:  restored log file "000000010000000100000002" from archive
+2026-12-17 10:11:08.283 UTC [28] LOG:  restored log file "000000010000000100000003" from archive
+2026-12-17 10:11:08.658 UTC [28] LOG:  restored log file "000000010000000100000004" from archive
+2026-12-17 10:11:08.731 UTC [28] LOG:  restored log file "000000010000000100000005" from archive
+2026-12-17 10:11:08.808 UTC [28] LOG:  restored log file "000000010000000100000006" from archive
+2026-12-17 10:11:08.886 UTC [28] LOG:  restored log file "000000010000000100000007" from archive
+2026-12-17 10:11:08.973 UTC [28] LOG:  restored log file "000000010000000100000008" from archive
+2026-12-17 10:11:09.057 UTC [28] LOG:  restored log file "000000010000000100000009" from archive
+2026-12-17 10:11:09.143 UTC [28] LOG:  restored log file "00000001000000010000000A" from archive
+2026-12-17 10:11:09.239 UTC [28] LOG:  restored log file "00000001000000010000000B" from archive
+2026-12-17 10:11:09.311 UTC [28] LOG:  restored log file "00000001000000010000000C" from archive
+2026-12-17 10:11:09.394 UTC [28] LOG:  restored log file "00000001000000010000000D" from archive
+2026-12-17 10:11:09.475 UTC [28] LOG:  restored log file "00000001000000010000000E" from archive
+2026-12-17 10:11:09.556 UTC [28] LOG:  restored log file "00000001000000010000000F" from archive
+2026-12-17 10:11:09.632 UTC [28] LOG:  restored log file "000000010000000100000010" from archive
+2026-12-17 10:11:09.717 UTC [28] LOG:  restored log file "000000010000000100000011" from archive
+2026-12-17 10:11:09.799 UTC [28] LOG:  restored log file "000000010000000100000012" from archive
+2026-12-17 10:11:10.454 UTC [28] LOG:  restored log file "000000010000000100000013" from archive
+2026-12-17 10:11:10.580 UTC [28] LOG:  restored log file "000000010000000100000014" from archive
+2026-12-17 10:11:10.678 UTC [28] LOG:  restored log file "000000010000000100000015" from archive
+2026-12-17 10:11:10.773 UTC [28] LOG:  restored log file "000000010000000100000016" from archive
+2026-12-17 10:11:10.872 UTC [28] LOG:  restored log file "000000010000000100000017" from archive
+2026-12-17 10:11:10.956 UTC [28] LOG:  restored log file "000000010000000100000018" from archive
+2026-12-17 10:11:11.189 UTC [28] LOG:  recovery stopping before commit of transaction 2598, time 2026-12-17 10:09:26.798676+00
+2026-12-17 10:11:11.670 UTC [25] LOG:  database system is ready to accept connections
+--- Recovered row count in isolated PITR instance ---
+ recovered_rows | min_id | max_id |            min_ts             
+----------------+--------+--------+-------------------------------
+            100 |      1 |    100 | 2026-12-17 10:08:32.169787+00
+(1 row)
+
+waiting for server to shut down.... done
+server stopped
+=== Measured PITR recovery wall time: 45.56 seconds ===

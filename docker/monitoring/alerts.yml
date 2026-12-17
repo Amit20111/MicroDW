@@ -1,0 +1,42 @@
+groups:
+  - name: microdw_ops_alerts
+    rules:
+      # Required alert #1: Disk usage above 80%
+      - alert: MicroDWDiskUsageHigh
+        expr: (1 - (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|proc|sysfs|cgroup.*"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|proc|sysfs|cgroup.*"})) * 100 > 80
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Disk usage above 80% on {{ $labels.mountpoint }}"
+          description: "Filesystem {{ $labels.mountpoint }} is {{ printf \"%.1f\" $value }}% full (threshold: 80%). See docs/runbooks/01_disk_full_wal.md."
+
+      # Required alert #2: Last verified backup older than 26 hours
+      - alert: MicroDWBackupStale
+        expr: (microdw_backup_last_success_age_seconds / 3600) > 26
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "MicroDW last verified backup is older than 26 hours"
+          description: "Last verified backup age is {{ printf \"%.1f\" $value }} hours (threshold: 26 hours). Check scripts/nightly_backup.sh and etl.backup_log."
+
+      # WAL archiving failure (ties to Runbook 1)
+      - alert: MicroDWArchiveCommandFailing
+        expr: increase(microdw_wal_archiver_failed_count[5m]) > 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL archive_command is failing"
+          description: "pg_stat_archiver.failed_count increased in the last 5 minutes. Fix archive_command — NEVER delete WAL files by hand."
+
+      # Last successful ETL older than 26 hours
+      - alert: MicroDWETLStale
+        expr: (microdw_etl_last_success_age_seconds / 3600) > 26
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "MicroDW ETL has not succeeded in over 26 hours"
+          description: "Last successful ETL run was {{ printf \"%.1f\" $value }} hours ago. Check etl.run_log and microdw-etl-cron logs."
