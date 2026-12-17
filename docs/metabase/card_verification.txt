@@ -1,0 +1,12 @@
+﻿OK  kpi_portfolio              rows=1
+OK  monthly_disb_trend         rows=60
+OK  overdue_buckets            rows=5
+OK  member_dropout_trend       rows=60
+OK  par30_trend_region         rows=552
+OK  regional_par_table         rows=6
+OK  coll_rate_12m              rows=12
+OK  coll_by_region_2026        rows=6
+OK  top3_branches_region       rows=18
+OK  branch_drill_par           rows=396
+OK  branch_drill_par_trend     rows=92
+OK  branch_drill_coll_trend    rows=12

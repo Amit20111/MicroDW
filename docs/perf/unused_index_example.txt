@@ -1,0 +1,160 @@
+﻿=== CASE A: Low selectivity (dpd_bucket = current, ~80% of rows) -> Index NOT used ===
+                                                                                       QUERY PLAN                                                                                       
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=31224.09..31224.10 rows=1 width=40) (actual time=101.697..106.001 rows=1 loops=1)
+   Buffers: shared hit=17314
+   ->  Gather  (cost=31223.86..31224.07 rows=2 width=40) (actual time=101.545..105.989 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=17314
+         ->  Partial Aggregate  (cost=30223.86..30223.87 rows=1 width=40) (actual time=98.491..98.498 rows=1 loops=3)
+               Buffers: shared hit=17314
+               ->  Parallel Append  (cost=0.00..27790.73 rows=486625 width=7) (actual time=0.049..70.519 rows=388417 loops=3)
+                     Buffers: shared hit=17314
+                     ->  Seq Scan on fact_loan_snapshot_202601 fact_loan_snapshot_1  (cost=0.00..0.00 rows=1 width=16) (actual time=0.008..0.008 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202602 fact_loan_snapshot_2  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202603 fact_loan_snapshot_3  (cost=0.00..0.00 rows=1 width=16) (actual time=0.006..0.006 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202604 fact_loan_snapshot_4  (cost=0.00..0.00 rows=1 width=16) (actual time=0.006..0.006 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202605 fact_loan_snapshot_5  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202606 fact_loan_snapshot_6  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202607 fact_loan_snapshot_7  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202608 fact_loan_snapshot_8  (cost=0.00..0.00 rows=1 width=16) (actual time=0.005..0.005 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202701 fact_loan_snapshot_13  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202702 fact_loan_snapshot_14  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202703 fact_loan_snapshot_15  (cost=0.00..0.00 rows=1 width=16) (actual time=0.003..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202704 fact_loan_snapshot_16  (cost=0.00..0.00 rows=1 width=16) (actual time=0.005..0.006 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202705 fact_loan_snapshot_17  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202706 fact_loan_snapshot_18  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202707 fact_loan_snapshot_19  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202708 fact_loan_snapshot_20  (cost=0.00..0.00 rows=1 width=16) (actual time=0.006..0.006 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202709 fact_loan_snapshot_21  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202710 fact_loan_snapshot_22  (cost=0.00..0.00 rows=1 width=16) (actual time=0.003..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202711 fact_loan_snapshot_23  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_202712 fact_loan_snapshot_24  (cost=0.00..0.00 rows=1 width=16) (actual time=0.009..0.009 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Seq Scan on fact_loan_snapshot_default fact_loan_snapshot_25  (cost=0.00..0.00 rows=1 width=16) (actual time=0.004..0.004 rows=0 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                     ->  Parallel Seq Scan on fact_loan_snapshot_202611 fact_loan_snapshot_11  (cost=0.00..8432.13 rows=166138 width=7) (actual time=0.013..17.263 rows=132517 loops=3)
+                           Filter: (dpd_bucket = 'current'::text)
+                           Rows Removed by Filter: 32227
+                           Buffers: shared hit=5858
+                     ->  Parallel Seq Scan on fact_loan_snapshot_202610 fact_loan_snapshot_10  (cost=0.00..8068.37 rows=157192 width=7) (actual time=0.009..24.909 rows=188082 loops=2)
+                           Filter: (dpd_bucket = 'current'::text)
+                           Rows Removed by Filter: 48593
+                           Buffers: shared hit=5603
+                     ->  Parallel Seq Scan on fact_loan_snapshot_202612 fact_loan_snapshot_12  (cost=0.00..4947.96 rows=96502 width=7) (actual time=0.015..29.609 rows=231269 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                           Rows Removed by Filter: 58068
+                           Buffers: shared hit=3441
+                     ->  Parallel Seq Scan on fact_loan_snapshot_202609 fact_loan_snapshot_9  (cost=0.00..3909.24 rows=94266 width=7) (actual time=0.013..21.340 rows=160265 loops=1)
+                           Filter: (dpd_bucket = 'current'::text)
+                           Rows Removed by Filter: 43360
+                           Buffers: shared hit=2412
+ Planning:
+   Buffers: shared hit=2213
+ Planning Time: 3.774 ms
+ Execution Time: 106.212 ms
+(72 rows)
+
+=== CASE B: High selectivity (dpd_bucket = 61-90, ~0.7% of rows) -> Same index IS used ===
+                                                                              QUERY PLAN                                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=16497.54..16497.55 rows=1 width=40) (actual time=16.955..16.964 rows=1 loops=1)
+   Buffers: shared hit=8493 read=22
+   ->  Append  (cost=0.00..16438.60 rows=11787 width=7) (actual time=0.327..16.022 rows=11728 loops=1)
+         Buffers: shared hit=8493 read=22
+         ->  Seq Scan on fact_loan_snapshot_202601 fact_loan_snapshot_1  (cost=0.00..0.00 rows=1 width=16) (actual time=0.003..0.004 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202602 fact_loan_snapshot_2  (cost=0.00..0.00 rows=1 width=16) (actual time=0.001..0.001 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202603 fact_loan_snapshot_3  (cost=0.00..0.00 rows=1 width=16) (actual time=0.001..0.001 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202604 fact_loan_snapshot_4  (cost=0.00..0.00 rows=1 width=16) (actual time=0.001..0.001 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202605 fact_loan_snapshot_5  (cost=0.00..0.00 rows=1 width=16) (actual time=0.003..0.003 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202606 fact_loan_snapshot_6  (cost=0.00..0.00 rows=1 width=16) (actual time=0.001..0.001 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202607 fact_loan_snapshot_7  (cost=0.00..0.00 rows=1 width=16) (actual time=0.001..0.001 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202608 fact_loan_snapshot_8  (cost=0.00..0.00 rows=1 width=16) (actual time=0.001..0.001 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Bitmap Heap Scan on fact_loan_snapshot_202609 fact_loan_snapshot_9  (cost=25.86..2523.82 rows=2267 width=7) (actual time=0.315..1.852 rows=2251 loops=1)
+               Recheck Cond: (dpd_bucket = '61-90'::text)
+               Heap Blocks: exact=1450
+               Buffers: shared hit=1450 read=4
+               ->  Bitmap Index Scan on fact_loan_snapshot_202609_dpd_bucket_idx  (cost=0.00..25.30 rows=2267 width=0) (actual time=0.197..0.197 rows=2251 loops=1)
+                     Index Cond: (dpd_bucket = '61-90'::text)
+                     Buffers: shared read=4
+         ->  Bitmap Heap Scan on fact_loan_snapshot_202610 fact_loan_snapshot_10  (cost=50.41..5621.51 rows=4386 width=7) (actual time=0.625..6.712 rows=4201 loops=1)
+               Recheck Cond: (dpd_bucket = '61-90'::text)
+               Heap Blocks: exact=2989
+               Buffers: shared hit=2989 read=7
+               ->  Bitmap Index Scan on fact_loan_snapshot_202610_dpd_bucket_idx  (cost=0.00..49.32 rows=4386 width=0) (actual time=0.377..0.377 rows=4201 loops=1)
+                     Index Cond: (dpd_bucket = '61-90'::text)
+                     Buffers: shared read=7
+         ->  Bitmap Heap Scan on fact_loan_snapshot_202611 fact_loan_snapshot_11  (cost=39.49..5375.52 rows=3493 width=7) (actual time=0.517..5.216 rows=3473 loops=1)
+               Recheck Cond: (dpd_bucket = '61-90'::text)
+               Heap Blocks: exact=2623
+               Buffers: shared hit=2623 read=6
+               ->  Bitmap Index Scan on fact_loan_snapshot_202611_dpd_bucket_idx  (cost=0.00..38.62 rows=3493 width=0) (actual time=0.274..0.274 rows=3473 loops=1)
+                     Index Cond: (dpd_bucket = '61-90'::text)
+                     Buffers: shared read=6
+         ->  Bitmap Heap Scan on fact_loan_snapshot_202612 fact_loan_snapshot_12  (cost=20.98..2858.82 rows=1620 width=7) (actual time=0.260..1.531 rows=1803 loops=1)
+               Recheck Cond: (dpd_bucket = '61-90'::text)
+               Heap Blocks: exact=1431
+               Buffers: shared hit=1431 read=5
+               ->  Bitmap Index Scan on fact_loan_snapshot_202612_dpd_bucket_idx  (cost=0.00..20.57 rows=1620 width=0) (actual time=0.118..0.118 rows=1803 loops=1)
+                     Index Cond: (dpd_bucket = '61-90'::text)
+                     Buffers: shared read=5
+         ->  Seq Scan on fact_loan_snapshot_202701 fact_loan_snapshot_13  (cost=0.00..0.00 rows=1 width=16) (actual time=0.008..0.008 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202702 fact_loan_snapshot_14  (cost=0.00..0.00 rows=1 width=16) (actual time=0.002..0.003 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202703 fact_loan_snapshot_15  (cost=0.00..0.00 rows=1 width=16) (actual time=0.002..0.002 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202704 fact_loan_snapshot_16  (cost=0.00..0.00 rows=1 width=16) (actual time=0.003..0.003 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202705 fact_loan_snapshot_17  (cost=0.00..0.00 rows=1 width=16) (actual time=0.005..0.005 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202706 fact_loan_snapshot_18  (cost=0.00..0.00 rows=1 width=16) (actual time=0.002..0.002 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202707 fact_loan_snapshot_19  (cost=0.00..0.00 rows=1 width=16) (actual time=0.002..0.002 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202708 fact_loan_snapshot_20  (cost=0.00..0.00 rows=1 width=16) (actual time=0.017..0.017 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202709 fact_loan_snapshot_21  (cost=0.00..0.00 rows=1 width=16) (actual time=0.002..0.002 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202710 fact_loan_snapshot_22  (cost=0.00..0.00 rows=1 width=16) (actual time=0.002..0.002 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202711 fact_loan_snapshot_23  (cost=0.00..0.00 rows=1 width=16) (actual time=0.002..0.002 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_202712 fact_loan_snapshot_24  (cost=0.00..0.00 rows=1 width=16) (actual time=0.002..0.002 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+         ->  Seq Scan on fact_loan_snapshot_default fact_loan_snapshot_25  (cost=0.00..0.00 rows=1 width=16) (actual time=0.002..0.002 rows=0 loops=1)
+               Filter: (dpd_bucket = '61-90'::text)
+ Planning:
+   Buffers: shared hit=63
+ Planning Time: 0.449 ms
+ Execution Time: 17.080 ms
+(78 rows)
+

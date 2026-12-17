@@ -1,0 +1,28 @@
+﻿                                                                                                          QUERY PLAN                                                                                                           
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1262.89..1263.89 rows=401 width=128) (actual time=13.399..13.414 rows=396 loops=1)
+   Sort Key: (round(((100.0 * COALESCE(sum(s.principal_outstanding) FILTER (WHERE (s.days_past_due > 30)), '0'::numeric)) / NULLIF(sum(s.principal_outstanding), '0'::numeric)), 2)) DESC, (sum(s.principal_outstanding)) DESC
+   Sort Method: quicksort  Memory: 61kB
+   Buffers: shared hit=2972 read=105
+   ->  HashAggregate  (cost=1235.52..1245.55 rows=401 width=128) (actual time=13.000..13.220 rows=396 loops=1)
+         Group Key: b.branch_code, b.branch_name, b.region_name
+         Batches: 1  Memory Usage: 541kB
+         Buffers: shared hit=2969 read=105
+         ->  Hash Join  (cost=16.47..939.83 rows=16897 width=35) (actual time=0.178..7.264 rows=17007 loops=1)
+               Hash Cond: (s.branch_key = b.branch_key)
+               Buffers: shared hit=2969 read=105
+               ->  Index Only Scan using fact_loan_snapshot_202612_snapshot_date_branch_key_principa_idx on fact_loan_snapshot_202612 s  (cost=0.42..878.96 rows=16897 width=15) (actual time=0.070..4.467 rows=17007 loops=1)
+                     Index Cond: (snapshot_date = '2026-12-17'::date)
+                     Heap Fetches: 3232
+                     Buffers: shared hit=2962 read=105
+               ->  Hash  (cost=11.02..11.02 rows=402 width=28) (actual time=0.092..0.093 rows=402 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 34kB
+                     Buffers: shared hit=7
+                     ->  Seq Scan on dim_branch b  (cost=0.00..11.02 rows=402 width=28) (actual time=0.004..0.041 rows=402 loops=1)
+                           Buffers: shared hit=7
+ Planning:
+   Buffers: shared hit=536 read=5
+ Planning Time: 2.612 ms
+ Execution Time: 13.605 ms
+(24 rows)
+

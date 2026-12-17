@@ -1,0 +1,46 @@
+﻿                                                                                      QUERY PLAN                                                                                       
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Incremental Sort  (cost=1712.34..1879.33 rows=2331 width=112) (actual time=3.703..3.705 rows=18 loops=1)
+   Sort Key: ranked.region_name, ranked.rnk
+   Presorted Key: ranked.region_name
+   Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+   Buffers: shared hit=439
+   ->  Subquery Scan on ranked  (cost=1711.66..1804.90 rows=2331 width=112) (actual time=3.628..3.676 rows=18 loops=1)
+         Buffers: shared hit=433
+         ->  WindowAgg  (cost=1711.66..1781.59 rows=2331 width=112) (actual time=3.627..3.673 rows=18 loops=1)
+               Run Condition: (row_number() OVER (?) <= 3)
+               Buffers: shared hit=433
+               ->  Sort  (cost=1711.66..1717.49 rows=2331 width=104) (actual time=3.619..3.632 rows=396 loops=1)
+                     Sort Key: collection_rate.region_name, (sum(collection_rate.collected_capped)) DESC
+                     Sort Method: quicksort  Memory: 59kB
+                     Buffers: shared hit=433
+                     ->  Hash Join  (cost=1519.33..1581.28 rows=2331 width=104) (actual time=3.155..3.322 rows=396 loops=1)
+                           Hash Cond: (collection_rate.branch_key = p.branch_key)
+                           Buffers: shared hit=430
+                           ->  HashAggregate  (cost=718.80..752.40 rows=2240 width=94) (actual time=2.337..2.449 rows=396 loops=1)
+                                 Group Key: collection_rate.branch_key, collection_rate.region_name, collection_rate.branch_code, collection_rate.branch_name
+                                 Batches: 1  Memory Usage: 625kB
+                                 Buffers: shared hit=110
+                                 ->  Bitmap Heap Scan on collection_rate  (cost=57.12..647.52 rows=4752 width=46) (actual time=0.098..0.619 rows=4752 loops=1)
+                                       Recheck Cond: (year = 2026)
+                                       Heap Blocks: exact=101
+                                       Buffers: shared hit=110
+                                       ->  Bitmap Index Scan on ix_mart_collection_rate_year_region  (cost=0.00..55.93 rows=4752 width=0) (actual time=0.078..0.078 rows=4752 loops=1)
+                                             Index Cond: (year = 2026)
+                                             Buffers: shared hit=9
+                           ->  Hash  (cost=795.39..795.39 rows=412 width=18) (actual time=0.798..0.798 rows=396 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 29kB
+                                 Buffers: shared hit=320
+                                 ->  Bitmap Heap Scan on par_by_branch p  (cost=7.48..795.39 rows=412 width=18) (actual time=0.071..0.740 rows=396 loops=1)
+                                       Recheck Cond: (snapshot_date = '2026-12-17'::date)
+                                       Heap Blocks: exact=318
+                                       Buffers: shared hit=320
+                                       ->  Bitmap Index Scan on ix_mart_par_by_branch_date_region  (cost=0.00..7.38 rows=412 width=0) (actual time=0.047..0.047 rows=396 loops=1)
+                                             Index Cond: (snapshot_date = '2026-12-17'::date)
+                                             Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=296
+ Planning Time: 0.747 ms
+ Execution Time: 3.880 ms
+(42 rows)
+

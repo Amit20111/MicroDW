@@ -1,0 +1,76 @@
+﻿                                                                                                          QUERY PLAN                                                                                                           
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=29544.86..29545.86 rows=401 width=128) (actual time=163.518..165.452 rows=396 loops=1)
+   Sort Key: (round(((100.0 * COALESCE(sum(s.principal_outstanding) FILTER (WHERE (s.days_past_due > 30)), '0'::numeric)) / NULLIF(sum(s.principal_outstanding), '0'::numeric)), 2)) DESC, (sum(s.principal_outstanding)) DESC
+   Sort Method: quicksort  Memory: 61kB
+   Buffers: shared hit=489 read=16904 written=59
+   ->  Finalize GroupAggregate  (cost=29432.47..29527.52 rows=401 width=128) (actual time=160.341..165.277 rows=396 loops=1)
+         Group Key: b.branch_code, b.branch_name, b.region_name
+         Buffers: shared hit=486 read=16904 written=59
+         ->  Gather Merge  (cost=29432.47..29506.38 rows=556 width=96) (actual time=160.316..164.483 rows=1183 loops=1)
+               Workers Planned: 2
+               Workers Launched: 2
+               Buffers: shared hit=486 read=16904 written=59
+               ->  Partial GroupAggregate  (cost=28432.45..28442.18 rows=278 width=96) (actual time=151.545..152.911 rows=394 loops=3)
+                     Group Key: b.branch_code, b.branch_name, b.region_name
+                     Buffers: shared hit=486 read=16904 written=59
+                     ->  Sort  (cost=28432.45..28433.14 rows=278 width=35) (actual time=151.521..151.761 rows=5669 loops=3)
+                           Sort Key: b.branch_code, b.branch_name, b.region_name
+                           Sort Method: quicksort  Memory: 908kB
+                           Buffers: shared hit=486 read=16904 written=59
+                           Worker 0:  Sort Method: quicksort  Memory: 629kB
+                           Worker 1:  Sort Method: quicksort  Memory: 172kB
+                           ->  Hash Join  (cost=24.33..28421.16 rows=278 width=35) (actual time=144.940..147.120 rows=5669 loops=3)
+                                 Hash Cond: (s.branch_key = b.branch_key)
+                                 Buffers: shared hit=470 read=16904 written=59
+                                 ->  Hash Join  (cost=8.31..28404.40 rows=278 width=15) (actual time=144.796..146.303 rows=5669 loops=3)
+                                       Hash Cond: (s.snapshot_date_key = d.date_key)
+                                       Buffers: shared hit=449 read=16904 written=59
+                                       ->  Parallel Append  (cost=0.00..26794.92 rows=608791 width=19) (actual time=0.381..122.915 rows=486849 loops=3)
+                                             Buffers: shared hit=412 read=16902 written=59
+                                             ->  Seq Scan on fact_loan_snapshot_202601 s_1  (cost=0.00..0.00 rows=1 width=28) (actual time=0.008..0.009 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202602 s_2  (cost=0.00..0.00 rows=1 width=28) (actual time=0.009..0.009 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202603 s_3  (cost=0.00..0.00 rows=1 width=28) (actual time=0.005..0.006 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202604 s_4  (cost=0.00..0.00 rows=1 width=28) (actual time=0.005..0.005 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202605 s_5  (cost=0.00..0.00 rows=1 width=28) (actual time=0.005..0.006 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202606 s_6  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202607 s_7  (cost=0.00..0.00 rows=1 width=28) (actual time=0.008..0.008 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202608 s_8  (cost=0.00..0.00 rows=1 width=28) (actual time=0.007..0.007 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202701 s_13  (cost=0.00..0.00 rows=1 width=28) (actual time=0.008..0.008 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202702 s_14  (cost=0.00..0.00 rows=1 width=28) (actual time=0.009..0.009 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202703 s_15  (cost=0.00..0.00 rows=1 width=28) (actual time=0.009..0.009 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202704 s_16  (cost=0.00..0.00 rows=1 width=28) (actual time=0.010..0.010 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202705 s_17  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202706 s_18  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202707 s_19  (cost=0.00..0.00 rows=1 width=28) (actual time=0.015..0.015 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202708 s_20  (cost=0.00..0.00 rows=1 width=28) (actual time=0.006..0.007 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202709 s_21  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202710 s_22  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202711 s_23  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_202712 s_24  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                             ->  Seq Scan on fact_loan_snapshot_default s_25  (cost=0.00..0.00 rows=1 width=28) (actual time=0.003..0.004 rows=0 loops=1)
+                                             ->  Parallel Seq Scan on fact_loan_snapshot_202611 s_11  (cost=0.00..7917.30 rows=205930 width=19) (actual time=0.337..94.870 rows=494233 loops=1)
+                                                   Buffers: shared read=5858 written=22
+                                             ->  Parallel Seq Scan on fact_loan_snapshot_202610 s_10  (cost=0.00..7575.30 rows=197230 width=19) (actual time=0.331..94.132 rows=473351 loops=1)
+                                                   Buffers: shared read=5603 written=20
+                                             ->  Parallel Seq Scan on fact_loan_snapshot_202612 s_12  (cost=0.00..4648.67 rows=120767 width=19) (actual time=1.593..23.082 rows=96446 loops=3)
+                                                   Buffers: shared hit=412 read=3029 written=17
+                                             ->  Parallel Seq Scan on fact_loan_snapshot_202609 s_9  (cost=0.00..3609.79 rows=119779 width=19) (actual time=0.333..35.426 rows=203625 loops=1)
+                                                   Buffers: shared read=2412
+                                       ->  Hash  (cost=8.30..8.30 rows=1 width=4) (actual time=0.299..0.299 rows=1 loops=3)
+                                             Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                             Buffers: shared hit=9 read=2
+                                             ->  Index Scan using dim_date_full_date_key on dim_date d  (cost=0.28..8.30 rows=1 width=4) (actual time=0.207..0.210 rows=1 loops=3)
+                                                   Index Cond: (full_date = '2026-12-17'::date)
+                                                   Buffers: shared hit=9 read=2
+                                 ->  Hash  (cost=11.01..11.01 rows=401 width=28) (actual time=0.116..0.116 rows=402 loops=3)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 34kB
+                                       Buffers: shared hit=21
+                                       ->  Seq Scan on dim_branch b  (cost=0.00..11.01 rows=401 width=28) (actual time=0.023..0.057 rows=402 loops=3)
+                                             Buffers: shared hit=21
+ Planning:
+   Buffers: shared hit=1419 read=3
+ Planning Time: 4.382 ms
+ Execution Time: 165.809 ms
+(72 rows)
+

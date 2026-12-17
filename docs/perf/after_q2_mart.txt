@@ -1,0 +1,23 @@
+﻿                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=734.89..735.88 rows=396 width=143) (actual time=2.027..2.030 rows=72 loops=1)
+   Sort Key: year_month, region_name
+   Sort Method: quicksort  Memory: 30kB
+   Buffers: shared hit=107 read=6
+   ->  HashAggregate  (cost=706.92..717.81 rows=396 width=143) (actual time=1.919..1.954 rows=72 loops=1)
+         Group Key: year_month, region_name
+         Batches: 1  Memory Usage: 93kB
+         Buffers: shared hit=104 read=6
+         ->  Bitmap Heap Scan on collection_rate  (cost=57.12..647.52 rows=4752 width=39) (actual time=0.124..0.643 rows=4752 loops=1)
+               Recheck Cond: (year = 2026)
+               Heap Blocks: exact=101
+               Buffers: shared hit=104 read=6
+               ->  Bitmap Index Scan on ix_mart_collection_rate_year_region  (cost=0.00..55.93 rows=4752 width=0) (actual time=0.102..0.102 rows=4752 loops=1)
+                     Index Cond: (year = 2026)
+                     Buffers: shared hit=3 read=6
+ Planning:
+   Buffers: shared hit=185
+ Planning Time: 0.628 ms
+ Execution Time: 2.124 ms
+(19 rows)
+

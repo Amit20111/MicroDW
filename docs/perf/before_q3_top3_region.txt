@@ -1,0 +1,259 @@
+﻿                                                                                                       QUERY PLAN                                                                                                       
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Incremental Sort  (cost=96505.45..96571.87 rows=784 width=160) (actual time=425.975..431.564 rows=18 loops=1)
+   Sort Key: ranked.region_name, ranked.rnk
+   Presorted Key: ranked.region_name
+   Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+   Buffers: shared hit=52758
+   ->  Subquery Scan on ranked  (cost=96496.04..96535.24 rows=784 width=160) (actual time=425.820..431.508 rows=18 loops=1)
+         Buffers: shared hit=52752
+         ->  WindowAgg  (cost=96496.04..96527.40 rows=784 width=160) (actual time=425.819..431.501 rows=18 loops=1)
+               Run Condition: (row_number() OVER (?) <= 3)
+               Buffers: shared hit=52752
+               ->  Sort  (cost=96496.04..96498.00 rows=784 width=152) (actual time=425.806..431.406 rows=396 loops=1)
+                     Sort Key: b.region_name, (sum(LEAST(r.paid_amount, r.due_amount))) DESC
+                     Sort Method: quicksort  Memory: 59kB
+                     Buffers: shared hit=52752
+                     ->  Hash Join  (cost=96245.57..96458.35 rows=784 width=152) (actual time=420.069..431.059 rows=396 loops=1)
+                           Hash Cond: (r.branch_key = b.branch_key)
+                           Buffers: shared hit=52749
+                           ->  Merge Join  (cost=96229.55..96440.25 rows=784 width=136) (actual time=419.864..430.718 rows=396 loops=1)
+                                 Merge Cond: (r.branch_key = s.branch_key)
+                                 Buffers: shared hit=52742
+                                 ->  Finalize GroupAggregate  (cost=66813.84..66922.09 rows=396 width=68) (actual time=322.831..329.073 rows=396 loops=1)
+                                       Group Key: r.branch_key
+                                       Buffers: shared hit=35381
+                                       ->  Gather Merge  (cost=66813.84..66906.25 rows=792 width=68) (actual time=322.821..328.489 rows=924 loops=1)
+                                             Workers Planned: 2
+                                             Workers Launched: 2
+                                             Buffers: shared hit=35381
+                                             ->  Sort  (cost=65813.82..65814.81 rows=396 width=68) (actual time=316.548..316.588 rows=308 loops=3)
+                                                   Sort Key: r.branch_key
+                                                   Sort Method: quicksort  Memory: 46kB
+                                                   Buffers: shared hit=35381
+                                                   Worker 0:  Sort Method: quicksort  Memory: 89kB
+                                                   Worker 1:  Sort Method: quicksort  Memory: 89kB
+                                                   ->  Partial HashAggregate  (cost=65790.79..65796.73 rows=396 width=68) (actual time=316.327..316.465 rows=308 loops=3)
+                                                         Group Key: r.branch_key
+                                                         Batches: 1  Memory Usage: 157kB
+                                                         Buffers: shared hit=35367
+                                                         Worker 0:  Batches: 1  Memory Usage: 541kB
+                                                         Worker 1:  Batches: 1  Memory Usage: 541kB
+                                                         ->  Hash Join  (cost=55.95..63624.53 rows=216626 width=16) (actual time=106.954..261.535 rows=251950 loops=3)
+                                                               Hash Cond: (r.due_date_key = d.date_key)
+                                                               Buffers: shared hit=35367
+                                                               ->  Parallel Append  (cost=0.00..60148.55 rows=1300356 width=20) (actual time=0.052..181.090 rows=1039889 loops=3)
+                                                                     Buffers: shared hit=35289
+                                                                     ->  Seq Scan on fact_repayment_202707 r_67  (cost=0.00..0.00 rows=1 width=40) (actual time=0.028..0.028 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_repayment_202708 r_68  (cost=0.00..0.00 rows=1 width=40) (actual time=0.018..0.018 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_repayment_202709 r_69  (cost=0.00..0.00 rows=1 width=40) (actual time=0.008..0.008 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_repayment_202710 r_70  (cost=0.00..0.00 rows=1 width=40) (actual time=0.013..0.013 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_repayment_202711 r_71  (cost=0.00..0.00 rows=1 width=40) (actual time=0.009..0.009 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_repayment_202712 r_72  (cost=0.00..0.00 rows=1 width=40) (actual time=0.006..0.006 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_repayment_default r_73  (cost=0.00..0.00 rows=1 width=40) (actual time=0.010..0.011 rows=0 loops=1)
+                                                                     ->  Parallel Seq Scan on fact_repayment_202605 r_53  (cost=0.00..1257.15 rows=42915 width=20) (actual time=0.012..9.154 rows=72868 loops=1)
+                                                                           Buffers: shared hit=828
+                                                                     ->  Parallel Seq Scan on fact_repayment_202606 r_54  (cost=0.00..1241.78 rows=42378 width=20) (actual time=0.036..13.282 rows=72043 loops=1)
+                                                                           Buffers: shared hit=818
+                                                                     ->  Parallel Seq Scan on fact_repayment_202604 r_52  (cost=0.00..1209.79 rows=41279 width=20) (actual time=0.019..8.928 rows=70174 loops=1)
+                                                                           Buffers: shared hit=797
+                                                                     ->  Parallel Seq Scan on fact_repayment_202607 r_55  (cost=0.00..1143.36 rows=39036 width=20) (actual time=0.005..8.727 rows=66273 loops=1)
+                                                                           Buffers: shared hit=753
+                                                                     ->  Parallel Seq Scan on fact_repayment_202506 r_42  (cost=0.00..1135.67 rows=38767 width=20) (actual time=0.015..5.865 rows=65904 loops=1)
+                                                                           Buffers: shared hit=748
+                                                                     ->  Parallel Seq Scan on fact_repayment_202505 r_41  (cost=0.00..1122.25 rows=38325 width=20) (actual time=0.009..5.348 rows=65152 loops=1)
+                                                                           Buffers: shared hit=739
+                                                                     ->  Parallel Seq Scan on fact_repayment_202612 r_60  (cost=0.00..1113.24 rows=39224 width=18) (actual time=0.009..7.397 rows=66128 loops=1)
+                                                                           Buffers: shared hit=721
+                                                                     ->  Parallel Seq Scan on fact_repayment_202603 r_51  (cost=0.00..1112.57 rows=37957 width=20) (actual time=0.008..7.044 rows=64527 loops=1)
+                                                                           Buffers: shared hit=733
+                                                                     ->  Parallel Seq Scan on fact_repayment_202504 r_40  (cost=0.00..1100.46 rows=37546 width=20) (actual time=0.011..5.517 rows=63829 loops=1)
+                                                                           Buffers: shared hit=725
+                                                                     ->  Parallel Seq Scan on fact_repayment_202507 r_43  (cost=0.00..1078.29 rows=36829 width=20) (actual time=0.005..5.332 rows=62609 loops=1)
+                                                                           Buffers: shared hit=710
+                                                                     ->  Parallel Seq Scan on fact_repayment_202512 r_48  (cost=0.00..1077.84 rows=36784 width=20) (actual time=0.014..5.548 rows=62445 loops=1)
+                                                                           Buffers: shared hit=710
+                                                                     ->  Parallel Seq Scan on fact_repayment_202611 r_59  (cost=0.00..1074.99 rows=36699 width=20) (actual time=0.016..6.250 rows=62300 loops=1)
+                                                                           Buffers: shared hit=708
+                                                                     ->  Parallel Seq Scan on fact_repayment_202608 r_56  (cost=0.00..1044.64 rows=35664 width=20) (actual time=0.005..7.133 rows=60628 loops=1)
+                                                                           Buffers: shared hit=688
+                                                                     ->  Parallel Seq Scan on fact_repayment_202406 r_30  (cost=0.00..1012.72 rows=34572 width=20) (actual time=0.005..6.875 rows=58772 loops=1)
+                                                                           Buffers: shared hit=667
+                                                                     ->  Parallel Seq Scan on fact_repayment_202405 r_29  (cost=0.00..1008.25 rows=34425 width=20) (actual time=0.015..5.835 rows=58523 loops=1)
+                                                                           Buffers: shared hit=664
+                                                                     ->  Parallel Seq Scan on fact_repayment_202601 r_49  (cost=0.00..1006.69 rows=34369 width=20) (actual time=0.013..9.790 rows=58339 loops=1)
+                                                                           Buffers: shared hit=663
+                                                                     ->  Parallel Seq Scan on fact_repayment_202610 r_58  (cost=0.00..982.38 rows=33538 width=20) (actual time=0.013..5.864 rows=56926 loops=1)
+                                                                           Buffers: shared hit=647
+                                                                     ->  Parallel Seq Scan on fact_repayment_202511 r_47  (cost=0.00..977.66 rows=33366 width=20) (actual time=0.012..4.850 rows=56723 loops=1)
+                                                                           Buffers: shared hit=644
+                                                                     ->  Parallel Seq Scan on fact_repayment_202407 r_31  (cost=0.00..976.68 rows=33368 width=20) (actual time=0.011..7.985 rows=56726 loops=1)
+                                                                           Buffers: shared hit=643
+                                                                     ->  Parallel Seq Scan on fact_repayment_202412 r_36  (cost=0.00..971.73 rows=33173 width=20) (actual time=0.010..5.110 rows=56394 loops=1)
+                                                                           Buffers: shared hit=640
+                                                                     ->  Parallel Seq Scan on fact_repayment_202404 r_28  (cost=0.00..964.12 rows=32912 width=20) (actual time=0.012..5.232 rows=55951 loops=1)
+                                                                           Buffers: shared hit=635
+                                                                     ->  Parallel Seq Scan on fact_repayment_202503 r_39  (cost=0.00..963.86 rows=32886 width=20) (actual time=0.012..7.802 rows=55906 loops=1)
+                                                                           Buffers: shared hit=635
+                                                                     ->  Parallel Seq Scan on fact_repayment_202609 r_57  (cost=0.00..936.84 rows=31984 width=20) (actual time=0.005..5.891 rows=54284 loops=1)
+                                                                           Buffers: shared hit=617
+                                                                     ->  Parallel Seq Scan on fact_repayment_202508 r_44  (cost=0.00..935.31 rows=31931 width=20) (actual time=0.004..7.833 rows=54283 loops=1)
+                                                                           Buffers: shared hit=616
+                                                                     ->  Parallel Seq Scan on fact_repayment_202305 r_17  (cost=0.00..932.29 rows=31829 width=20) (actual time=0.013..7.799 rows=54109 loops=1)
+                                                                           Buffers: shared hit=614
+                                                                     ->  Parallel Seq Scan on fact_repayment_202501 r_37  (cost=0.00..909.32 rows=31032 width=20) (actual time=0.019..4.616 rows=52755 loops=1)
+                                                                           Buffers: shared hit=599
+                                                                     ->  Parallel Seq Scan on fact_repayment_202510 r_46  (cost=0.00..900.55 rows=30755 width=20) (actual time=0.004..4.458 rows=52283 loops=1)
+                                                                           Buffers: shared hit=593
+                                                                     ->  Parallel Seq Scan on fact_repayment_202307 r_19  (cost=0.00..885.21 rows=30221 width=20) (actual time=0.004..7.122 rows=51376 loops=1)
+                                                                           Buffers: shared hit=583
+                                                                     ->  Parallel Seq Scan on fact_repayment_202602 r_50  (cost=0.00..885.12 rows=30212 width=20) (actual time=0.006..1.899 rows=17120 loops=3)
+                                                                           Buffers: shared hit=583
+                                                                     ->  Parallel Seq Scan on fact_repayment_202509 r_45  (cost=0.00..868.32 rows=29632 width=20) (actual time=0.009..6.854 rows=50374 loops=1)
+                                                                           Buffers: shared hit=572
+                                                                     ->  Parallel Seq Scan on fact_repayment_202408 r_32  (cost=0.00..856.71 rows=29271 width=20) (actual time=0.010..3.449 rows=24880 loops=2)
+                                                                           Buffers: shared hit=564
+                                                                     ->  Parallel Seq Scan on fact_repayment_202411 r_35  (cost=0.00..856.38 rows=29238 width=20) (actual time=0.011..7.020 rows=49704 loops=1)
+                                                                           Buffers: shared hit=564
+                                                                     ->  Parallel Seq Scan on fact_repayment_202312 r_24  (cost=0.00..848.75 rows=28975 width=20) (actual time=0.004..6.693 rows=49257 loops=1)
+                                                                           Buffers: shared hit=559
+                                                                     ->  Parallel Seq Scan on fact_repayment_202401 r_25  (cost=0.00..847.52 rows=28952 width=20) (actual time=0.003..6.716 rows=49219 loops=1)
+                                                                           Buffers: shared hit=558
+                                                                     ->  Parallel Seq Scan on fact_repayment_202306 r_18  (cost=0.00..839.62 rows=28662 width=20) (actual time=0.009..6.797 rows=48725 loops=1)
+                                                                           Buffers: shared hit=553
+                                                                     ->  Parallel Seq Scan on fact_repayment_202410 r_34  (cost=0.00..839.54 rows=28654 width=20) (actual time=0.003..6.744 rows=48712 loops=1)
+                                                                           Buffers: shared hit=553
+                                                                     ->  Parallel Seq Scan on fact_repayment_202304 r_16  (cost=0.00..819.62 rows=27962 width=20) (actual time=0.009..6.735 rows=47535 loops=1)
+                                                                           Buffers: shared hit=540
+                                                                     ->  Parallel Seq Scan on fact_repayment_202311 r_23  (cost=0.00..809.29 rows=27629 width=20) (actual time=0.004..6.700 rows=46970 loops=1)
+                                                                           Buffers: shared hit=533
+                                                                     ->  Parallel Seq Scan on fact_repayment_202308 r_20  (cost=0.00..808.04 rows=27604 width=20) (actual time=0.010..7.048 rows=46926 loops=1)
+                                                                           Buffers: shared hit=532
+                                                                     ->  Parallel Seq Scan on fact_repayment_202403 r_27  (cost=0.00..802.92 rows=27392 width=20) (actual time=0.019..7.830 rows=46566 loops=1)
+                                                                           Buffers: shared hit=529
+                                                                     ->  Parallel Seq Scan on fact_repayment_202502 r_38  (cost=0.00..798.52 rows=27252 width=20) (actual time=0.008..6.321 rows=46328 loops=1)
+                                                                           Buffers: shared hit=526
+                                                                     ->  Parallel Seq Scan on fact_repayment_202409 r_33  (cost=0.00..789.79 rows=26979 width=20) (actual time=0.004..3.692 rows=45864 loops=1)
+                                                                           Buffers: shared hit=520
+                                                                     ->  Parallel Seq Scan on fact_repayment_202205 r_5  (cost=0.00..766.65 rows=26165 width=20) (actual time=0.008..3.824 rows=44481 loops=1)
+                                                                           Buffers: shared hit=505
+                                                                     ->  Parallel Seq Scan on fact_repayment_202310 r_22  (cost=0.00..754.51 rows=25751 width=20) (actual time=0.011..3.588 rows=43777 loops=1)
+                                                                           Buffers: shared hit=497
+                                                                     ->  Parallel Seq Scan on fact_repayment_202402 r_26  (cost=0.00..754.40 rows=25740 width=20) (actual time=0.008..3.742 rows=43758 loops=1)
+                                                                           Buffers: shared hit=497
+                                                                     ->  Parallel Seq Scan on fact_repayment_202212 r_12  (cost=0.00..751.53 rows=25653 width=20) (actual time=0.013..3.747 rows=43610 loops=1)
+                                                                           Buffers: shared hit=495
+                                                                     ->  Parallel Seq Scan on fact_repayment_202206 r_6  (cost=0.00..750.32 rows=25632 width=20) (actual time=0.013..3.722 rows=43574 loops=1)
+                                                                           Buffers: shared hit=494
+                                                                     ->  Parallel Seq Scan on fact_repayment_202301 r_13  (cost=0.00..745.64 rows=25464 width=20) (actual time=0.010..3.601 rows=43289 loops=1)
+                                                                           Buffers: shared hit=491
+                                                                     ->  Parallel Seq Scan on fact_repayment_202207 r_7  (cost=0.00..745.58 rows=25458 width=20) (actual time=0.010..3.797 rows=43278 loops=1)
+                                                                           Buffers: shared hit=491
+                                                                     ->  Parallel Seq Scan on fact_repayment_202701 r_61  (cost=0.00..741.15 rows=26915 width=17) (actual time=0.008..3.907 rows=45759 loops=1)
+                                                                           Buffers: shared hit=472
+                                                                     ->  Parallel Seq Scan on fact_repayment_202208 r_8  (cost=0.00..713.71 rows=24371 width=20) (actual time=0.007..3.549 rows=41430 loops=1)
+                                                                           Buffers: shared hit=470
+                                                                     ->  Parallel Seq Scan on fact_repayment_202211 r_11  (cost=0.00..710.38 rows=24238 width=20) (actual time=0.012..3.543 rows=41204 loops=1)
+                                                                           Buffers: shared hit=468
+                                                                     ->  Parallel Seq Scan on fact_repayment_202303 r_15  (cost=0.00..702.88 rows=23988 width=20) (actual time=0.014..4.165 rows=40779 loops=1)
+                                                                           Buffers: shared hit=463
+                                                                     ->  Parallel Seq Scan on fact_repayment_202309 r_21  (cost=0.00..696.98 rows=23798 width=20) (actual time=0.018..6.468 rows=40457 loops=1)
+                                                                           Buffers: shared hit=459
+                                                                     ->  Parallel Seq Scan on fact_repayment_202210 r_10  (cost=0.00..671.22 rows=22922 width=20) (actual time=0.009..6.897 rows=38968 loops=1)
+                                                                           Buffers: shared hit=442
+                                                                     ->  Parallel Seq Scan on fact_repayment_202302 r_14  (cost=0.00..636.02 rows=21702 width=20) (actual time=0.016..6.346 rows=36894 loops=1)
+                                                                           Buffers: shared hit=419
+                                                                     ->  Parallel Seq Scan on fact_repayment_202209 r_9  (cost=0.00..625.64 rows=21364 width=20) (actual time=0.015..5.373 rows=36318 loops=1)
+                                                                           Buffers: shared hit=412
+                                                                     ->  Parallel Seq Scan on fact_repayment_202204 r_4  (cost=0.00..566.54 rows=19354 width=20) (actual time=0.012..3.772 rows=32901 loops=1)
+                                                                           Buffers: shared hit=373
+                                                                     ->  Parallel Seq Scan on fact_repayment_202203 r_3  (cost=0.00..465.86 rows=15886 width=20) (actual time=0.011..3.510 rows=27007 loops=1)
+                                                                           Buffers: shared hit=307
+                                                                     ->  Parallel Seq Scan on fact_repayment_202702 r_62  (cost=0.00..383.12 rows=13912 width=17) (actual time=0.008..2.533 rows=23654 loops=1)
+                                                                           Buffers: shared hit=244
+                                                                     ->  Parallel Seq Scan on fact_repayment_202202 r_2  (cost=0.00..244.42 rows=8342 width=20) (actual time=0.016..1.442 rows=14182 loops=1)
+                                                                           Buffers: shared hit=161
+                                                                     ->  Parallel Seq Scan on fact_repayment_202703 r_63  (cost=0.00..222.61 rows=8061 width=17) (actual time=0.007..2.024 rows=13705 loops=1)
+                                                                           Buffers: shared hit=142
+                                                                     ->  Parallel Seq Scan on fact_repayment_202704 r_64  (cost=0.00..123.79 rows=4479 width=17) (actual time=0.015..1.064 rows=7615 loops=1)
+                                                                           Buffers: shared hit=79
+                                                                     ->  Parallel Seq Scan on fact_repayment_202201 r_1  (cost=0.00..76.96 rows=2596 width=20) (actual time=0.009..0.642 rows=4414 loops=1)
+                                                                           Buffers: shared hit=51
+                                                                     ->  Parallel Seq Scan on fact_repayment_202705 r_65  (cost=0.00..49.95 rows=1795 width=17) (actual time=0.007..0.419 rows=3052 loops=1)
+                                                                           Buffers: shared hit=32
+                                                                     ->  Parallel Seq Scan on fact_repayment_202706 r_66  (cost=0.00..1.18 rows=18 width=17) (actual time=0.011..0.013 rows=30 loops=1)
+                                                                           Buffers: shared hit=1
+                                                               ->  Hash  (cost=51.39..51.39 rows=365 width=4) (actual time=0.183..0.184 rows=365 loops=3)
+                                                                     Buckets: 1024  Batches: 1  Memory Usage: 21kB
+                                                                     Buffers: shared hit=72
+                                                                     ->  Seq Scan on dim_date d  (cost=0.00..51.39 rows=365 width=4) (actual time=0.088..0.147 rows=365 loops=3)
+                                                                           Filter: (year = 2026)
+                                                                           Rows Removed by Filter: 1826
+                                                                           Buffers: shared hit=72
+                                 ->  Finalize GroupAggregate  (cost=29415.71..29500.42 rows=396 width=68) (actual time=97.027..101.532 rows=396 loops=1)
+                                       Group Key: s.branch_key
+                                       Buffers: shared hit=17361
+                                       ->  Gather Merge  (cost=29415.71..29487.53 rows=556 width=68) (actual time=96.984..100.992 rows=791 loops=1)
+                                             Workers Planned: 2
+                                             Workers Launched: 2
+                                             Buffers: shared hit=17361
+                                             ->  Partial GroupAggregate  (cost=28415.68..28423.33 rows=278 width=68) (actual time=93.143..94.584 rows=264 loops=3)
+                                                   Group Key: s.branch_key
+                                                   Buffers: shared hit=17361
+                                                   ->  Sort  (cost=28415.68..28416.38 rows=278 width=15) (actual time=93.122..93.734 rows=5669 loops=3)
+                                                         Sort Key: s.branch_key
+                                                         Sort Method: quicksort  Memory: 1022kB
+                                                         Buffers: shared hit=17361
+                                                         Worker 0:  Sort Method: quicksort  Memory: 25kB
+                                                         Worker 1:  Sort Method: quicksort  Memory: 187kB
+                                                         ->  Hash Join  (cost=8.31..28404.40 rows=278 width=15) (actual time=89.960..92.199 rows=5669 loops=3)
+                                                               Hash Cond: (s.snapshot_date_key = d_1.date_key)
+                                                               Buffers: shared hit=17347
+                                                               ->  Parallel Append  (cost=0.00..26794.92 rows=608791 width=19) (actual time=0.050..69.623 rows=486849 loops=3)
+                                                                     Buffers: shared hit=17314
+                                                                     ->  Seq Scan on fact_loan_snapshot_202601 s_1  (cost=0.00..0.00 rows=1 width=28) (actual time=0.013..0.013 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202602 s_2  (cost=0.00..0.00 rows=1 width=28) (actual time=0.010..0.010 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202603 s_3  (cost=0.00..0.00 rows=1 width=28) (actual time=0.005..0.005 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202604 s_4  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202605 s_5  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.005 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202606 s_6  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202607 s_7  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202608 s_8  (cost=0.00..0.00 rows=1 width=28) (actual time=0.003..0.004 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202701 s_13  (cost=0.00..0.00 rows=1 width=28) (actual time=0.007..0.007 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202702 s_14  (cost=0.00..0.00 rows=1 width=28) (actual time=0.007..0.007 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202703 s_15  (cost=0.00..0.00 rows=1 width=28) (actual time=0.011..0.011 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202704 s_16  (cost=0.00..0.00 rows=1 width=28) (actual time=0.009..0.009 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202705 s_17  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202706 s_18  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202707 s_19  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202708 s_20  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202709 s_21  (cost=0.00..0.00 rows=1 width=28) (actual time=0.005..0.005 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202710 s_22  (cost=0.00..0.00 rows=1 width=28) (actual time=0.007..0.007 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202711 s_23  (cost=0.00..0.00 rows=1 width=28) (actual time=0.003..0.003 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_202712 s_24  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.005 rows=0 loops=1)
+                                                                     ->  Seq Scan on fact_loan_snapshot_default s_25  (cost=0.00..0.00 rows=1 width=28) (actual time=0.004..0.004 rows=0 loops=1)
+                                                                     ->  Parallel Seq Scan on fact_loan_snapshot_202611 s_11  (cost=0.00..7917.30 rows=205930 width=19) (actual time=0.007..15.314 rows=164744 loops=3)
+                                                                           Buffers: shared hit=5858
+                                                                     ->  Parallel Seq Scan on fact_loan_snapshot_202610 s_10  (cost=0.00..7575.30 rows=197230 width=19) (actual time=0.011..44.375 rows=473351 loops=1)
+                                                                           Buffers: shared hit=5603
+                                                                     ->  Parallel Seq Scan on fact_loan_snapshot_202612 s_12  (cost=0.00..4648.67 rows=120767 width=19) (actual time=0.007..13.087 rows=144668 loops=2)
+                                                                           Buffers: shared hit=3441
+                                                                     ->  Parallel Seq Scan on fact_loan_snapshot_202609 s_9  (cost=0.00..3609.79 rows=119779 width=19) (actual time=0.004..18.607 rows=203625 loops=1)
+                                                                           Buffers: shared hit=2412
+                                                               ->  Hash  (cost=8.30..8.30 rows=1 width=4) (actual time=0.020..0.021 rows=1 loops=3)
+                                                                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                                     Buffers: shared hit=11
+                                                                     ->  Index Scan using dim_date_full_date_key on dim_date d_1  (cost=0.28..8.30 rows=1 width=4) (actual time=0.016..0.017 rows=1 loops=3)
+                                                                           Index Cond: (full_date = '2026-12-17'::date)
+                                                                           Buffers: shared hit=11
+                           ->  Hash  (cost=11.01..11.01 rows=401 width=28) (actual time=0.186..0.187 rows=402 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 34kB
+                                 Buffers: shared hit=7
+                                 ->  Seq Scan on dim_branch b  (cost=0.00..11.01 rows=401 width=28) (actual time=0.018..0.101 rows=402 loops=1)
+                                       Buffers: shared hit=7
+ Planning:
+   Buffers: shared hit=4929
+ Planning Time: 8.450 ms
+ Execution Time: 432.655 ms
+(255 rows)
+

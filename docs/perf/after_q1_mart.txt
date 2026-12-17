@@ -1,0 +1,19 @@
+﻿                                                                     QUERY PLAN                                                                     
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=813.28..814.31 rows=412 width=56) (actual time=0.968..0.982 rows=396 loops=1)
+   Sort Key: par30_pct DESC, principal_outstanding DESC
+   Sort Method: quicksort  Memory: 61kB
+   Buffers: shared hit=321 read=2
+   ->  Bitmap Heap Scan on par_by_branch  (cost=7.48..795.39 rows=412 width=56) (actual time=0.123..0.816 rows=396 loops=1)
+         Recheck Cond: (snapshot_date = '2026-12-17'::date)
+         Heap Blocks: exact=318
+         Buffers: shared hit=318 read=2
+         ->  Bitmap Index Scan on ix_mart_par_by_branch_date_region  (cost=0.00..7.38 rows=412 width=0) (actual time=0.093..0.093 rows=396 loops=1)
+               Index Cond: (snapshot_date = '2026-12-17'::date)
+               Buffers: shared read=2
+ Planning:
+   Buffers: shared hit=151
+ Planning Time: 0.499 ms
+ Execution Time: 1.039 ms
+(15 rows)
+

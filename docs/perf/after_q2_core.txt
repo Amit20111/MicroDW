@@ -1,0 +1,72 @@
+﻿                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=29161.92..29191.16 rows=11697 width=151) (actual time=216.429..219.428 rows=72 loops=1)
+   Sort Key: (to_char((date_trunc('month'::text, (r.due_date)::timestamp with time zone)), 'YYYY-MM'::text)), b.region_name
+   Sort Method: quicksort  Memory: 31kB
+   Buffers: shared hit=6968 read=1640
+   ->  Finalize HashAggregate  (cost=27932.93..28371.56 rows=11697 width=151) (actual time=216.253..219.341 rows=72 loops=1)
+         Group Key: (date_trunc('month'::text, (r.due_date)::timestamp with time zone)), b.region_name
+         Batches: 1  Memory Usage: 465kB
+         Buffers: shared hit=6965 read=1640
+         ->  Gather  (cost=24950.19..27523.53 rows=23394 width=91) (actual time=215.829..218.950 rows=90 loops=1)
+               Workers Planned: 2
+               Workers Launched: 2
+               Buffers: shared hit=6965 read=1640
+               ->  Partial HashAggregate  (cost=23950.19..24184.13 rows=11697 width=91) (actual time=212.911..212.968 rows=30 loops=3)
+                     Group Key: date_trunc('month'::text, (r.due_date)::timestamp with time zone), b.region_name
+                     Batches: 1  Memory Usage: 433kB
+                     Buffers: shared hit=6965 read=1640
+                     Worker 0:  Batches: 1  Memory Usage: 433kB
+                     Worker 1:  Batches: 1  Memory Usage: 433kB
+                     ->  Hash Join  (cost=16.05..19226.12 rows=314938 width=31) (actual time=0.134..137.046 rows=251950 loops=3)
+                           Hash Cond: (r.branch_key = b.branch_key)
+                           Buffers: shared hit=6965 read=1640
+                           ->  Parallel Append  (cost=0.00..16799.96 rows=314938 width=20) (actual time=0.017..63.493 rows=251950 loops=3)
+                                 Buffers: shared hit=6916 read=1640
+                                 ->  Parallel Seq Scan on fact_repayment_202605 r_5  (cost=0.00..1470.95 rows=42864 width=20) (actual time=0.027..11.160 rows=72868 loops=1)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=552 read=276
+                                 ->  Parallel Seq Scan on fact_repayment_202606 r_6  (cost=0.00..1453.67 rows=42378 width=20) (actual time=0.012..9.709 rows=72043 loops=1)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=804 read=14
+                                 ->  Parallel Seq Scan on fact_repayment_202604 r_4  (cost=0.00..1416.18 rows=41279 width=20) (actual time=0.051..11.740 rows=70174 loops=1)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=9 read=788
+                                 ->  Parallel Seq Scan on fact_repayment_202607 r_7  (cost=0.00..1337.76 rows=38984 width=20) (actual time=0.018..17.035 rows=66273 loops=1)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=753
+                                 ->  Parallel Seq Scan on fact_repayment_202612 r_12  (cost=0.00..1304.48 rows=38899 width=18) (actual time=0.008..9.841 rows=66128 loops=1)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=721
+                                 ->  Parallel Seq Scan on fact_repayment_202603 r_3  (cost=0.00..1302.36 rows=37957 width=20) (actual time=0.012..17.110 rows=64527 loops=1)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=187 read=546
+                                 ->  Parallel Seq Scan on fact_repayment_202611 r_11  (cost=0.00..1257.71 rows=36647 width=20) (actual time=0.012..7.447 rows=62300 loops=1)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=708
+                                 ->  Parallel Seq Scan on fact_repayment_202608 r_8  (cost=0.00..1222.95 rows=35664 width=20) (actual time=0.008..2.862 rows=20209 loops=3)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=688
+                                 ->  Parallel Seq Scan on fact_repayment_202601 r_1  (cost=0.00..1177.76 rows=34317 width=20) (actual time=0.011..8.133 rows=29170 loops=2)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=647 read=16
+                                 ->  Parallel Seq Scan on fact_repayment_202610 r_10  (cost=0.00..1149.29 rows=33486 width=20) (actual time=0.004..16.234 rows=56926 loops=1)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=647
+                                 ->  Parallel Seq Scan on fact_repayment_202609 r_9  (cost=0.00..1095.98 rows=31932 width=20) (actual time=0.008..13.056 rows=54284 loops=1)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=617
+                                 ->  Parallel Seq Scan on fact_repayment_202602 r_2  (cost=0.00..1036.19 rows=30212 width=20) (actual time=0.012..7.040 rows=51361 loops=1)
+                                       Filter: ((due_date >= '2026-01-01'::date) AND (due_date < '2027-01-01'::date))
+                                       Buffers: shared hit=583
+                           ->  Hash  (cost=11.02..11.02 rows=402 width=11) (actual time=0.084..0.085 rows=402 loops=3)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 26kB
+                                 Buffers: shared hit=21
+                                 ->  Seq Scan on dim_branch b  (cost=0.00..11.02 rows=402 width=11) (actual time=0.008..0.043 rows=402 loops=3)
+                                       Buffers: shared hit=21
+ Planning:
+   Buffers: shared hit=1595
+ Planning Time: 3.404 ms
+ Execution Time: 220.184 ms
+(68 rows)
+
