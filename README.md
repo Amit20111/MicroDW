@@ -1,36 +1,40 @@
 <div align="center">
 
-# MicroDW — Microfinance Data Warehouse
+# MicroDW — Microfinance Data Warehouse & Analytics Platform
 
-**MicroDW simulates the data platform behind a microfinance programme—showing how to load, validate, secure, back up, monitor, and report on loan and savings data so management gets accurate MIS numbers on time without hurting the live system or exposing member data.**
+**An end-to-end PostgreSQL 16 data warehouse, incremental ETL & data quality platform, BI reporting suite, and production-style database operations stack built for microfinance portfolio management.**
 
 [![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/docs/16/)
+[![SQL & PL/pgSQL](https://img.shields.io/badge/SQL_%26_PL%2FpgSQL-ETL_%26_DQ-336791?style=for-the-badge&logo=postgresql&logoColor=white)](sql/05_etl_procedures.sql)
+[![Microsoft Power BI](https://img.shields.io/badge/Microsoft_Power_BI-PBIP_%2B_DAX-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](docs/powerbi/README.md)
+[![Python 3](https://img.shields.io/badge/Python-OpenPyXL_%2B_psycopg-3776AB?style=for-the-badge&logo=python&logoColor=white)](scripts/make_monthly_pack.py)
 [![Docker Compose](https://img.shields.io/badge/Docker_Compose-6_Services-2496ED?style=for-the-badge&logo=docker&logoColor=white)](docker-compose.yml)
-[![PL/pgSQL](https://img.shields.io/badge/SQL_%26_PL%2FpgSQL-Core_ETL-336791?style=for-the-badge&logo=postgresql&logoColor=white)](sql/05_etl_procedures.sql)
-[![Power BI](https://img.shields.io/badge/Microsoft_Power_BI-PBIP_%2B_DAX-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](docs/powerbi/README.md)
-[![Prometheus](https://img.shields.io/badge/Prometheus-Alerts_%26_Metrics-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)](docker/monitoring/alerts.yml)
-[![Grafana](https://img.shields.io/badge/Grafana-Ops_Dashboard-F46800?style=for-the-badge&logo=grafana&logoColor=white)](docker/monitoring/grafana/provisioning/dashboards/microdw_ops.json)
-[![Python 3.14](https://img.shields.io/badge/Python-Excel_MIS_Pack-3776AB?style=for-the-badge&logo=python&logoColor=white)](scripts/make_monthly_pack.py)
-[![Data](https://img.shields.io/badge/Data-100%25_Synthetic-2ECC71?style=for-the-badge)](docs/problem_statement.md)
-
-[![Milestone 1](https://img.shields.io/badge/M1_Foundation-Complete-success?style=flat-square)](docs/data_dictionary.md)
-[![Milestone 2](https://img.shields.io/badge/M2_ETL_%26_DQ-Complete-success?style=flat-square)](docs/etl_design.md)
-[![Milestone 3](https://img.shields.io/badge/M3_Tuning_%26_MIS-Complete-success?style=flat-square)](docs/performance_results.md)
-[![Milestone 4](https://img.shields.io/badge/M4_Security_%26_Ops-Complete-success?style=flat-square)](docs/security_notes.md)
+[![Prometheus](https://img.shields.io/badge/Prometheus-Alerting-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)](docker/monitoring/alerts.yml)
+[![Grafana](https://img.shields.io/badge/Grafana-Monitoring-F46800?style=for-the-badge&logo=grafana&logoColor=white)](docker/monitoring/grafana/provisioning/dashboards/microdw_ops.json)
+[![Bash & Cron](https://img.shields.io/badge/Bash_%26_Cron-Automation-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)](scripts/run_etl.sh)
+[![draw.io](https://img.shields.io/badge/draw.io-Architecture-F08705?style=for-the-badge&logo=diagramsdotnet&logoColor=white)](docs/architecture.drawio)
+[![Synthetic Data](https://img.shields.io/badge/Data-100%25_Synthetic-2ECC71?style=for-the-badge)](docs/problem_statement.md)
 
 </div>
 
 ---
 
-> **Personal Project Disclaimer:** MicroDW is a **personal portfolio project built on 100% synthetic data**. Every member name (`Member 0000001`), national ID (`SYN##########`), phone number (`000-####-####`), branch, and loan transaction is deterministically generated—no real people or institutions are represented. **Every row count, query timing, restore duration, and test result below comes directly from saved command output under [`docs/`](docs/).**
+> **Note:** MicroDW is a personal portfolio project built on **100% synthetic data** (no real personal, institutional, or financial records are included). Every metric, row count, query timing, and recovery duration below is measured directly from saved command logs under [`docs/`](docs/).
 
 ---
 
-## Problem Statement
+## Executive Summary
 
-A microfinance institution running **400 branches across 6 regions** manages hundreds of thousands of borrowers and millions of weekly loan instalments in an operational Loan Management System (LMS). Querying the LMS directly for portfolio risk (**PAR30**, overdue buckets, 12-month collection rate) degrades branch operations, overwrites historical branch/member attribution, lets operational defects enter management reports, and exposes sensitive PII without tested backups, PITR, monitoring, or incident runbooks.
+MicroDW models the data platform of a microfinance institution operating **400 branches across 6 regions** with hundreds of thousands of borrowers and millions of weekly loan instalments. It separates analytical reporting from transactional loan operations while delivering:
 
-**MicroDW** delivers both the **data warehouse / MIS engineering half** and the **PostgreSQL server administration / operations half** in one reproducible Docker Compose stack. See the full [Problem Statement](docs/problem_statement.md).
+| Pillar | Measured Result |
+|---|---|
+| **Warehouse Scale** | **3.12M** weekly repayments (73 monthly partitions), **1.46M** daily loan snapshots, **900K** savings txns, **240K** loans, **180K** members |
+| **Query Performance** | **111× – 199× speedup** (`423.7 ms → 2.1 ms`; up to **99.7%** fewer shared buffer reads via partition pruning, covering indexes & marts) |
+| **Pipeline Reliability** | Atomic, idempotent incremental ETL (`0` duplicate writes on rerun), **15** automated DQ checks, and a fail-safe mart refresh gate |
+| **Security & Governance** | Least-privilege RBAC, PII-masked views, native PostgreSQL Row-Level Security (**19 / 19** checks passing), connection & DDL audit logs |
+| **Disaster Recovery** | Verified `pg_dump` full restore in **61.74 s** (`0` row diffs across 19 tables) & isolated Point-in-Time Recovery in **45.56 s** (`100 / 100` rows) |
+| **Observability & Ops** | Live **Prometheus** (4 alert rules) + **Grafana** (6-panel ops dashboard) + **3** live-tested incident runbooks |
 
 ---
 
@@ -38,7 +42,7 @@ A microfinance institution running **400 branches across 6 regions** manages hun
 
 <p align="center">
   <a href="docs/architecture.drawio.svg">
-    <img src="docs/architecture.drawio.svg" alt="MicroDW Multi-Colored draw.io Architecture Diagram" width="100%" />
+    <img src="docs/architecture.drawio.svg" alt="MicroDW End-to-End Architecture Diagram" width="100%" />
   </a>
 </p>
 
@@ -48,122 +52,89 @@ A microfinance institution running **400 branches across 6 regions** manages hun
   </a>
   &nbsp;
   <a href="docs/architecture.drawio">
-    <img src="https://img.shields.io/badge/Source-docs%2Farchitecture.drawio-334155?style=for-the-badge" alt="draw.io Source File" />
+    <img src="https://img.shields.io/badge/Diagram_Source-architecture.drawio-334155?style=for-the-badge" alt="draw.io Source File" />
   </a>
 </p>
 
-<details>
-<summary><b>View Interactive Color-Coded Mermaid Diagram</b></summary>
-
-```mermaid
-flowchart LR
-    classDef srcStyle fill:#0284C7,stroke:#38BDF8,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
-    classDef stgStyle fill:#0369A1,stroke:#7DD3FC,stroke-width:2px,stroke-dasharray:5 3,color:#E0F2FE,font-weight:bold
-    classDef coreStyle fill:#6D28D9,stroke:#A78BFA,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
-    classDef dqStyle fill:#D97706,stroke:#FBBF24,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
-    classDef skipStyle fill:#BE123C,stroke:#FB7185,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
-    classDef martStyle fill:#059669,stroke:#34D399,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
-    classDef rlsStyle fill:#9D174D,stroke:#F472B6,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
-    classDef cronStyle fill:#0891B2,stroke:#22D3EE,stroke-width:2px,color:#FFFFFF,font-weight:bold
-    classDef bkpStyle fill:#E11D48,stroke:#FDA4AF,stroke-width:2px,color:#FFFFFF,font-weight:bold
-    classDef monStyle fill:#EA580C,stroke:#FB923C,stroke-width:2.5px,color:#FFFFFF,font-weight:bold
-
-    SRC[("src.*<br/>Simulated LMS<br/>6 tables + updated_at")]:::srcStyle -->|"watermark - 10 min"| STG["staging.*<br/>UNLOGGED"]:::stgStyle
-    STG -->|"Atomic Upsert + SCD2"| CORE[("core.*<br/>Star Schema + RLS<br/>5 dims + 4 facts")]:::coreStyle
-    CORE -->|"90-day daily"| SNAP["core.fact_loan_snapshot<br/>Monthly Partitions"]:::coreStyle
-    CORE --> DQ["dq.run_checks<br/>15 Checks"]:::dqStyle
-    SNAP --> DQ
-    DQ -->|"0 CRITICAL fails"| MART[("mart.*<br/>3 Materialized Views<br/>1.0–3.9 ms")]:::martStyle
-    DQ -->|"Any CRITICAL fail"| SKIP["SKIPPED + ALERT"]:::skipStyle
-    MART -->|"report_reader"| PBI["Power BI Desktop<br/>.pbip • 26 DAX • 4 Pages"]:::dqStyle
-    MART -->|"report_reader"| XL["Excel MIS Pack<br/>30 SUMIFS + Pivot + CF"]:::martStyle
-    CORE -->|"branch_analyst RLS"| ANA["analyst_padma /<br/>analyst_meghna"]:::rlsStyle
-    CRON["etl-cron 02:30 Dhaka<br/>scripts/run_etl.sh"]:::cronStyle -.orchestrates & logs<br/>FAILED out-of-band.-> LOG[("etl.run_log")]:::cronStyle
-    CORE -->|"pg_dump + basebackup + WAL"| BKP[("Backups & PITR<br/>Restore 61.7s / PITR 45.6s")]:::bkpStyle
-    CORE -->|"dwh_monitor"| EXP["postgres_exporter +<br/>node_exporter"]:::monStyle
-    EXP --> PROM["Prometheus :9090<br/>4 Alert Rules"]:::monStyle
-    PROM --> GRAF["Grafana :3001<br/>6-Panel Ops Dashboard"]:::monStyle
-```
-
-</details>
-
 ---
 
-## Job Requirement → Project Mapping
+## Technology Stack & Tools
 
-| Job Requirement | How MicroDW Demonstrates It | Verified Evidence |
+| Layer | Technologies & Tools | How They Are Used |
 |---|---|---|
-| **Dimensional Data Modeling** | Kimball star schema (5 conformed dims, 4 facts with documented grains, SCD Type 2 on `dim_branch` & `dim_member`, monthly range-partitioned `fact_repayment` & `fact_loan_snapshot`) | [data_dictionary.md](docs/data_dictionary.md), [02_dimensions.sql](sql/02_dimensions.sql), [03_facts.sql](sql/03_facts.sql) |
-| **Incremental ETL & Data Quality** | Watermark-driven PL/pgSQL procedures, `INSERT ... ON CONFLICT DO UPDATE` with `IS DISTINCT FROM` guards, out-of-band `FAILED` wrapper logging, cron scheduling, 15 DQ checks & critical mart gate | [etl_design.md](docs/etl_design.md), [test_idempotency.txt](docs/m2/test_idempotency.txt), [test_kill_midway.txt](docs/m2/test_kill_midway.txt), [test_dq_gate.txt](docs/m2/test_dq_gate.txt) |
-| **SQL Performance Tuning** | Covering indexes (`INCLUDE`), direct partition-key pruning (73 → 12 partitions), `VACUUM ANALYZE`, pre-aggregated marts, and a cost-based unused-index study—all measured with `EXPLAIN (ANALYZE, BUFFERS)` | [performance_results.md](docs/performance_results.md), [docs/perf/](docs/perf/) |
-| **MIS & BI Reporting** | Written KPI specification (`PAR30`, capped collection rate, dropout rate, overdue buckets), 4-page **Microsoft Power BI Desktop** project (`.pbip`, star schema, 26 DAX measures, Region → Area → Branch hierarchy & RLS), and automated Excel MIS pack (`SUMIFS`, Pivot Table, conditional formatting) | [metric_definitions.md](docs/metric_definitions.md), [powerbi/MicroDW_MIS.pbip](powerbi/MicroDW_MIS.pbip), [docs/powerbi/](docs/powerbi/README.md), [make_monthly_pack.py](scripts/make_monthly_pack.py) |
-| **Database Security & Governance** | Least-privilege roles (`dwh_admin`, `etl_runner`, `report_reader`, `branch_analyst` with personal logins `analyst_padma` / `analyst_meghna`), PII-masked view, native region RLS, SSL/`pg_hba.conf` hardening, connection & DDL logging | [08_security.sql](sql/08_security.sql), [security_notes.md](docs/security_notes.md), [test_security.txt](docs/m4/test_security.txt), [audit_log_sample.txt](docs/m4/audit_log_sample.txt) |
-| **Backup, Restore & PITR** | Automated `pg_dump -Fc` with `pg_restore --list` verification & 7-day retention, `pg_basebackup` + continuous WAL archiving, timed second-database restore drill, and scripted Point-in-Time Recovery drill | [nightly_backup.txt](docs/m4/nightly_backup.txt), [base_backup.txt](docs/m4/base_backup.txt), [restore_drill.txt](docs/m4/restore_drill.txt), [pitr_drill.txt](docs/m4/pitr_drill.txt) |
-| **Monitoring, Alerting & Incident Ops** | `pg_stat_statements`, `postgres_exporter`, `node_exporter`, Prometheus (disk > 80% & backup > 26h alerts), Grafana 6-panel ops dashboard, and 3 incident runbooks verified by breaking the system on purpose | [monitoring_verification.txt](docs/m4/monitoring_verification.txt), [01_disk_full_wal.md](docs/runbooks/01_disk_full_wal.md), [02_db_wont_start.md](docs/runbooks/02_db_wont_start.md), [03_runaway_query.md](docs/runbooks/03_runaway_query.md) |
+| **Database & Data Warehouse** | **PostgreSQL 16**, **SQL**, **PL/pgSQL** | 6-layer schema (`src`, `staging`, `core`, `mart`, `etl`, `dq`), Kimball star schema, SCD Type 2 dimensions, monthly declarative range partitioning, covering indexes (`INCLUDE`), materialized views, native Row-Level Security, `pg_stat_statements` |
+| **ETL & Scheduling** | **PL/pgSQL Procedures**, **Bash**, **Linux `cron`**, **`flock`** | Watermark-based incremental extraction (`updated_at`), `UNLOGGED` staging tables, atomic `INSERT ... ON CONFLICT DO UPDATE` upserts, out-of-band failure logging, scheduled nightly container (`02:30 Asia/Dhaka`) |
+| **Business Intelligence** | **Microsoft Power BI Desktop** (`.pbip`), **Power Query (M)**, **DAX**, **TMSL** | Version-controlled Power BI Project with 7-table star schema, `Region → Area → Branch` hierarchy, **26** DAX measures (semi-additive snapshots, weighted PAR, capped collection rate, WoW basis points), built-in RLS roles, and 4 interactive report pages |
+| **Automated MIS Reporting** | **Python 3**, **OpenPyXL**, **psycopg** | Generates an executive 5-sheet Excel Monthly MIS Pack (`.xlsx`) connected via a read-only role, featuring **30** live `SUMIFS` formulas, a Pivot-ready Excel Table (`4,752` rows), and conditional formatting for branches exceeding the 10% PAR30 threshold |
+| **Backup & Disaster Recovery** | **`pg_dump -Fc`**, **`pg_restore`**, **`pg_basebackup`**, **WAL Archiving / PITR** | Compressed custom dumps verified via `pg_restore --list` with 7-day retention & atomic staging, physical base backups, continuous WAL archiving (`wal_level=replica`), automated timed restore drills, and scripted Point-in-Time Recovery |
+| **Monitoring & Alerting** | **Prometheus**, **Grafana**, **`postgres_exporter`**, **`node_exporter`** | Real-time metrics for connections, disk utilization, longest active query, ETL freshness, backup SLA age, and WAL archiver health; 4 Prometheus alert rules (disk > 80%, backup > 26h, archive failure, ETL stale) and a provisioned 6-panel Grafana dashboard |
+| **Infrastructure & Tooling** | **Docker**, **Docker Compose**, **Git**, **draw.io** | Reproducible 6-container platform with named volumes, drop-in PostgreSQL configuration (`conf.d`), automated bash verification suites, and `.drawio.svg` architecture documentation |
 
 ---
 
-## Real Measured Results
+## Core Engineering Capabilities
 
-### M1 — Foundation & Synthetic Scale (`tag: m1`)
-* Default laptop scale (`REPAY_TARGET=3,000,000`, `AS_OF=2026-12-15`; generator **77 s**, initial full load **239 s**; scalable to `10M`):
-  * `core.fact_repayment`: **3,119,656** rows (73 monthly partitions; `default`: **0**), `core.fact_loan_snapshot`: **1,426,533** rows (90-day window), `core.fact_savings`: **900,077**, `core.fact_disbursement`: **240,000**, `core.dim_member`: **180,001**, `core.dim_branch`: **401** (400 branches in 6 regions + `-1` Unknown).
-* **Planted defects verified ([m1_planted_errors.txt](docs/m1_planted_errors.txt)):** **200** duplicate national IDs, **500** null phone numbers, **50** negative balances, **4** zero-loan branches; **9.82%** late payers (>7 days); **1,501** loans in `90+` DPD.
+### 1. Dimensional Data Modeling & Partitioning
+* **Kimball Star Schema ([`data_dictionary.md`](docs/data_dictionary.md)):** 5 conformed dimensions (`dim_date`, SCD Type 2 `dim_branch` & `dim_member` with `row_hash` change detection and half-open `[valid_from, valid_to)` intervals, SCD Type 1 `dim_product` & `dim_loan`, plus `-1` Unknown sentinel keys) and 4 fact tables with explicitly documented grains.
+* **Declarative Partitioning ([`03_facts.sql`](sql/03_facts.sql)):** `core.fact_repayment` (**3,119,656** rows) is range-partitioned monthly on `due_date` across 73 partitions (with `due_date` in the composite PK and `ON CONFLICT` target). `core.fact_loan_snapshot` (**1,460,546** rows) is partitioned monthly on `snapshot_date` over a rolling 90-day window.
+* **Deterministic Synthetic Data ([`10_generate_src.sql`](sql/gen/10_generate_src.sql)):** Pure-SQL `generate_series` + deterministic hashing (`hashint8extended`) producing realistic weekly schedules, seasonal disbursement peaks, **9.82%** late payers, a **90+ DPD** long tail (`1,501` loans), and intentionally planted operational anomalies (**200** duplicate NIDs, **500** null phones, **50** negative loan balances, **4** zero-loan branches) to test downstream quality checks.
 
-### M2 — Incremental ETL & Data Quality (`tag: m2`)
-* **15 DQ checks ([dq_check_result_latest.txt](docs/m2/dq_check_result_latest.txt)):** **9 / 9 `CRITICAL` PASS** (exact `src` vs `core` count & sum parity to the paisa, `0` unknown keys, `0` SCD2 errors, `-0.654%` day-over-day delta); **5 `WARNING` checks** catch all planted defects.
-* **Automated tests:** Idempotency **PASS** (**0** rows inserted/updated on rerun, identical checksums); Mid-job kill **PASS** (rollback verified, `FAILED` logged out-of-band, **300** payments recovered on rerun); Critical DQ gate **PASS** (`etl.refresh_marts` logged `SKIPPED`).
+### 2. Incremental ETL & Automated Data Quality Gate
+* **Atomic, Idempotent Loads ([`05_etl_procedures.sql`](sql/05_etl_procedures.sql), [`etl_design.md`](docs/etl_design.md)):** Each procedure reads a watermark (`etl.watermark`) with a 10-minute late-commit overlap, stages into `UNLOGGED` tables, upserts with `IS DISTINCT FROM` guards so unchanged rows are untouched, advances the watermark, and logs row counts & duration to `etl.run_log` in one transaction.
+* **Out-of-Band Failure Auditing ([`run_etl.sh`](scripts/run_etl.sh)):** Because a rolled-back PostgreSQL transaction also rolls back its own log row, the shell wrapper catches any non-zero exit, records `FAILED` in `etl.run_log` over a separate connection, emits an `ALERT:`, and halts the batch safely.
+* **15 Automated Data Quality Checks ([`06_dq_checks.sql`](sql/06_dq_checks.sql)):** **9 `CRITICAL`** reconciliation/integrity checks (exact `src` vs `core` row counts and currency sums to the paisa, unknown keys, default partition, SCD2 integrity, >5% day-over-day portfolio jump) and **6 `WARNING`** checks catching every planted operational defect. Any `CRITICAL` failure blocks `etl.refresh_marts` (`SKIPPED`).
+* **Automated Proof Suites:**
+  * **Idempotency ([`test_idempotency.txt`](docs/m2/test_idempotency.txt)):** `PASS` — consecutive reruns produce identical 64-bit table fingerprints across all 8 `core` tables and **0** inserted/updated rows.
+  * **Crash Recovery ([`test_kill_midway.txt`](docs/m2/test_kill_midway.txt)):** `PASS` — terminating `etl.load_repayments` mid-transaction leaves `fact_repayment` and its watermark untouched, logs `FAILED` out-of-band, and recovers all **300** payments cleanly on rerun.
+  * **DQ Gate ([`test_dq_gate.txt`](docs/m2/test_dq_gate.txt)):** `PASS` — simulated late parent feed triggers 3 `CRITICAL` failures and blocks mart refreshes.
 
-### M3 — Query Tuning, Marts & MIS Reporting (`tag: m3`)
-Measured with `EXPLAIN (ANALYZE, BUFFERS)` ([performance_results.md](docs/performance_results.md), raw plans in [`docs/perf/`](docs/perf/)):
+### 3. SQL Performance Engineering
+All measurements captured via `EXPLAIN (ANALYZE, BUFFERS)` on PostgreSQL 16 (full write-up in [`performance_results.md`](docs/performance_results.md), raw query plans in [`docs/perf/`](docs/perf/)):
 
-| Query | Before (`core` naive) | After (`core` pruned + indexed) | After (`mart`) | Speedup (Mart) | Buffer Reduction |
+| Analytical Query | Baseline (`core` unindexed) | Tuned (`core` pruned + indexed) | Reporting Mart (`mart.*`) | Total Speedup | Buffer Reduction |
 |---|---:|---:|---:|---:|---:|
-| **Q1: PAR30 by branch (1 day)** | 165.809 ms *(17,393 buffers)* | 13.605 ms *(3,077 buffers)* | **1.039 ms** *(323 buffers)* | **159.6×** | **−98.1%** |
-| **Q2: Collection rate (12 months)** | 423.736 ms *(35,426 buffers)* | 220.184 ms *(8,608 buffers)* | **2.124 ms** *(113 buffers)* | **199.5×** | **−99.7%** |
-| **Q3: Top 3 branches per region** | 432.655 ms *(52,758 buffers)* | 97.532 ms *(11,653 buffers)* | **3.880 ms** *(439 buffers)* | **111.5×** | **−99.2%** |
+| **PAR30 by Branch (1 Day)** | 165.809 ms *(17,393 buffers)* | 13.605 ms *(3,077 buffers)* | **1.039 ms** *(323 buffers)* | **159.6×** | **−98.1%** |
+| **12-Month Collection Rate** | 423.736 ms *(35,426 buffers)* | 220.184 ms *(8,608 buffers)* | **2.124 ms** *(113 buffers)* | **199.5×** | **−99.7%** |
+| **Top 3 Branches per Region** | 432.655 ms *(52,758 buffers)* | 97.532 ms *(11,653 buffers)* | **3.880 ms** *(439 buffers)* | **111.5×** | **−99.2%** |
 
-* **Unused-index study:** `dpd_bucket = 'current'` (~80% of rows) → planner skips index (`Parallel Seq Scan`, **106.212 ms**); `dpd_bucket = '61-90'` (~0.7% of rows) → planner uses `Bitmap Index Scan` (**17.080 ms**).
-* **BI & Excel:** **Microsoft Power BI Desktop** project ([`powerbi/MicroDW_MIS.pbip`](powerbi/MicroDW_MIS.pbip), star schema with 7 Postgres tables, `Region → Area → Branch` hierarchy, **26** DAX measures including semi-additive `Active Portfolio` & `PAR30 WoW bps`, `Padma_Analyst`/`Meghna_Analyst` RLS roles, and 4 report pages); Excel pack with 5 sheets, **30** `SUMIFS` formulas, conditional formatting above **10% PAR30** (**217** branches flagged), and a **4,752-row** Pivot Table.
+* **Cost-Based Index Selectivity Study ([`unused_index_example.txt`](docs/perf/unused_index_example.txt)):** Demonstrates PostgreSQL's planner intentionally skipping `ix_fact_loan_snapshot_dpd_bucket` for low-selectivity `dpd_bucket = 'current'` (~80% of rows → `Parallel Seq Scan`, **106.212 ms**) while selecting `Bitmap Index Scan` for high-selectivity `dpd_bucket = '61-90'` (~0.7% of rows → **17.080 ms**).
 
-### M4 — Security, Backup, PITR, Monitoring & Ops (`tag: m4`)
-* **RBAC, PII Masking & RLS ([test_security.txt](docs/m4/test_security.txt)):** **19 / 19 PASS** — `analyst_padma` sees only `Padma` (**72** branches, **3,239** active loans, **0** non-Padma rows); `report_reader` & analysts denied raw `core.dim_member`, `src.*`, and all writes; `core.v_dim_member_masked` hides NID/phone (`SYN******9770`, `***-****-6810`).
-* **Backups & Measured Restore / PITR:**
-  * Logical backup (`nightly_backup.sh`): **157 MB**, **1,114** TOC entries verified with `pg_restore --list`, **39 s**.
-  * Timed restore drill (`restore_drill.sh`): **61.74 s** into `microdw_restore_drill`, **0** row-count differences across all 19 `src`/`core`/`mart` tables.
-  * Physical base backup (`base_backup.sh`): **389 MB**, **64 s**, continuous WAL archiving active.
-  * Point-in-Time Recovery drill ([pitr_drill.txt](docs/m4/pitr_drill.txt)): **100** rows deleted at `10:09:37+00`, recovered in an isolated `postgres:16` instance to `10:08:37+00` (**1 minute prior**) in **45.56 s** — all **100 / 100** rows recovered.
-* **Monitoring:** Prometheus (`http://localhost:9090`) scraping `postgres_exporter` & `node_exporter` (**UP**) with 4 alert rules (`MicroDWDiskUsageHigh > 80%`, `MicroDWBackupStale > 26h`, `MicroDWArchiveCommandFailing`, `MicroDWETLStale`); Grafana (`http://localhost:3001`) with 6-panel ops dashboard.
-* **Tested Incident Runbooks (all 3 broken & recovered on purpose):**
-  1. [01_disk_full_wal.md](docs/runbooks/01_disk_full_wal.md) — Broke `archive_command = '/bin/false'` (`failed_count`: 0 → 3, `.ready` WAL piled up), fixed `archive_command` (**never deleted WAL by hand**), PostgreSQL archived & cleared `.ready` back to **0**.
-  2. [02_db_wont_start.md](docs/runbooks/02_db_wont_start.md) — Injected invalid `conf.d` parameter (`Status=restarting ExitCode=1`), diagnosed via `docker logs`, removed bad file, restarted healthy (`3,119,668` repayments intact).
-  3. [03_runaway_query.md](docs/runbooks/03_runaway_query.md) — Launched 120 s `report_reader` query, diagnosed PID `1722` via `pg_stat_activity`, cancelled cleanly via `pg_cancel_backend(1722)`.
+### 4. Business Intelligence & Automated Excel MIS Pack
+* **Single Source of KPI Truth ([`metric_definitions.md`](docs/metric_definitions.md)):** Standardized definitions for **PAR30** (full outstanding principal of loans >30 DPD), **capped collection rate** (`LEAST(paid_amount, due_amount)` so overpayments never mask defaults), **semi-additive outstanding portfolio**, **disbursement**, **dropout rate**, and **overdue aging buckets** (`current`, `1-30`, `31-60`, `61-90`, `90+`).
+* **Microsoft Power BI Desktop ([`powerbi/MicroDW_MIS.pbip`](powerbi/MicroDW_MIS.pbip), [`docs/powerbi/`](docs/powerbi/README.md)):** Connects via read-only `report_reader` (using regular views over `mart.*` materialized views for PostgreSQL Navigator compatibility). Includes a 7-table star schema, `Region → Area → Branch` hierarchy, **26 DAX measures** ([`dax_measures.dax`](docs/powerbi/dax_measures.dax)), **4 report pages** (*Portfolio Overview*, *PAR Trend by Region*, *Collection Performance*, *Branch Drill-Down*), and `Padma_Analyst`/`Meghna_Analyst` RLS roles.
+* **Monthly Excel MIS Pack ([`make_monthly_pack.py`](scripts/make_monthly_pack.py)):** Generates a formatted 5-sheet workbook (`Executive Summary`, `Portfolio Trend`, `PAR by Branch`, `Collection Rate`, `Pivot Data`) featuring **30** live `SUMIFS` regional rollups, conditional formatting highlighting branches above the 10% PAR30 threshold (**217** of 396 branches), and a pure monthly-grain **4,752-row** Pivot Table (`MicroDW_PivotData`).
 
----
+### 5. Security, Governance & Audit Logging
+* **Least-Privilege RBAC ([`08_security.sql`](sql/08_security.sql), [`security_notes.md`](docs/security_notes.md)):** Separate roles for administration (`dwh_admin`), ETL execution (`etl_runner`), BI consumption (`report_reader`), monitoring (`dwh_monitor` in `pg_monitor`), and regional analysis (`branch_analyst` `NOLOGIN` group with individual logins `analyst_padma` and `analyst_meghna` — zero shared credentials).
+* **PII Masking & Native Row-Level Security:** Restricted roles are denied raw `core.dim_member` and read masked identifiers via `core.v_dim_member_masked` (`SYN******9770`, `***-****-6810`). Native RLS on `core.dim_branch` and all 4 fact tables scopes queries by unforgeable `session_user` via `SECURITY DEFINER` helpers (**19 / 19** security checks passing in [`test_security.txt`](docs/m4/test_security.txt)).
+* **Auditability & Hardening:** Live `log_connections`, `log_disconnections`, `log_statement = 'ddl'`, and `log_min_duration_statement = 1000` ([`audit_log_sample.txt`](docs/m4/audit_log_sample.txt)), paired with a production TLS 1.3 + `scram-sha-256` `pg_hba.conf` blueprint.
 
-## 5-Minute Live Demo Script
-
-1. **Minute 1 — Star Schema & Partitioning:** Show [data_dictionary.md](docs/data_dictionary.md) ER diagram and explain why `fact_repayment` is range-partitioned monthly on `due_date` with PK `(loan_key, instalment_no, due_date)`. Run `SELECT count(*) FROM core.fact_repayment;` (`3,119,668`).
-2. **Minute 2 — Idempotent ETL, Out-of-Band Failure Logging & DQ Gate:** Show `etl.run_log` and `dq.check_result` (`0 CRITICAL`, `5 WARNING` catching the planted 200 dup NIDs / 500 null phones / 50 negative balances). Explain why a rolled-back transaction also rolls back its own log row, so `run_etl.sh` writes `FAILED` from a separate connection.
-3. **Minute 3 — Measured Query Tuning & BI Reporting:** Walk through the **159.6×–199.5×** speedup in [performance_results.md](docs/performance_results.md) and the unused-index example (`current` vs `61-90`). Open **`powerbi/MicroDW_MIS.pbip`** in Power BI Desktop to show the star model, semi-additive DAX measures, **Region → Area → Branch** drill-down, and **View as `Padma_Analyst`** RLS; then open the Excel MIS Pack to show live `SUMIFS` and conditional formatting.
-4. **Minute 4 — Security (PII Masking & Native RLS):** Run `tests/test_security.sh` (or query `core.dim_branch` side-by-side as `analyst_padma` vs `analyst_meghna`, and show `report_reader` denied on `core.dim_member` while reading `core.v_dim_member_masked`).
-5. **Minute 5 — Operations, PITR & Monitoring:** Open Grafana (`http://localhost:3001`) and Prometheus Alerts (`http://localhost:9090/alerts`). Highlight the **61.74 s** restore drill, **45.56 s** PITR drill (`100` deleted rows recovered to `-1 min`), and the golden WAL rule from Runbook 01 (*fix `archive_command`, never delete WAL files manually*).
+### 6. Backups, Point-in-Time Recovery, Monitoring & Runbooks
+* **Verified Backups & Restore Drills:**
+  * Nightly logical backup ([`nightly_backup.sh`](scripts/nightly_backup.sh)): **157 MB** custom dump (`1,114` TOC entries verified via `pg_restore --list`, **39 s**), 7-day retention, atomic `.tmp` staging.
+  * Timed restore drill ([`restore_drill.sh`](scripts/restore_drill.sh), [`restore_drill.txt`](docs/m4/restore_drill.txt)): Restored into an isolated database in **61.74 s** with **0** row-count differences across all 19 `src`/`core`/`mart` tables.
+  * Physical base backup + PITR ([`base_backup.sh`](scripts/base_backup.sh), [`pitr_drill.sh`](scripts/pitr_drill.sh), [`pitr_drill.txt`](docs/m4/pitr_drill.txt)): **389 MB** base backup (**64 s**) + continuous WAL archiving; recovered **100 / 100** deleted rows to 1 minute prior inside an isolated PostgreSQL 16 recovery container in **45.56 s**.
+* **Live Observability ([`monitoring_verification.txt`](docs/m4/monitoring_verification.txt)):** `pg_stat_statements`, `postgres_exporter`, `node_exporter`, **Prometheus** (`:9090`) with 4 alert rules (`MicroDWDiskUsageHigh > 80%`, `MicroDWBackupStale > 26h`, `MicroDWArchiveCommandFailing`, `MicroDWETLStale`), and **Grafana** (`:3001`) with an auto-provisioned 6-panel operations dashboard.
+* **Live-Tested Incident Runbooks:**
+  1. [`01_disk_full_wal.md`](docs/runbooks/01_disk_full_wal.md) — Failing `archive_command` & WAL backlog recovery without manual WAL deletion ([drill log](docs/m4/runbook01_drill.txt)).
+  2. [`02_db_wont_start.md`](docs/runbooks/02_db_wont_start.md) — Startup failure triage via `docker logs`, config recovery, and zero-data-loss verification ([drill log](docs/m4/runbook02_drill.txt)).
+  3. [`03_runaway_query.md`](docs/runbooks/03_runaway_query.md) — Active session diagnosis (`pg_stat_activity`) and graceful query cancellation via `pg_cancel_backend()` ([drill log](docs/m4/runbook03_drill.txt)).
 
 ---
 
 ## Quick Start
 
 ```powershell
-# 1. Configure local secrets (.env is git-ignored; set PG_PORT=5433 if local Postgres uses 5432)
+# 1. Configure local environment (.env is git-ignored; set PG_PORT=5433 if port 5432 is in use)
 Copy-Item .env.example .env
 
-# 2. Start all 6 Docker services (Postgres 16, etl-cron, exporters, Prometheus, Grafana)
+# 2. Launch all 6 Docker services (PostgreSQL 16, etl-cron, exporters, Prometheus, Grafana)
 docker compose up -d --build
 
-# 3. Build M1 (star schema + 3.12M synthetic repayments + initial load)
+# 3. Initialize schemas, star model, 3.12M synthetic repayments, and initial load
 docker compose exec db bash /microdw/scripts/build_m1.sh
 
-# 4. Deploy M2 (ETL + DQ), M3 (indexes + marts), M4 (RBAC + RLS + pg_stat_statements)
+# 4. Deploy incremental ETL, 15 DQ checks, covering indexes, marts, and RBAC/RLS security
 docker compose exec db psql -X -v ON_ERROR_STOP=1 -U dwh_admin -d microdw `
   -f /microdw/sql/05_etl_procedures.sql `
   -f /microdw/sql/06_dq_checks.sql `
@@ -174,17 +145,56 @@ docker compose exec db psql -X -v ON_ERROR_STOP=1 -U dwh_admin -d microdw `
   -v padma_pw=YOUR_PADMA_PW -v meghna_pw=YOUR_MEGHNA_PW -v monitor_pw=YOUR_MON_PW `
   -f /microdw/sql/08_security.sql
 
-# 5. Run DQ-gated ETL, logical & physical backups, and security verification
+# 5. Run the DQ-gated ETL pipeline, backups, and automated verification tests
 docker compose exec etl-cron bash -c '. /etc/microdw.env && bash /microdw/scripts/run_etl.sh'
 docker compose exec db bash /microdw/scripts/nightly_backup.sh
 docker compose exec db bash /microdw/scripts/base_backup.sh
 docker compose exec db bash /microdw/tests/test_security.sh
 
-# 6. Generate Monthly Excel MIS Pack & open Power BI Project (.pbip)
+# 6. Generate Monthly Excel MIS Pack & open Power BI Desktop project
 python -m venv .venv
 .\.venv\Scripts\pip.exe install openpyxl "psycopg[binary]"
 .\.venv\Scripts\python.exe scripts/make_monthly_pack.py
 # Open powerbi/MicroDW_MIS.pbip in Microsoft Power BI Desktop -> Refresh as report_reader
 ```
 
-*Services:* **Power BI Desktop** `powerbi/MicroDW_MIS.pbip` (connects to `localhost:${PG_PORT}`) · **Grafana** `http://localhost:3001` · **Prometheus** `http://localhost:9090` · **PostgreSQL 16** `localhost:${PG_PORT}`
+**Local Endpoints:** **Power BI Desktop** `powerbi/MicroDW_MIS.pbip` · **Grafana** `http://localhost:3001` · **Prometheus** `http://localhost:9090` · **PostgreSQL 16** `localhost:${PG_PORT}`
+
+---
+
+## Repository Structure
+
+```text
+MicroDW/
+├── docker-compose.yml              # 6-service platform (Postgres 16, etl-cron, exporters, Prometheus, Grafana)
+├── docker/
+│   ├── postgres/                   # Tuning, WAL archiving, pg_stat_statements & audit logging configs
+│   ├── etl-cron/                   # Nightly ETL scheduler container
+│   └── monitoring/                 # Prometheus scrape/alert rules, custom exporter queries & Grafana dashboard JSON
+├── sql/
+│   ├── 01_schemas.sql              # 6-layer schema architecture
+│   ├── 02_dimensions.sql           # Conformed dimensions (SCD Type 2 on branch & member)
+│   ├── 03_facts.sql                # 4 fact tables (monthly partitioned repayments & snapshots)
+│   ├── 04_src_tables.sql           # Simulated operational LMS source tables
+│   ├── 05_etl_procedures.sql       # Watermark-driven, atomic, idempotent PL/pgSQL ETL procedures
+│   ├── 06_dq_checks.sql            # 15 automated DQ checks + critical-failure mart gate
+│   ├── 07_marts.sql                # Covering indexes, 3 materialized views & Power BI wrapper views
+│   ├── 08_security.sql             # Least-privilege RBAC, PII masking & native PostgreSQL RLS
+│   ├── gen/                        # Deterministic synthetic data generator & verification scripts
+│   └── perf/                       # Before/after & index-selectivity EXPLAIN (ANALYZE, BUFFERS) queries
+├── powerbi/
+│   ├── MicroDW_MIS.pbip            # Microsoft Power BI Desktop Project entry point
+│   ├── MicroDW_MIS.SemanticModel/  # 7-table star model, 26 DAX measures, Region hierarchy & RLS roles
+│   └── MicroDW_MIS.Report/         # 4 interactive MIS report pages + bundled base theme
+├── scripts/
+│   ├── build_m1.sh                 # Full schema & synthetic data bootstrap
+│   ├── run_etl.sh                  # ETL orchestrator with flock & out-of-band failure logging
+│   ├── nightly_backup.sh           # Compressed logical backup, TOC verification & 7-day retention
+│   ├── base_backup.sh              # Physical base backup for PITR
+│   ├── restore_drill.sh            # Timed second-database restore & row-count parity check
+│   ├── pitr_drill.sh               # Scripted Point-in-Time Recovery drill
+│   ├── make_monthly_pack.py        # Automated 5-sheet Excel MIS Pack generator
+│   └── generate_powerbi_pbip.py    # Reproducible Power BI Project generator
+├── tests/                          # Automated idempotency, crash-recovery, DQ gate, security & ops drills
+└── docs/                           # Architecture (.drawio/.svg), data dictionary, KPIs, tuning, runbooks & logs
+```
