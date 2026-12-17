@@ -160,21 +160,18 @@ def main() -> int:
         )
         coll_rows = cur.fetchall()
 
-        # 4. Pivot-ready branch x month flat table (latest year)
+        # 4. Pivot-ready branch x month flat table (latest year, pure additive monthly grain
+        #    so PivotTable sums can never double-count point-in-time snapshot balances)
         cur.execute(
             """
             SELECT c.year_month, c.region_name, c.area_name, c.branch_code, c.branch_name,
-                   c.instalments_due, c.due_amount, c.collected_capped, c.on_time_collected_capped,
-                   COALESCE(p.active_loans, 0), COALESCE(p.principal_outstanding, 0),
-                   COALESCE(p.par30_principal, 0), COALESCE(p.dpd_90_plus_principal, 0)
+                   c.instalments_due, c.instalments_paid, c.instalments_on_time,
+                   c.due_amount, c.collected_capped, c.raw_paid_amount, c.on_time_collected_capped
             FROM mart.collection_rate c
-            LEFT JOIN mart.par_by_branch p
-              ON p.branch_key = c.branch_key
-             AND p.snapshot_date = %s
             WHERE c.year = %s
             ORDER BY c.year_month, c.region_name, c.branch_code
             """,
-            (latest_snap, report_year),
+            (report_year,),
         )
         pivot_rows = cur.fetchall()
 
@@ -397,18 +394,17 @@ def main() -> int:
     ws_piv = wb.create_sheet("Pivot Data")
     piv_headers = [
         "YearMonth", "Region", "Area", "BranchCode", "BranchName",
-        "InstalmentsDue", "DueAmount", "CollectedCapped", "OnTimeCollected",
-        "ActiveLoansLatest", "PrincipalOutstandingLatest",
-        "PAR30PrincipalLatest", "DPD90PlusLatest",
+        "InstalmentsDue", "InstalmentsPaid", "InstalmentsOnTime",
+        "DueAmount", "CollectedCapped", "RawPaidAmount", "OnTimeCollected",
     ]
     ws_piv.append(piv_headers)
     style_header_row(ws_piv, 1, len(piv_headers))
     for r in pivot_rows:
         ws_piv.append(list(r))
     for row_idx in range(2, len(pivot_rows) + 2):
-        for col in (6, 10):
+        for col in (6, 7, 8):
             ws_piv.cell(row=row_idx, column=col).number_format = FMT_INT
-        for col in (7, 8, 9, 11, 12, 13):
+        for col in (9, 10, 11, 12):
             ws_piv.cell(row=row_idx, column=col).number_format = FMT_AMT
 
     piv_ref = f"A1:{get_column_letter(len(piv_headers))}{len(pivot_rows) + 1}"

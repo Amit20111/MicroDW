@@ -21,7 +21,9 @@ TS="$(date -u +%Y%m%dT%H%M%SZ)"
 STARTED="$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"
 T0="$(date +%s)"
 DUMP_FILE="${BACKUP_DIR}/microdw_${TS}.dump"
+TMP_DUMP="${DUMP_FILE}.tmp"
 TOC_FILE="${DUMP_FILE}.toc"
+trap 'rm -f "$TMP_DUMP"' EXIT
 
 log_backup() {
   local status="$1" verified="$2" size_b="$3" dur="$4" notes="$5"
@@ -34,7 +36,7 @@ SQL
 }
 
 echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) Starting logical backup -> $DUMP_FILE"
-if ! pg_dump -Fc -Z 6 --no-owner -f "$DUMP_FILE" "$PGDATABASE"; then
+if ! pg_dump -Fc -Z 6 --no-owner -f "$TMP_DUMP" "$PGDATABASE"; then
   DUR="$(( $(date +%s) - T0 ))"
   log_backup "FAILED" "false" "0" "$DUR" "pg_dump failed"
   echo "ALERT: pg_dump FAILED" >&2
@@ -42,13 +44,17 @@ if ! pg_dump -Fc -Z 6 --no-owner -f "$DUMP_FILE" "$PGDATABASE"; then
 fi
 
 echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) Verifying dump archive with pg_restore --list ..."
-if ! pg_restore --list "$DUMP_FILE" > "$TOC_FILE"; then
+if ! pg_restore --list "$TMP_DUMP" > "$TOC_FILE"; then
   DUR="$(( $(date +%s) - T0 ))"
-  SIZE_B="$(stat -c %s "$DUMP_FILE" 2>/dev/null || echo 0)"
+  SIZE_B="$(stat -c %s "$TMP_DUMP" 2>/dev/null || echo 0)"
   log_backup "FAILED" "false" "$SIZE_B" "$DUR" "pg_restore --list verification failed"
-  echo "ALERT: pg_restore --list FAILED for $DUMP_FILE" >&2
+  echo "ALERT: pg_restore --list FAILED for $TMP_DUMP" >&2
   exit 1
 fi
+
+# Atomic publish only AFTER pg_restore --list succeeds so restore_drill.sh
+# never picks up a partial dump if killed halfway.
+mv "$TMP_DUMP" "$DUMP_FILE"
 
 TOC_LINES="$(wc -l < "$TOC_FILE")"
 SIZE_B="$(stat -c %s "$DUMP_FILE")"

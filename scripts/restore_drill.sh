@@ -14,6 +14,12 @@ export PGOPTIONS='-c client_min_messages=warning'
 SRC_DB="${POSTGRES_DB:-microdw}"
 DRILL_DB="${DRILL_DB:-microdw_restore_drill}"
 
+# Safety guard: refuse to ever target the live warehouse database
+if [[ "$DRILL_DB" == "$SRC_DB" || "$DRILL_DB" == "postgres" ]]; then
+  echo "ERROR: DRILL_DB ('$DRILL_DB') must not be '$SRC_DB' or 'postgres'" >&2
+  exit 1
+fi
+
 DUMP_FILE="${1:-$(ls -1t /backups/logical/microdw_*.dump 2>/dev/null | head -n 1)}"
 if [[ -z "$DUMP_FILE" || ! -f "$DUMP_FILE" ]]; then
   echo "ERROR: no logical dump found in /backups/logical. Run nightly_backup.sh first." >&2

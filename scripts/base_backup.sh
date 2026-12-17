@@ -14,12 +14,16 @@ export PGOPTIONS='-c client_min_messages=warning'
 BASE_ROOT="/backups/physical"
 TS="$(date -u +%Y%m%dT%H%M%SZ)"
 TARGET_DIR="${BASE_ROOT}/base_${TS}"
+TMP_DIR="${TARGET_DIR}.tmp"
 STARTED="$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"
 T0="$(date +%s)"
-mkdir -p "$TARGET_DIR"
+mkdir -p "$TMP_DIR"
+trap 'rm -rf "$TMP_DIR"' EXIT
 
 echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) Starting physical base backup -> $TARGET_DIR"
-pg_basebackup -U "$PGUSER" -D "$TARGET_DIR" -Ft -z -X fetch -c fast -v
+pg_basebackup -U "$PGUSER" -D "$TMP_DIR" -Ft -z -X fetch -c fast -v
+# Atomic publish so pitr_drill.sh never selects an incomplete base backup
+mv "$TMP_DIR" "$TARGET_DIR"
 
 # Trigger a WAL segment switch so pg_stat_archiver confirms archiving works
 psql -X -q -c "SELECT pg_switch_wal();"

@@ -4,3 +4,4 @@ logs/
 *.xlsx
 __pycache__/
 .venv/
+.vscode/
