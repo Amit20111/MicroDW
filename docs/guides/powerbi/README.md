@@ -64,6 +64,13 @@ To demo in an interview: go to **Modeling → View as**, check **`Padma_Analyst`
 
 ---
 
-## 5. Saving Portfolio Screenshots
+## 5. Dashboard Screenshots (All 4 Pages)
 
-Once refreshed in Power BI Desktop, save screenshots of the 4 pages into [`powerbi/screenshots/`](../../../powerbi/screenshots/README.md) (`01_portfolio_overview.png`, `02_par_trend_by_region.png`, `03_collection_performance.png`, `04_branch_drilldown.png`) to embed visually in the main `README.md`.
+Live captures stored under [`powerbi/screenshots/`](../../../powerbi/screenshots/README.md):
+
+| Page | Preview |
+|---|---|
+| **1. Portfolio Overview** | ![Portfolio Overview](../../../powerbi/screenshots/01_portfolio_overview.png) |
+| **2. PAR Trend by Region** | ![PAR Trend by Region](../../../powerbi/screenshots/02_par_trend_by_region.png) |
+| **3. Collection Performance** | ![Collection Performance](../../../powerbi/screenshots/03_collection_performance.png) |
+| **4. Branch Drill-Down** | ![Branch Drill-Down](../../../powerbi/screenshots/04_branch_drilldown.png) |

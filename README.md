@@ -73,16 +73,45 @@ MicroDW models the data platform of a microfinance institution operating **400 b
 
 ## Microsoft Power BI Dashboard (4 Pages)
 
-The Power BI Desktop project ([`powerbi/MicroDW_MIS.pbip`](powerbi/MicroDW_MIS.pbip)) ships with a custom multi-colored executive theme (`MicroDW_Executive_Theme.json`: light slate canvas, deep navy header banners, rounded white cards with elevation shadows, semantic traffic-light KPI palettes) and connects to PostgreSQL via the read-only **`report_reader`** role using clean views over the reporting marts (`mart.v_par_by_branch`, `mart.v_collection_rate`, `mart.v_portfolio_summary`) and PII-masked `core.v_dim_member_masked`.
+The Power BI Desktop project ([`powerbi/MicroDW_MIS.pbip`](powerbi/MicroDW_MIS.pbip)) ships with a custom multi-colored executive theme (`MicroDW_Executive_Theme.json`: light slate canvas, deep navy header banners, rounded white cards with elevation shadows, semantic traffic-light KPI palettes) and connects live to PostgreSQL via the read-only **`report_reader`** role over reporting mart views (`mart.v_par_by_branch`, `mart.v_collection_rate`, `mart.v_portfolio_summary`) and PII-masked `core.v_dim_member_masked`.
 
-| Page | Key Visuals & Analytical Scope |
-|---|---|
-| **1. Portfolio Overview** | 6 color-coded KPI cards (`Active Portfolio`, `Active Loans`, `PAR30 %`, `Collection Rate %`, `Net Savings Flow`, `Branches > 10% PAR30`), Combo chart (`Principal Disbursed` bars vs `Loans Disbursed` line), Regional Portfolio Share Donut chart, Traffic-light Overdue Aging Bar chart (`Current` → `90+`), Dropout Rate % & Net Savings Flow shaded Area charts |
-| **2. PAR Trend by Region** | Region dropdown slicer + 5 risk KPI cards (`PAR1 %`, `PAR30 %`, `PAR90 %`, `PAR30 WoW bps`, `Active Portfolio`), 90-day multi-region `PAR30 %` trend line, `Region → Area` PAR30 Principal Treemap, expandable `Region → Area → Branch` PAR Matrix |
-| **3. Collection Performance** | Year & Region dropdown slicers + 4 collection KPI cards (`Total Due`, `Collected Capped`, `Collection Rate %`, `On-Time Rate %`), Monthly Collection vs On-Time dual-line chart, Regional grouped comparison bar chart, 95% Target KPI Gauge, Branch Leaderboard table |
-| **4. Branch Drill-Down** | Cascading `Region → Area → Branch` dropdown slicers + 4 branch KPI cards (`Active Portfolio`, `PAR30 %`, `Collection Rate %`, `Alert Flag`), Branch 90-day `PAR30 %` shaded Area chart, Monthly Collection Column chart, Overdue Risk Tail Bar chart (`DPD 1–30` to `90+`), Branch Risk Breakdown table |
+### 1. Portfolio Overview
+*6 color-coded KPI cards (`415.50M` Active Portfolio, `17K` Active Loans, `10.91%` PAR30, `94.62%` Collection Rate, `946.29M` Net Savings Flow, `217` Branches > 10% PAR30), Monthly Disbursement Combo Chart, Regional Portfolio Donut, Overdue Aging Buckets, Dropout Rate & Net Savings Area Charts.*
 
-> *Full DAX measure library and Power BI RLS demo guide:* [`docs/guides/powerbi/README.md`](docs/guides/powerbi/README.md) · [`dax_measures.dax`](docs/guides/powerbi/dax_measures.dax) · *Screenshots folder:* [`powerbi/screenshots/`](powerbi/screenshots/README.md)
+<p align="center">
+  <a href="powerbi/screenshots/01_portfolio_overview.png">
+    <img src="powerbi/screenshots/01_portfolio_overview.png" alt="Power BI Page 1 — Executive Portfolio Overview" width="100%" />
+  </a>
+</p>
+
+### 2. PAR Trend by Region
+*Region dropdown slicer, 5 risk KPI cards (`PAR1 %`, `PAR30 %`, `PAR90 %`, `PAR30 WoW +24.8 bps`, `Active Portfolio`), 90-day multi-region `PAR30 %` trajectory, `Region → Area` PAR30 Principal Treemap, and expandable `Region → Area → Branch` Delinquency Matrix.*
+
+<p align="center">
+  <a href="powerbi/screenshots/02_par_trend_by_region.png">
+    <img src="powerbi/screenshots/02_par_trend_by_region.png" alt="Power BI Page 2 — PAR Trend by Region" width="100%" />
+  </a>
+</p>
+
+### 3. Collection Performance
+*Year & Region dropdown slicers, `10.01bn` Total Due vs `9.48bn` Collected Capped KPIs, Monthly Collection vs On-Time dual-line trend, Regional comparison bars, `94.62%` vs `95.0%` Target KPI Gauge, and Branch Collection Leaderboard.*
+
+<p align="center">
+  <a href="powerbi/screenshots/03_collection_performance.png">
+    <img src="powerbi/screenshots/03_collection_performance.png" alt="Power BI Page 3 — Collection Performance" width="100%" />
+  </a>
+</p>
+
+### 4. Branch Drill-Down
+*Cascading `Region → Area → Branch Code` dropdown slicers, branch KPI & `PAR30 Alert Flag` cards, 90-day `PAR30 %` trajectory, Monthly Collection column chart, Overdue Risk Tail (`DPD 1–90+`), and Branch Risk & Aging Breakdown table.*
+
+<p align="center">
+  <a href="powerbi/screenshots/04_branch_drilldown.png">
+    <img src="powerbi/screenshots/04_branch_drilldown.png" alt="Power BI Page 4 — Branch Drill-Down" width="100%" />
+  </a>
+</p>
+
+> *Full DAX measure library (29 measures) and Power BI RLS guide:* [`docs/guides/powerbi/README.md`](docs/guides/powerbi/README.md) · [`dax_measures.dax`](docs/guides/powerbi/dax_measures.dax) · *Screenshots folder:* [`powerbi/screenshots/`](powerbi/screenshots/README.md)
 
 ---
 
