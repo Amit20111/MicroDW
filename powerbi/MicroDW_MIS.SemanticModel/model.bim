@@ -1109,6 +1109,26 @@
             "displayFolder": "03 Collections"
           },
           {
+            "name": "Collection Target %",
+            "expression": "0.95",
+            "formatString": "0.0%",
+            "displayFolder": "03 Collections"
+          },
+          {
+            "name": "Gauge Min %",
+            "expression": "0.0",
+            "formatString": "0.0%",
+            "displayFolder": "03 Collections",
+            "isHidden": true
+          },
+          {
+            "name": "Gauge Max %",
+            "expression": "1.0",
+            "formatString": "0.0%",
+            "displayFolder": "03 Collections",
+            "isHidden": true
+          },
+          {
             "name": "Principal Disbursed (BDT)",
             "expression": "SUM('mart_portfolio_summary'[principal_disbursed])",
             "formatString": "#,##0.00",

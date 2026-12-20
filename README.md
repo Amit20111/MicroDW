@@ -65,7 +65,7 @@ MicroDW models the data platform of a microfinance institution operating **400 b
 | **Database & Warehouse** | **PostgreSQL 16**, **SQL**, **PL/pgSQL** | [`database/`](database/) | 6-layer schema (`src`, `staging`, `core`, `mart`, `etl`, `dq`), Kimball star schema, SCD Type 2, monthly range partitioning, covering indexes, materialized views, native RLS, `pg_stat_statements` |
 | **Backend ETL & Automation** | **Bash**, **Python 3**, **OpenPyXL**, **psycopg** | [`backend/`](backend/) | Incremental watermark ETL wrapper (`flock` + out-of-band `FAILED` logging), logical/physical backup & PITR automation, Excel Monthly MIS Pack & Power BI `.pbip` generator |
 | **Docker & Scheduling** | **Docker**, **Docker Compose**, **Linux `cron`** | [`docker/`](docker/), [`docker-compose.yml`](docker-compose.yml) | Reproducible 6-container platform with persistent volumes, drop-in PostgreSQL config (`conf.d`), and nightly ETL scheduler (`02:30 Asia/Dhaka`) |
-| **Business Intelligence** | **Microsoft Power BI Desktop** (`.pbip`), **Power Query (M)**, **DAX**, **TMSL** | [`powerbi/`](powerbi/) | 7-table star model, `Region → Area → Branch` hierarchy, **26 DAX measures** (semi-additive snapshots, weighted PAR, capped collection rate, WoW bps), RLS roles, 4 interactive report pages |
+| **Business Intelligence** | **Microsoft Power BI Desktop** (`.pbip`), **Power Query (M)**, **DAX**, **TMSL** | [`powerbi/`](powerbi/) | 7-table star model, custom executive FinTech theme, `Region → Area → Branch` hierarchy, **29 DAX measures** (semi-additive snapshots, weighted PAR, capped collection rate, WoW bps, target gauge), RLS roles, 4 multi-colored executive report pages |
 | **Monitoring & Alerting** | **Prometheus**, **Grafana**, **`postgres_exporter`**, **`node_exporter`** | [`monitoring/`](monitoring/) | Live metrics for connections, disk usage, longest query, ETL freshness, backup SLA age & WAL archiver; 4 Prometheus alert rules & provisioned 6-panel Grafana dashboard |
 | **Testing & Verification** | **Bash**, **SQL Checksums** | [`tests/`](tests/) | Automated idempotency, mid-job crash recovery, DQ gate, RBAC/RLS security (19 checks), and incident runbook break-and-recover drills |
 
@@ -73,14 +73,14 @@ MicroDW models the data platform of a microfinance institution operating **400 b
 
 ## Microsoft Power BI Dashboard (4 Pages)
 
-The Power BI Desktop project ([`powerbi/MicroDW_MIS.pbip`](powerbi/MicroDW_MIS.pbip)) connects to PostgreSQL via the read-only **`report_reader`** role using clean views over the reporting marts (`mart.v_par_by_branch`, `mart.v_collection_rate`, `mart.v_portfolio_summary`) and PII-masked `core.v_dim_member_masked`.
+The Power BI Desktop project ([`powerbi/MicroDW_MIS.pbip`](powerbi/MicroDW_MIS.pbip)) ships with a custom multi-colored executive theme (`MicroDW_Executive_Theme.json`: light slate canvas, deep navy header banners, rounded white cards with elevation shadows, semantic traffic-light KPI palettes) and connects to PostgreSQL via the read-only **`report_reader`** role using clean views over the reporting marts (`mart.v_par_by_branch`, `mart.v_collection_rate`, `mart.v_portfolio_summary`) and PII-masked `core.v_dim_member_masked`.
 
 | Page | Key Visuals & Analytical Scope |
 |---|---|
-| **1. Portfolio Overview** | KPI cards (`Active Portfolio`, `Active Loans`, `PAR30 %`, `Collection Rate %`, `Branches > 10% PAR30`), Monthly Principal Disbursed (2022–2026), Overdue Aging Buckets (`Current`, `1-30`, `31-60`, `61-90`, `90+`), Monthly Dropout Rate |
-| **2. PAR Trend by Region** | Region slicer, `PAR30 %` / `PAR90 %` / `PAR30 WoW (bps)` cards, 90-day multi-region `PAR30 %` trend, expandable `Region → Area → Branch` PAR Matrix |
-| **3. Collection Performance** | Year & Region slicers, `Total Due` / `Collection Rate %` / `On-Time Rate %` cards, Monthly Collection vs On-Time trend, Regional bar chart, Branch Leaderboard |
-| **4. Branch Drill-Down** | `Region → Area → Branch` slicers, `PAR30 Alert Flag`, branch-level 90-day PAR30 trajectory, monthly collection bar chart, and detailed risk breakdown |
+| **1. Portfolio Overview** | 6 color-coded KPI cards (`Active Portfolio`, `Active Loans`, `PAR30 %`, `Collection Rate %`, `Net Savings Flow`, `Branches > 10% PAR30`), Combo chart (`Principal Disbursed` bars vs `Loans Disbursed` line), Regional Portfolio Share Donut chart, Traffic-light Overdue Aging Bar chart (`Current` → `90+`), Dropout Rate % & Net Savings Flow shaded Area charts |
+| **2. PAR Trend by Region** | Region dropdown slicer + 5 risk KPI cards (`PAR1 %`, `PAR30 %`, `PAR90 %`, `PAR30 WoW bps`, `Active Portfolio`), 90-day multi-region `PAR30 %` trend line, `Region → Area` PAR30 Principal Treemap, expandable `Region → Area → Branch` PAR Matrix |
+| **3. Collection Performance** | Year & Region dropdown slicers + 4 collection KPI cards (`Total Due`, `Collected Capped`, `Collection Rate %`, `On-Time Rate %`), Monthly Collection vs On-Time dual-line chart, Regional grouped comparison bar chart, 95% Target KPI Gauge, Branch Leaderboard table |
+| **4. Branch Drill-Down** | Cascading `Region → Area → Branch` dropdown slicers + 4 branch KPI cards (`Active Portfolio`, `PAR30 %`, `Collection Rate %`, `Alert Flag`), Branch 90-day `PAR30 %` shaded Area chart, Monthly Collection Column chart, Overdue Risk Tail Bar chart (`DPD 1–30` to `90+`), Branch Risk Breakdown table |
 
 > *Full DAX measure library and Power BI RLS demo guide:* [`docs/guides/powerbi/README.md`](docs/guides/powerbi/README.md) · [`dax_measures.dax`](docs/guides/powerbi/dax_measures.dax) · *Screenshots folder:* [`powerbi/screenshots/`](powerbi/screenshots/README.md)
 
@@ -200,8 +200,8 @@ MicroDW/
 │   └── exporters/                  # Custom postgres_exporter SLA queries (queries.yaml)
 ├── powerbi/                        # Microsoft Power BI Desktop Project (.pbip)
 │   ├── MicroDW_MIS.pbip            # Entry point (opens in Power BI Desktop)
-│   ├── MicroDW_MIS.SemanticModel/  # 7-table star model, 26 DAX measures, Region hierarchy & RLS roles
-│   ├── MicroDW_MIS.Report/         # 4 interactive MIS report pages + CY26SU12 base theme
+│   ├── MicroDW_MIS.SemanticModel/  # 7-table star model, 29 DAX measures, Region hierarchy & RLS roles
+│   ├── MicroDW_MIS.Report/         # 4 executive MIS pages + custom MicroDW_Executive_Theme.json
 │   └── screenshots/                # Exported Power BI page screenshots
 ├── tests/                          # Automated idempotency, crash-recovery, DQ gate, security & ops drills
 └── docs/
