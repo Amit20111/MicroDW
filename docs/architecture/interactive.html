@@ -560,100 +560,133 @@
     <text x="964" y="678" font-size="10" fill="#334155">• 3 tested runbooks: WAL backlog · Startup triage · Runaway query</text>
   </g>
 
-  <!-- ==================== ANIMATED ORTHOGONAL DATA-FLOW CONNECTORS ==================== -->
-  <!-- Base subtle track + animated flowing pulse overlay (works in GitHub README <img> & browsers!) -->
+  <!-- ==================== ANIMATED ORTHOGONAL DATA-FLOW CONNECTORS (NUMBERED 1→9) ==================== -->
+  <!-- Base subtle track + animated flowing pulse overlay + crisp sequence circle badges -->
 
-  <!-- e1: src -> staging -->
+  <!-- Step 2: src -> staging -->
   <g class="arch-edge edge-grp" data-edge="e_src_stg">
     <line x1="226" y1="246" x2="294" y2="246" stroke="#CBD5E1" stroke-width="1.8"/>
     <line x1="226" y1="246" x2="294" y2="246" stroke="#2563EB" stroke-width="1.8" class="flow-primary" marker-end="url(#arrBlue)"/>
-    <rect x="234" y="226" width="54" height="16" rx="2" fill="#FFFFFF"/>
-    <text x="261" y="238" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">wm−10m</text>
+    <circle cx="261" cy="216" r="9.5" fill="#1D4ED8"/>
+    <text x="261" y="219.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2</text>
+    <rect x="234" y="227" width="54" height="14" rx="2" fill="#FFFFFF"/>
+    <text x="261" y="237.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#1E3A8A">wm−10m</text>
   </g>
 
-  <!-- e2: staging -> core -->
+  <!-- Step 3: staging -> core -->
   <g class="arch-edge edge-grp" data-edge="e_stg_core">
     <line x1="442" y1="246" x2="484" y2="246" stroke="#CBD5E1" stroke-width="1.8"/>
     <line x1="442" y1="246" x2="484" y2="246" stroke="#2563EB" stroke-width="1.8" class="flow-primary" marker-end="url(#arrBlue)"/>
-    <rect x="446" y="226" width="38" height="16" rx="2" fill="#FAFCFF"/>
-    <text x="465" y="238" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">Upsert</text>
+    <circle cx="465" cy="216" r="9.5" fill="#1D4ED8"/>
+    <text x="465" y="219.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">3</text>
+    <rect x="446" y="227" width="38" height="14" rx="2" fill="#FAFCFF"/>
+    <text x="465" y="237.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#1E3A8A">Upsert</text>
   </g>
 
-  <!-- e3: core -> dq -->
+  <!-- Step 4: core -> dq -->
   <g class="arch-edge edge-grp" data-edge="e_core_dq">
     <line x1="722" y1="205" x2="762" y2="205" stroke="#FDE68A" stroke-width="1.8"/>
     <line x1="722" y1="205" x2="762" y2="205" stroke="#D97706" stroke-width="1.8" class="flow-primary" marker-end="url(#arrAmber)"/>
-    <rect x="724" y="185" width="38" height="16" rx="2" fill="#FAFCFF"/>
-    <text x="743" y="197" text-anchor="middle" font-size="9.5" font-weight="600" fill="#92400E">Check</text>
+    <circle cx="743" cy="175" r="9.5" fill="#D97706"/>
+    <text x="743" y="178.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">4</text>
+    <rect x="724" y="186" width="38" height="14" rx="2" fill="#FAFCFF"/>
+    <text x="743" y="196.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#92400E">Check</text>
   </g>
 
-  <!-- e4: dq -> mart (PASS) -->
+  <!-- Step 5: dq -> mart (PASS) -->
   <g class="arch-edge edge-grp" data-edge="e_dq_mart">
     <line x1="918" y1="205" x2="958" y2="205" stroke="#A7F3D0" stroke-width="1.8"/>
     <line x1="918" y1="205" x2="958" y2="205" stroke="#059669" stroke-width="1.8" class="flow-primary" marker-end="url(#arrGreen)"/>
-    <rect x="920" y="185" width="38" height="16" rx="2" fill="#FAFCFF"/>
-    <text x="939" y="197" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">0 Crit</text>
+    <circle cx="939" cy="175" r="9.5" fill="#059669"/>
+    <text x="939" y="178.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">5</text>
+    <rect x="920" y="186" width="38" height="14" rx="2" fill="#FAFCFF"/>
+    <text x="939" y="196.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#059669">0 Crit</text>
   </g>
 
-  <!-- e5: dq -> skip (FAIL) -->
+  <!-- Step 5x: dq -> skip (FAIL) -->
   <g class="arch-edge edge-grp" data-edge="e_dq_skip">
     <line x1="842" y1="286" x2="842" y2="314" stroke="#DC2626" stroke-width="1.5" class="flow-alert" marker-end="url(#arrRed)"/>
-    <text x="850" y="305" font-size="9.2" font-weight="600" fill="#DC2626">Crit fail</text>
+    <rect x="850" y="292" width="22" height="16" rx="8" fill="#DC2626"/>
+    <text x="861" y="303.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FFFFFF">5×</text>
+    <text x="876" y="303.5" font-size="9.2" font-weight="600" fill="#DC2626">Crit fail</text>
   </g>
 
-  <!-- e6/e7: mart -> Power BI & Excel (clean split bus at x=1152) -->
+  <!-- Step 6: mart -> Power BI & Excel (clean split bus at x=1152) -->
   <g class="arch-edge edge-grp" data-edge="e_mart_bi">
     <path d="M 1110 246 L 1152 246 L 1152 179 L 1178 179" fill="none" stroke="#DDD6FE" stroke-width="1.8"/>
     <path d="M 1152 246 L 1152 311 L 1178 311" fill="none" stroke="#DDD6FE" stroke-width="1.8"/>
     <path d="M 1110 246 L 1152 246 L 1152 179 L 1178 179" fill="none" stroke="#7C3AED" stroke-width="1.8" class="flow-primary" marker-end="url(#arrPurple)"/>
     <path d="M 1152 246 L 1152 311 L 1178 311" fill="none" stroke="#7C3AED" stroke-width="1.8" class="flow-primary" marker-end="url(#arrPurple)"/>
-    <rect x="1112" y="226" width="38" height="15" rx="2" fill="#FFFFFF"/>
-    <text x="1131" y="237" text-anchor="middle" font-size="9" font-weight="600" fill="#5B21B6">RO SQL</text>
+    <circle cx="1131" cy="215" r="9.5" fill="#7C3AED"/>
+    <text x="1131" y="218.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">6</text>
+    <rect x="1112" y="226" width="38" height="14" rx="2" fill="#FFFFFF"/>
+    <text x="1131" y="236.5" text-anchor="middle" font-size="9" font-weight="600" fill="#5B21B6">RO SQL</text>
   </g>
 
-  <!-- e8: Security -> Regional Analysts -->
+  <!-- Step 7: Security -> Regional Analysts -->
   <g class="arch-edge edge-grp" data-edge="e_sec_ana">
     <line x1="1110" y1="437" x2="1178" y2="437" stroke="#FECACA" stroke-width="1.6"/>
     <line x1="1110" y1="437" x2="1178" y2="437" stroke="#DC2626" stroke-width="1.6" class="flow-primary" marker-end="url(#arrRed)"/>
-    <rect x="1126" y="418" width="32" height="15" rx="2" fill="#FFFFFF"/>
-    <text x="1142" y="429" text-anchor="middle" font-size="9.4" font-weight="700" fill="#DC2626">RLS</text>
+    <circle cx="1142" cy="408" r="9.5" fill="#DC2626"/>
+    <text x="1142" y="411.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">7</text>
+    <rect x="1126" y="419" width="32" height="14" rx="2" fill="#FFFFFF"/>
+    <text x="1142" y="429.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#DC2626">RLS</text>
   </g>
 
-  <!-- e9: Orchestration -> Warehouse -->
+  <!-- Step 1: Orchestration -> Warehouse -->
   <g class="arch-edge edge-grp" data-edge="e_etl_dw">
     <line x1="370" y1="544" x2="370" y2="502" stroke="#64748B" stroke-width="1.5" class="flow-control" marker-end="url(#arrMuted)"/>
-    <text x="378" y="527" font-size="9.6" font-weight="600" fill="#475569">Schedule &amp; Audit</text>
+    <circle cx="386" cy="522" r="9.5" fill="#0F172A"/>
+    <text x="386" y="525.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="401" y="526" font-size="9.6" font-weight="600" fill="#334155">Schedule &amp; Audit</text>
   </g>
 
-  <!-- e10: Warehouse -> Backup & PITR -->
+  <!-- Step 8: Warehouse -> Backup & PITR -->
   <g class="arch-edge edge-grp" data-edge="e_dw_dr">
     <line x1="702" y1="498" x2="702" y2="540" stroke="#99F6E4" stroke-width="1.7"/>
     <line x1="702" y1="498" x2="702" y2="540" stroke="#0D9488" stroke-width="1.7" class="flow-wal" marker-end="url(#arrTeal)"/>
-    <text x="710" y="527" font-size="9.6" font-weight="600" fill="#0F766E">Dump &amp; WAL Stream</text>
+    <circle cx="718" cy="522" r="9.5" fill="#0D9488"/>
+    <text x="718" y="525.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">8</text>
+    <text x="733" y="526" font-size="9.6" font-weight="600" fill="#0F766E">Dump &amp; WAL Stream</text>
   </g>
 
-  <!-- e11: Observability -> Warehouse -->
+  <!-- Step 9: Observability -> Warehouse -->
   <g class="arch-edge edge-grp" data-edge="e_mon_dw">
     <line x1="1036" y1="544" x2="1036" y2="502" stroke="#64748B" stroke-width="1.5" class="flow-control" marker-end="url(#arrMuted)"/>
-    <text x="1044" y="527" font-size="9.6" font-weight="600" fill="#475569">Scrape Metrics</text>
+    <circle cx="1052" cy="522" r="9.5" fill="#475569"/>
+    <text x="1052" y="525.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">9</text>
+    <text x="1067" y="526" font-size="9.6" font-weight="600" fill="#475569">Scrape Metrics</text>
   </g>
 
-  <!-- ==================== ACADEMIC FIGURE FOOTER / LEGEND ==================== -->
-  <line x1="32" y1="712" x2="1408" y2="712" stroke="#E2E8F0" stroke-width="1"/>
-  <g font-size="10.2" fill="#475569">
-    <line x1="32" y1="734" x2="58" y2="734" stroke="#2563EB" stroke-width="1.8" class="flow-primary" marker-end="url(#arrBlue)"/>
-    <text x="66" y="738">Animated data flow</text>
+  <!-- ==================== EXECUTION SEQUENCE STRIP & FOOTER ==================== -->
+  <rect x="32" y="703" width="1376" height="24" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="44" y="718.5" font-size="10" fill="#334155">
+    <tspan font-weight="700" fill="#0F172A">Sequence:</tspan>
+    <tspan dx="6" font-weight="700" fill="#0F172A">①</tspan> Cron trigger  →
+    <tspan font-weight="700" fill="#1D4ED8"> ②</tspan> Extract (wm−10m)  →
+    <tspan font-weight="700" fill="#1D4ED8"> ③</tspan> Upsert core.*  →
+    <tspan font-weight="700" fill="#D97706"> ④</tspan> DQ gate (15)  →
+    <tspan font-weight="700" fill="#059669"> ⑤</tspan> Refresh mart.* (<tspan font-weight="700" fill="#DC2626">5×</tspan> Halt)  →
+    <tspan font-weight="700" fill="#7C3AED"> ⑥</tspan> Serve BI   ·
+    <tspan font-weight="700" fill="#DC2626"> ⑦</tspan> RLS   ·
+    <tspan font-weight="700" fill="#0D9488"> ⑧</tspan> Backup/WAL   ·
+    <tspan font-weight="700" fill="#475569"> ⑨</tspan> Metrics
+  </text>
 
-    <line x1="186" y1="734" x2="212" y2="734" stroke="#64748B" stroke-width="1.5" class="flow-control" marker-end="url(#arrMuted)"/>
-    <text x="220" y="738">Control / metrics</text>
+  <g font-size="10" fill="#475569">
+    <line x1="32" y1="744" x2="58" y2="744" stroke="#2563EB" stroke-width="1.8" class="flow-primary" marker-end="url(#arrBlue)"/>
+    <text x="66" y="748">Animated data flow</text>
 
-    <line x1="336" y1="734" x2="362" y2="734" stroke="#DC2626" stroke-width="1.5" class="flow-alert" marker-end="url(#arrRed)"/>
-    <text x="370" y="738">Quality gate block</text>
+    <line x1="184" y1="744" x2="210" y2="744" stroke="#64748B" stroke-width="1.5" class="flow-control" marker-end="url(#arrMuted)"/>
+    <text x="218" y="748">Control / metrics</text>
 
-    <line x1="490" y1="734" x2="516" y2="734" stroke="#059669" stroke-width="1.8" class="flow-primary" marker-end="url(#arrGreen)"/>
-    <text x="524" y="738">Verified mart release</text>
+    <line x1="332" y1="744" x2="358" y2="744" stroke="#DC2626" stroke-width="1.5" class="flow-alert" marker-end="url(#arrRed)"/>
+    <text x="366" y="748">Quality gate block</text>
 
-    <text x="1408" y="738" text-anchor="end" fill="#64748B">Figure 1: MicroDW logical and operational architecture (Docker Compose · 6 services · 100% synthetic data).</text>
+    <line x1="484" y1="744" x2="510" y2="744" stroke="#059669" stroke-width="1.8" class="flow-primary" marker-end="url(#arrGreen)"/>
+    <text x="518" y="748">Verified mart release</text>
+
+    <text x="1408" y="748" text-anchor="end" fill="#64748B">Figure 1: MicroDW logical and operational architecture (Docker Compose · 6 services · 100% synthetic data).</text>
   </g>
         </svg>
       </div>
