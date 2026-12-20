@@ -1,442 +1,573 @@
-<svg content="&lt;mxfile host=&quot;app.diagrams.net&quot; modified=&quot;2026-12-17T10:50:00.000Z&quot; agent=&quot;MicroDW&quot; version=&quot;24.7.17&quot; type=&quot;device&quot;&gt;&#10;  &lt;diagram id=&quot;microdw-arch-v1&quot; name=&quot;MicroDW Architecture&quot;&gt;&#10;    &lt;mxGraphModel dx=&quot;1600&quot; dy=&quot;980&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;1600&quot; pageHeight=&quot;980&quot; background=&quot;#0F172A&quot; math=&quot;0&quot; shadow=&quot;1&quot;&gt;&#10;      &lt;root&gt;&#10;        &lt;mxCell id=&quot;0&quot; /&gt;&#10;        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;&#10;&#10;        &lt;!-- ==================== TOP HEADER BANNER ==================== --&gt;&#10;        &lt;mxCell id=&quot;hdr&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;padding-left:18px;&amp;quot;&amp;gt;&amp;lt;font style=&amp;quot;font-size:26px;font-weight:800;&amp;quot; color=&amp;quot;#F8FAFC&amp;quot;&amp;gt;MicroDW — Microfinance Data Warehouse Architecture&amp;lt;/font&amp;gt;&amp;lt;br&amp;gt;&amp;lt;font style=&amp;quot;font-size:13px;&amp;quot; color=&amp;quot;#94A3B8&amp;quot;&amp;gt;PostgreSQL 16 Star Schema • Incremental Watermark ETL • 15-Check DQ Gate • Native Region RLS • PITR &amp;amp;amp; Prometheus/Grafana Ops (100% Synthetic Data)&amp;lt;/font&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#131C31;strokeColor=#334155;strokeWidth=2;arcSize=14;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;28&quot; y=&quot;20&quot; width=&quot;1544&quot; height=&quot;90&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- Header KPI Pills --&gt;&#10;        &lt;mxCell id=&quot;pill1&quot; value=&quot;3.12M+ Rows&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#0C4A6E;strokeColor=#38BDF8;strokeWidth=2;fontColor=#E0F2FE;fontStyle=1;fontSize=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;1030&quot; y=&quot;36&quot; width=&quot;126&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;        &lt;mxCell id=&quot;pill2&quot; value=&quot;111x–199x Fast&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#064E3B;strokeColor=#34D399;strokeWidth=2;fontColor=#D1FAE5;fontStyle=1;fontSize=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;1168&quot; y=&quot;36&quot; width=&quot;134&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;        &lt;mxCell id=&quot;pill3&quot; value=&quot;RBAC + RLS&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#4C1D95;strokeColor=#A78BFA;strokeWidth=2;fontColor=#EDE9FE;fontStyle=1;fontSize=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;1314&quot; y=&quot;36&quot; width=&quot;118&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;        &lt;mxCell id=&quot;pill4&quot; value=&quot;PITR 45.6s&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#7C2D12;strokeColor=#FB923C;strokeWidth=2;fontColor=#FFEDD5;fontStyle=1;fontSize=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;1444&quot; y=&quot;36&quot; width=&quot;108&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- ==================== ZONE 1: SOURCE &amp; STAGING (SKY BLUE) ==================== --&gt;&#10;        &lt;mxCell id=&quot;z1&quot; value=&quot;1. SOURCE &amp;amp; STAGING&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=40;rounded=1;arcSize=6;fillColor=#0C1B2E;strokeColor=#38BDF8;strokeWidth=3;swimlaneFillColor=#0C1B2E;gradientColor=#0284C7;fontColor=#FFFFFF;fontStyle=1;fontSize=15;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;28&quot; y=&quot;138&quot; width=&quot;280&quot; height=&quot;462&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;src&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:15px;color:#7DD3FC;&amp;quot;&amp;gt;src.* (Simulated LMS)&amp;lt;/b&amp;gt;&amp;lt;hr style=&amp;quot;border-color:#0369A1;&amp;quot;/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:0 8px;font-size:12.5px;color:#E2E8F0;line-height:1.5;&amp;quot;&amp;gt;• 400 branches (6 regions)&amp;lt;br/&amp;gt;• 180K members • 240K loans&amp;lt;br/&amp;gt;• 3.12M weekly repayments&amp;lt;br/&amp;gt;• 900K savings transactions&amp;lt;br/&amp;gt;• Indexed &amp;lt;code&amp;gt;updated_at&amp;lt;/code&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#0F2942;strokeColor=#0EA5E9;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;18&quot; y=&quot;58&quot; width=&quot;244&quot; height=&quot;170&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;src_err&quot; value=&quot;Planted: 200 NID • 500 NULL • 50 Neg&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#7F1D1D;strokeColor=#F87171;strokeWidth=1.5;fontColor=#FECACA;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;z1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;26&quot; y=&quot;236&quot; width=&quot;228&quot; height=&quot;28&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;stg&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:15px;color:#38BDF8;&amp;quot;&amp;gt;staging.* (UNLOGGED)&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:12.5px;&amp;quot; color=&amp;quot;#CBD5E1&amp;quot;&amp;gt;Transient changed-row landing&amp;lt;br/&amp;gt;Zero WAL overhead • Fast load&amp;lt;/font&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;font-size:12px;color:#7DD3FC;&amp;quot;&amp;gt;TRUNCATE staging.* per batch&amp;lt;/b&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#0F2942;strokeColor=#38BDF8;strokeWidth=2;dashed=1;dashPattern=6 3;&quot; vertex=&quot;1&quot; parent=&quot;z1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;18&quot; y=&quot;326&quot; width=&quot;244&quot; height=&quot;114&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;e_src_stg&quot; value=&quot;updated_at &amp;gt; wm − 10m&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38BDF8;strokeWidth=3;fontColor=#7DD3FC;fontStyle=1;fontSize=11;labelBackgroundColor=#0B1120;labelBorderColor=#38BDF8;&quot; edge=&quot;1&quot; parent=&quot;z1&quot; source=&quot;src_err&quot; target=&quot;stg&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- ==================== ZONE 2: CORE STAR SCHEMA &amp; SECURITY (PURPLE) ==================== --&gt;&#10;        &lt;mxCell id=&quot;z2&quot; value=&quot;2. CORE STAR SCHEMA &amp;amp; SECURITY (POSTGRESQL 16)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=40;rounded=1;arcSize=6;fillColor=#16112E;strokeColor=#A78BFA;strokeWidth=3;swimlaneFillColor=#16112E;gradientColor=#6D28D9;fontColor=#FFFFFF;fontStyle=1;fontSize=15;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;360&quot; y=&quot;138&quot; width=&quot;404&quot; height=&quot;462&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;dims&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:14.5px;color:#C4B5FD;&amp;quot;&amp;gt;5 Dimensions&amp;lt;/b&amp;gt;&amp;lt;hr style=&amp;quot;border-color:#5B21B6;&amp;quot;/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:0 8px;font-size:12.5px;color:#E2E8F0;line-height:1.45;&amp;quot;&amp;gt;&amp;lt;b&amp;gt;dim_date&amp;lt;/b&amp;gt; &amp;lt;font color=&amp;quot;#94A3B8&amp;quot;&amp;gt;(2022–2027)&amp;lt;/font&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;dim_branch&amp;lt;/b&amp;gt; &amp;lt;font color=&amp;quot;#FDE68A&amp;quot;&amp;gt;(SCD2 + Hash)&amp;lt;/font&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;dim_member&amp;lt;/b&amp;gt; &amp;lt;font color=&amp;quot;#FDE68A&amp;quot;&amp;gt;(SCD2 + PII)&amp;lt;/font&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;dim_product&amp;lt;/b&amp;gt; &amp;lt;font color=&amp;quot;#94A3B8&amp;quot;&amp;gt;(SCD1)&amp;lt;/font&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;dim_loan&amp;lt;/b&amp;gt; &amp;lt;font color=&amp;quot;#94A3B8&amp;quot;&amp;gt;(SCD1 • -1 Unk)&amp;lt;/font&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#231942;strokeColor=#8B5CF6;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z2&quot;&gt;&#10;          &lt;mxGeometry x=&quot;18&quot; y=&quot;58&quot; width=&quot;176&quot; height=&quot;252&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;facts&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:14.5px;color:#C4B5FD;&amp;quot;&amp;gt;4 Fact Tables&amp;lt;/b&amp;gt;&amp;lt;hr style=&amp;quot;border-color:#5B21B6;&amp;quot;/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:0 8px;font-size:12.5px;color:#E2E8F0;line-height:1.45;&amp;quot;&amp;gt;&amp;lt;b&amp;gt;fact_disbursement&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font color=&amp;quot;#94A3B8&amp;quot;&amp;gt;240K rows • 1/loan&amp;lt;/font&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;fact_repayment&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font color=&amp;quot;#34D399&amp;quot;&amp;gt;&amp;lt;b&amp;gt;3.12M • 73 Parts/mo&amp;lt;/b&amp;gt;&amp;lt;/font&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;fact_loan_snapshot&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font color=&amp;quot;#34D399&amp;quot;&amp;gt;&amp;lt;b&amp;gt;1.46M • 90d Daily&amp;lt;/b&amp;gt;&amp;lt;/font&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;fact_savings&amp;lt;/b&amp;gt; &amp;lt;font color=&amp;quot;#94A3B8&amp;quot;&amp;gt;(900K)&amp;lt;/font&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#231942;strokeColor=#A78BFA;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z2&quot;&gt;&#10;          &lt;mxGeometry x=&quot;210&quot; y=&quot;58&quot; width=&quot;176&quot; height=&quot;252&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;sec&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:14px;color:#F9A8D4;&amp;quot;&amp;gt;GOVERNANCE, PII MASKING &amp;amp;amp; NATIVE RLS (19/19 PASS)&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:12px;&amp;quot; color=&amp;quot;#FCE7F3&amp;quot;&amp;gt;• Masked View: core.v_dim_member_masked (NID &amp;amp;amp; Phone hidden)&amp;lt;br/&amp;gt;• Native Region RLS via session_user (Padma / Meghna isolated)&amp;lt;br/&amp;gt;• Least-Privilege Roles + Connection &amp;amp;amp; DDL Audit Logging&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#2E1065;strokeColor=#EC4899;strokeWidth=2.5;&quot; vertex=&quot;1&quot; parent=&quot;z2&quot;&gt;&#10;          &lt;mxGeometry x=&quot;18&quot; y=&quot;328&quot; width=&quot;368&quot; height=&quot;114&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- Edge Zone 1 -&gt; Zone 2 --&gt;&#10;        &lt;mxCell id=&quot;e_stg_core&quot; value=&quot;Atomic&amp;#xa;Upsert&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#A78BFA;strokeWidth=3.5;fontColor=#DDD6FE;fontStyle=1;fontSize=11;labelBackgroundColor=#1E1B4B;labelBorderColor=#A78BFA;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;stg&quot; target=&quot;z2&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- ==================== ZONE 3: DATA QUALITY GATE (AMBER/GOLD) ==================== --&gt;&#10;        &lt;mxCell id=&quot;z3&quot; value=&quot;3. DATA QUALITY GATE&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=40;rounded=1;arcSize=6;fillColor=#231907;strokeColor=#FBBF24;strokeWidth=3;swimlaneFillColor=#231907;gradientColor=#D97706;fontColor=#111827;fontStyle=1;fontSize=15;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;814&quot; y=&quot;138&quot; width=&quot;270&quot; height=&quot;462&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;dq&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:15px;color:#FDE68A;&amp;quot;&amp;gt;dq.run_checks (15)&amp;lt;/b&amp;gt;&amp;lt;hr style=&amp;quot;border-color:#B45309;&amp;quot;/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:0 8px;font-size:12.5px;color:#FEF3C7;line-height:1.45;&amp;quot;&amp;gt;&amp;lt;b style=&amp;quot;color:#86EFAC;&amp;quot;&amp;gt;9 CRITICAL (9/9 PASS):&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;• Exact src vs core counts&amp;lt;br/&amp;gt;• Principal &amp;amp;amp; paid sums&amp;lt;br/&amp;gt;• SCD2, -1 keys, &amp;amp;gt;5% jump&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;color:#FDE047;&amp;quot;&amp;gt;6 WARNING (5 Caught):&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;• 200 dup NIDs • 500 NULLs&amp;lt;br/&amp;gt;• 50 neg bal • 4 zero-loan&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#352408;strokeColor=#F59E0B;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z3&quot;&gt;&#10;          &lt;mxGeometry x=&quot;18&quot; y=&quot;58&quot; width=&quot;234&quot; height=&quot;226&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;skip&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:14.5px;color:#FDA4AF;&amp;quot;&amp;gt;MART REFRESH SKIPPED&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:12px;&amp;quot; color=&amp;quot;#FECDD3&amp;quot;&amp;gt;Raises ALERT • Exit Code 2&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;Blocks bad data from BI&amp;lt;/b&amp;gt;&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#4C0519;strokeColor=#F43F5E;strokeWidth=2.5;&quot; vertex=&quot;1&quot; parent=&quot;z3&quot;&gt;&#10;          &lt;mxGeometry x=&quot;18&quot; y=&quot;346&quot; width=&quot;234&quot; height=&quot;96&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;e_dq_skip&quot; value=&quot;Any CRITICAL fail&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#F43F5E;strokeWidth=3;dashed=1;dashPattern=6 4;fontColor=#FDA4AF;fontStyle=1;fontSize=11;labelBackgroundColor=#4C0519;labelBorderColor=#F43F5E;&quot; edge=&quot;1&quot; parent=&quot;z3&quot; source=&quot;dq&quot; target=&quot;skip&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- Edge Zone 2 -&gt; Zone 3 --&gt;&#10;        &lt;mxCell id=&quot;e_core_dq&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#FBBF24;strokeWidth=3.5;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;z2&quot; target=&quot;z3&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- ==================== ZONE 4: MARTS &amp; BI CONSUMERS (EMERALD GREEN) ==================== --&gt;&#10;        &lt;mxCell id=&quot;z4&quot; value=&quot;4. REPORTING MARTS &amp;amp; MIS CONSUMERS&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=40;rounded=1;arcSize=6;fillColor=#062019;strokeColor=#34D399;strokeWidth=3;swimlaneFillColor=#062019;gradientColor=#059669;fontColor=#FFFFFF;fontStyle=1;fontSize=15;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;1148&quot; y=&quot;138&quot; width=&quot;424&quot; height=&quot;462&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;mart&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:15px;color:#6EE7B7;&amp;quot;&amp;gt;mart.* Materialized Views (1.0–3.9 ms)&amp;lt;/b&amp;gt;&amp;lt;hr style=&amp;quot;border-color:#047857;&amp;quot;/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:0 10px;font-size:12.5px;color:#ECFDF5;line-height:1.5;&amp;quot;&amp;gt;• &amp;lt;b style=&amp;quot;color:#A7F3D0;&amp;quot;&amp;gt;mart.par_by_branch&amp;lt;/b&amp;gt; (36.4K rows • 159.6x faster)&amp;lt;br/&amp;gt;• &amp;lt;b style=&amp;quot;color:#A7F3D0;&amp;quot;&amp;gt;mart.collection_rate&amp;lt;/b&amp;gt; (25.7K rows • 199.5x faster)&amp;lt;br/&amp;gt;• &amp;lt;b style=&amp;quot;color:#A7F3D0;&amp;quot;&amp;gt;mart.portfolio_summary&amp;lt;/b&amp;gt; + &amp;lt;b style=&amp;quot;color:#A7F3D0;&amp;quot;&amp;gt;v_par_by_branch_scoped&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#0A3327;strokeColor=#10B981;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z4&quot;&gt;&#10;          &lt;mxGeometry x=&quot;18&quot; y=&quot;58&quot; width=&quot;388&quot; height=&quot;132&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;pbi&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:15px;color:#FDE047;&amp;quot;&amp;gt;Power BI Desktop&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;font-size:12px;color:#F2C811;&amp;quot;&amp;gt;.pbip • 26 DAX&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:12px;&amp;quot; color=&amp;quot;#FEF9C3&amp;quot;&amp;gt;4 Pages • Star Model&amp;lt;br/&amp;gt;Region → Branch + RLS&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#2B2106;strokeColor=#F2C811;strokeWidth=2.5;&quot; vertex=&quot;1&quot; parent=&quot;z4&quot;&gt;&#10;          &lt;mxGeometry x=&quot;18&quot; y=&quot;242&quot; width=&quot;186&quot; height=&quot;110&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;xl&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:15px;color:#6EE7B7;&amp;quot;&amp;gt;Excel MIS Pack&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;font-size:12px;color:#34D399;&amp;quot;&amp;gt;Python + OpenPyXL&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:12px;&amp;quot; color=&amp;quot;#E2E8F0&amp;quot;&amp;gt;5 Sheets • 30 SUMIFS&amp;lt;br/&amp;gt;Pivot Table + PAR CF&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#0A3327;strokeColor=#34D399;strokeWidth=2;&quot; vertex=&quot;1&quot; parent=&quot;z4&quot;&gt;&#10;          &lt;mxGeometry x=&quot;220&quot; y=&quot;242&quot; width=&quot;186&quot; height=&quot;110&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;analysts&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:13.5px;color:#F9A8D4;&amp;quot;&amp;gt;Regional Analysts (branch_analyst — No Shared Logins)&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:12px;&amp;quot; color=&amp;quot;#FCE7F3&amp;quot;&amp;gt;analyst_padma → Padma only (72 branches) • analyst_meghna → Meghna only&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#2E1065;strokeColor=#EC4899;strokeWidth=2;&quot; vertex=&quot;1&quot; parent=&quot;z4&quot;&gt;&#10;          &lt;mxGeometry x=&quot;18&quot; y=&quot;370&quot; width=&quot;388&quot; height=&quot;72&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;e_mart_pbi&quot; value=&quot;report_reader&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34D399;strokeWidth=2.5;fontColor=#D1FAE5;fontStyle=1;fontSize=11;labelBackgroundColor=#064E3B;labelBorderColor=#34D399;&quot; edge=&quot;1&quot; parent=&quot;z4&quot; source=&quot;mart&quot; target=&quot;pbi&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;        &lt;mxCell id=&quot;e_mart_xl&quot; value=&quot;report_reader&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34D399;strokeWidth=2.5;fontColor=#D1FAE5;fontStyle=1;fontSize=11;labelBackgroundColor=#064E3B;labelBorderColor=#34D399;&quot; edge=&quot;1&quot; parent=&quot;z4&quot; source=&quot;mart&quot; target=&quot;xl&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- Edge Zone 3 -&gt; Zone 4 --&gt;&#10;        &lt;mxCell id=&quot;e_dq_mart&quot; value=&quot;0 CRIT&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34D399;strokeWidth=3.5;fontColor=#A7F3D0;fontStyle=1;fontSize=11;labelBackgroundColor=#064E3B;labelBorderColor=#34D399;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;z3&quot; target=&quot;z4&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- ==================== ZONE 5: ORCHESTRATION &amp; AUDIT (CYAN) ==================== --&gt;&#10;        &lt;mxCell id=&quot;z5&quot; value=&quot;5. ETL ORCHESTRATION, CRON &amp;amp; AUDIT LOG&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=38;rounded=1;arcSize=6;fillColor=#071E26;strokeColor=#22D3EE;strokeWidth=3;swimlaneFillColor=#071E26;gradientColor=#0891B2;fontColor=#FFFFFF;fontStyle=1;fontSize=14.5;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;28&quot; y=&quot;636&quot; width=&quot;460&quot; height=&quot;252&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;cron&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:14.5px;color:#67E8F9;&amp;quot;&amp;gt;etl-cron Container&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:6px 8px;font-size:12px;color:#E0F2FE;line-height:1.55;&amp;quot;&amp;gt;• Nightly 02:30 Asia/Dhaka&amp;lt;br/&amp;gt;• scripts/run_etl.sh + flock&amp;lt;br/&amp;gt;• Runs as etl_runner role&amp;lt;br/&amp;gt;• Out-of-band FAILED log&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;color:#67E8F9;&amp;quot;&amp;gt;Idempotent &amp;amp;amp; Kill-Tested&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#0C2D3A;strokeColor=#06B6D4;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z5&quot;&gt;&#10;          &lt;mxGeometry x=&quot;18&quot; y=&quot;56&quot; width=&quot;204&quot; height=&quot;174&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;ctrl&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:14.5px;color:#67E8F9;&amp;quot;&amp;gt;etl.* Control Tables&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:6px 8px;font-size:12px;color:#E0F2FE;line-height:1.55;&amp;quot;&amp;gt;• etl.watermark (6 tables)&amp;lt;br/&amp;gt;• etl.run_log (rows &amp;amp;amp; ms)&amp;lt;br/&amp;gt;• etl.backup_log (SLA)&amp;lt;br/&amp;gt;• dq.check_result history&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;color:#A5F3FC;&amp;quot;&amp;gt;Zero Partial Commits&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#0C2D3A;strokeColor=#22D3EE;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z5&quot;&gt;&#10;          &lt;mxGeometry x=&quot;238&quot; y=&quot;56&quot; width=&quot;204&quot; height=&quot;174&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;e_cron_up&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22D3EE;strokeWidth=3;dashed=1;dashPattern=5 3;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;z5&quot; target=&quot;z1&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- ==================== ZONE 6: BACKUP, WAL &amp; PITR (ROSE/CORAL) ==================== --&gt;&#10;        &lt;mxCell id=&quot;z6&quot; value=&quot;6. BACKUP, WAL ARCHIVING &amp;amp; PITR RECOVERY&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=38;rounded=1;arcSize=6;fillColor=#240A14;strokeColor=#FB7185;strokeWidth=3;swimlaneFillColor=#240A14;gradientColor=#E11D48;fontColor=#FFFFFF;fontStyle=1;fontSize=14.5;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;514&quot; y=&quot;636&quot; width=&quot;490&quot; height=&quot;252&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;bkp1&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:14.5px;color:#FDA4AF;&amp;quot;&amp;gt;Logical &amp;amp;amp; Physical&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:6px 8px;font-size:12px;color:#FFE4E6;line-height:1.55;&amp;quot;&amp;gt;• pg_dump -Fc (157 MB, 39s)&amp;lt;br/&amp;gt;• Verified: pg_restore --list&amp;lt;br/&amp;gt;• 7-day retention + atomic tmp&amp;lt;br/&amp;gt;• pg_basebackup (389 MB, 64s)&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;color:#FDA4AF;&amp;quot;&amp;gt;Restore Drill: 61.74s (0 diffs)&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#3B0D1E;strokeColor=#F43F5E;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z6&quot;&gt;&#10;          &lt;mxGeometry x=&quot;18&quot; y=&quot;56&quot; width=&quot;218&quot; height=&quot;174&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;bkp2&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:14.5px;color:#FDA4AF;&amp;quot;&amp;gt;WAL Archive &amp;amp;amp; PITR&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:6px 8px;font-size:12px;color:#FFE4E6;line-height:1.55;&amp;quot;&amp;gt;• wal_level=replica + archive&amp;lt;br/&amp;gt;• Isolated PG 16 PITR drill&amp;lt;br/&amp;gt;• Recovered 100 deleted rows&amp;lt;br/&amp;gt;  to -1 min in 45.56 seconds&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;color:#FDE047;&amp;quot;&amp;gt;NEVER delete WAL by hand!&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#3B0D1E;strokeColor=#FB7185;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z6&quot;&gt;&#10;          &lt;mxGeometry x=&quot;254&quot; y=&quot;56&quot; width=&quot;218&quot; height=&quot;174&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;e_core_bkp&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#FB7185;strokeWidth=3;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;z2&quot; target=&quot;z6&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- ==================== ZONE 7: MONITORING, ALERTS &amp; RUNBOOKS (ORANGE) ==================== --&gt;&#10;        &lt;mxCell id=&quot;z7&quot; value=&quot;7. OBSERVABILITY, ALERTS &amp;amp; INCIDENT RUNBOOKS&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=38;rounded=1;arcSize=6;fillColor=#241206;strokeColor=#FB923C;strokeWidth=3;swimlaneFillColor=#241206;gradientColor=#EA580C;fontColor=#FFFFFF;fontStyle=1;fontSize=14.5;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;1030&quot; y=&quot;636&quot; width=&quot;542&quot; height=&quot;252&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;exp&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:14px;color:#FDBA74;&amp;quot;&amp;gt;Exporters&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:6px 6px;font-size:11.5px;color:#FFEDD5;line-height:1.55;&amp;quot;&amp;gt;• pg_stat_statements&amp;lt;br/&amp;gt;• postgres_exporter&amp;lt;br/&amp;gt;  (dwh_monitor role)&amp;lt;br/&amp;gt;• node_exporter&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;color:#FDE68A;&amp;quot;&amp;gt;Custom SLA Metrics&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#3D1C09;strokeColor=#F97316;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z7&quot;&gt;&#10;          &lt;mxGeometry x=&quot;16&quot; y=&quot;56&quot; width=&quot;160&quot; height=&quot;174&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;prom&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:14px;color:#FDBA74;&amp;quot;&amp;gt;Prometheus&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;font-size:11px;color:#FB923C;&amp;quot;&amp;gt;localhost:9090&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:4px 6px;font-size:11.5px;color:#FFEDD5;line-height:1.55;&amp;quot;&amp;gt;• Disk &amp;amp;gt; 80% alert&amp;lt;br/&amp;gt;• Backup &amp;amp;gt; 26h alert&amp;lt;br/&amp;gt;• WAL archive fail&amp;lt;br/&amp;gt;• ETL stale &amp;amp;gt; 26h&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#3D1C09;strokeColor=#FB923C;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z7&quot;&gt;&#10;          &lt;mxGeometry x=&quot;200&quot; y=&quot;56&quot; width=&quot;156&quot; height=&quot;174&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;graf&quot; value=&quot;&amp;lt;b style=&amp;quot;font-size:14px;color:#FDE68A;&amp;quot;&amp;gt;Grafana&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;font-size:11px;color:#FBBF24;&amp;quot;&amp;gt;localhost:3001&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;padding:4px 6px;font-size:11.5px;color:#FFEDD5;line-height:1.55;&amp;quot;&amp;gt;• 6 Ops Panels&amp;lt;br/&amp;gt;• Connections&amp;lt;br/&amp;gt;• Longest Query&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;color:#86EFAC;&amp;quot;&amp;gt;3 Tested Runbooks&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#3D1C09;strokeColor=#FBBF24;strokeWidth=2;verticalAlign=top;spacingTop=8;&quot; vertex=&quot;1&quot; parent=&quot;z7&quot;&gt;&#10;          &lt;mxGeometry x=&quot;380&quot; y=&quot;56&quot; width=&quot;144&quot; height=&quot;174&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;e_exp_prom&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#FB923C;strokeWidth=2.5;&quot; edge=&quot;1&quot; parent=&quot;z7&quot; source=&quot;exp&quot; target=&quot;prom&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;        &lt;mxCell id=&quot;e_prom_graf&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#FB923C;strokeWidth=2.5;&quot; edge=&quot;1&quot; parent=&quot;z7&quot; source=&quot;prom&quot; target=&quot;graf&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;mxCell id=&quot;e_mon_core&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#FB923C;strokeWidth=2.5;dashed=1;dashPattern=5 3;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;z7&quot; target=&quot;z2&quot;&gt;&#10;          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&#10;            &lt;Array as=&quot;points&quot;&gt;&#10;              &lt;mxPoint x=&quot;1130&quot; y=&quot;618&quot; /&gt;&#10;              &lt;mxPoint x=&quot;720&quot; y=&quot;618&quot; /&gt;&#10;            &lt;/Array&gt;&#10;          &lt;/mxGeometry&gt;&#10;        &lt;/mxCell&gt;&#10;&#10;        &lt;!-- ==================== FOOTER LEGEND BAR ==================== --&gt;&#10;        &lt;mxCell id=&quot;legend&quot; value=&quot;&amp;lt;span style=&amp;quot;color:#38BDF8;&amp;quot;&amp;gt;■&amp;lt;/span&amp;gt; Source &amp;amp;amp; Staging   &amp;lt;span style=&amp;quot;color:#A78BFA;&amp;quot;&amp;gt;■&amp;lt;/span&amp;gt; Core Star Schema   &amp;lt;span style=&amp;quot;color:#EC4899;&amp;quot;&amp;gt;■&amp;lt;/span&amp;gt; Security &amp;amp;amp; Native RLS   &amp;lt;span style=&amp;quot;color:#FBBF24;&amp;quot;&amp;gt;■&amp;lt;/span&amp;gt; Data Quality Gate   &amp;lt;span style=&amp;quot;color:#34D399;&amp;quot;&amp;gt;■&amp;lt;/span&amp;gt; Marts, Power BI &amp;amp;amp; Excel   &amp;lt;span style=&amp;quot;color:#22D3EE;&amp;quot;&amp;gt;■&amp;lt;/span&amp;gt; Cron ETL &amp;amp;amp; Audit   &amp;lt;span style=&amp;quot;color:#FB7185;&amp;quot;&amp;gt;■&amp;lt;/span&amp;gt; Backup &amp;amp;amp; PITR   &amp;lt;span style=&amp;quot;color:#FB923C;&amp;quot;&amp;gt;■&amp;lt;/span&amp;gt; Prometheus &amp;amp;amp; Grafana&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#131C31;strokeColor=#334155;strokeWidth=1.5;fontColor=#E2E8F0;fontStyle=1;fontSize=13;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&#10;          &lt;mxGeometry x=&quot;28&quot; y=&quot;908&quot; width=&quot;1544&quot; height=&quot;46&quot; as=&quot;geometry&quot; /&gt;&#10;        &lt;/mxCell&gt;&#10;      &lt;/root&gt;&#10;    &lt;/mxGraphModel&gt;&#10;  &lt;/diagram&gt;&#10;&lt;/mxfile&gt;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif">
+<svg content="&lt;mxfile host=&quot;app.diagrams.net&quot; modified=&quot;2026-12-20T18:30:00.000Z&quot; agent=&quot;MicroDW&quot; version=&quot;24.7.17&quot; type=&quot;device&quot;&gt;
+  &lt;diagram id=&quot;microdw-paper-arch&quot; name=&quot;MicroDW System Architecture&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1440&quot; dy=&quot;760&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;1440&quot; pageHeight=&quot;760&quot; background=&quot;#FFFFFF&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot; /&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;
+
+        &lt;!-- ==================== HEADER ==================== --&gt;
+        &lt;mxCell id=&quot;title&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;&amp;quot;&amp;gt;&amp;lt;b style=&amp;quot;font-size:20px;color:#0F172A;&amp;quot;&amp;gt;MicroDW System Architecture&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:11.5px;color:#475569;&amp;quot;&amp;gt;Microfinance Data Warehouse · Incremental Watermark ETL · 15-Check Quality Gate · RBAC &amp;amp;amp; Native RLS · PITR &amp;amp;amp; Observability&amp;lt;/font&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;32&quot; y=&quot;16&quot; width=&quot;980&quot; height=&quot;46&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;badge1&quot; value=&quot;PostgreSQL 16&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=15;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;fontSize=10.5;fontStyle=1;fontColor=#334155;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1032&quot; y=&quot;22&quot; width=&quot;118&quot; height=&quot;26&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;badge2&quot; value=&quot;3.12M+ Rows&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=15;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;fontSize=10.5;fontStyle=1;fontColor=#334155;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1160&quot; y=&quot;22&quot; width=&quot;122&quot; height=&quot;26&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;badge3&quot; value=&quot;111×–199× Mart&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=15;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;fontSize=10.5;fontStyle=1;fontColor=#334155;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1292&quot; y=&quot;22&quot; width=&quot;116&quot; height=&quot;26&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- ==================== (a) SOURCE LAYER ==================== --&gt;
+        &lt;mxCell id=&quot;g_src&quot; value=&quot;(a) Source Layer&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=4;dashed=1;dashPattern=5 4;fillColor=#FAFAFA;strokeColor=#94A3B8;strokeWidth=1.2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11.5;fontColor=#334155;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;32&quot; y=&quot;88&quot; width=&quot;208&quot; height=&quot;410&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;src_box&quot; value=&quot;src.* (Simulated LMS)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=6;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.4;swimlaneFillColor=#FFFFFF;fontColor=#0F172A;fontStyle=1;fontSize=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;46&quot; y=&quot;124&quot; width=&quot;180&quot; height=&quot;244&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;src_body&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.8px;line-height:1.7;color:#334155;&amp;quot;&amp;gt;• 400 branches (6 regions)&amp;lt;br/&amp;gt;• 180K borrowers&amp;lt;br/&amp;gt;• 240K loan accounts&amp;lt;br/&amp;gt;• 3.12M weekly repayments&amp;lt;br/&amp;gt;• 900K savings transactions&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;src_box&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;38&quot; width=&quot;160&quot; height=&quot;122&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;src_idx&quot; value=&quot;INDEX (updated_at)&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Courier New;fontSize=10;fontColor=#0F172A;&quot; vertex=&quot;1&quot; parent=&quot;src_box&quot;&gt;
+          &lt;mxGeometry x=&quot;12&quot; y=&quot;198&quot; width=&quot;156&quot; height=&quot;26&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;src_note&quot; value=&quot;&amp;lt;b style=&amp;quot;color:#92400E;&amp;quot;&amp;gt;Planted Data Anomalies&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:10px;color:#78350F;&amp;quot;&amp;gt;200 duplicate NIDs&amp;lt;br/&amp;gt;500 NULL phones · 50 neg bal&amp;lt;br/&amp;gt;4 zero-loan branches&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.2;fontSize=10.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;46&quot; y=&quot;388&quot; width=&quot;180&quot; height=&quot;94&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- ==================== (b) POSTGRESQL 16 WAREHOUSE ==================== --&gt;
+        &lt;mxCell id=&quot;g_dw&quot; value=&quot;(b) PostgreSQL 16 Data Warehouse  (database: microdw)&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=3;dashed=1;dashPattern=6 4;fillColor=#FAFCFF;strokeColor=#64748B;strokeWidth=1.4;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontStyle=1;fontSize=11.5;fontColor=#1E293B;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;282&quot; y=&quot;88&quot; width=&quot;844&quot; height=&quot;410&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- 1. staging.* --&gt;
+        &lt;mxCell id=&quot;stg_box&quot; value=&quot;staging.*&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=6;dashed=1;dashPattern=4 3;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.4;swimlaneFillColor=#FFFFFF;fontColor=#0F172A;fontStyle=1;fontSize=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;298&quot; y=&quot;124&quot; width=&quot;144&quot; height=&quot;244&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;stg_body&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:center;font-weight:600;font-size:10.2px;color:#475569;margin-bottom:8px;&amp;quot;&amp;gt;UNLOGGED Tables&amp;lt;/div&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.5px;line-height:1.75;color:#334155;&amp;quot;&amp;gt;• Delta row landing&amp;lt;br/&amp;gt;• Zero WAL overhead&amp;lt;br/&amp;gt;• Type &amp;amp;amp; hash prep&amp;lt;br/&amp;gt;• Truncated per run&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;stg_box&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;38&quot; width=&quot;124&quot; height=&quot;145&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;stg_pill&quot; value=&quot;10-min Overlap&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;fontSize=9.8;fontStyle=1;fontColor=#334155;&quot; vertex=&quot;1&quot; parent=&quot;stg_box&quot;&gt;
+          &lt;mxGeometry x=&quot;12&quot; y=&quot;194&quot; width=&quot;120&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- 2. core.* Star Schema --&gt;
+        &lt;mxCell id=&quot;core_box&quot; value=&quot;core.* Star Schema&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#1E3A8A;fontStyle=1;fontSize=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;488&quot; y=&quot;124&quot; width=&quot;234&quot; height=&quot;244&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;core_body&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.2px;line-height:1.55;color:#334155;&amp;quot;&amp;gt;&amp;lt;b style=&amp;quot;color:#1D4ED8;&amp;quot;&amp;gt;5 Conformed Dimensions&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;• dim_date · dim_product · dim_loan&amp;lt;br/&amp;gt;• dim_branch, dim_member (SCD2)&amp;lt;br/&amp;gt;• −1 Unknown sentinel keys&amp;lt;hr style=&amp;quot;border-color:#DBEAFE;&amp;quot;/&amp;gt;&amp;lt;b style=&amp;quot;color:#1D4ED8;&amp;quot;&amp;gt;4 Partitioned Fact Tables&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;• fact_repayment (3.12M · 73 parts)&amp;lt;br/&amp;gt;• fact_loan_snapshot (1.46M · 90d)&amp;lt;br/&amp;gt;• fact_disbursement (240K)&amp;lt;br/&amp;gt;• fact_savings (900K)&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:9.6px;font-weight:600;color:#1E40AF;&amp;quot;&amp;gt;Covering indexes · Partition pruning&amp;lt;/font&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;core_box&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;36&quot; width=&quot;214&quot; height=&quot;202&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- 3. dq.* Quality Gate --&gt;
+        &lt;mxCell id=&quot;dq_box&quot; value=&quot;dq.* Quality Gate&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=6;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#92400E;fontStyle=1;fontSize=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;766&quot; y=&quot;124&quot; width=&quot;152&quot; height=&quot;162&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dq_body&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.2px;line-height:1.55;color:#334155;&amp;quot;&amp;gt;&amp;lt;b style=&amp;quot;color:#0F172A;&amp;quot;&amp;gt;15 Automated Checks&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;• 9 Critical (counts, sums, SCD2)&amp;lt;br/&amp;gt;• 6 Warning (NID, phone, neg bal)&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:9.5px;color:#92400E;&amp;quot;&amp;gt;Logged to dq.check_result&amp;lt;/font&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;dq_box&quot;&gt;
+          &lt;mxGeometry x=&quot;8&quot; y=&quot;36&quot; width=&quot;136&quot; height=&quot;120&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;skip_box&quot; value=&quot;&amp;lt;b style=&amp;quot;color:#991B1B;&amp;quot;&amp;gt;Halt: SKIPPED (Exit 2)&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:9.8px;color:#B91C1C;&amp;quot;&amp;gt;Blocks mart refresh&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.3;fontSize=10.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;766&quot; y=&quot;318&quot; width=&quot;152&quot; height=&quot;50&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- 4. mart.* Views --&gt;
+        &lt;mxCell id=&quot;mart_box&quot; value=&quot;mart.* Views&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#065F46;fontStyle=1;fontSize=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;962&quot; y=&quot;124&quot; width=&quot;148&quot; height=&quot;244&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;mart_body&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:center;font-weight:600;font-size:10px;color:#047857;&amp;quot;&amp;gt;Matviews (1.0–3.9 ms)&amp;lt;/div&amp;gt;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.2px;line-height:1.5;color:#334155;margin-top:6px;&amp;quot;&amp;gt;• par_by_branch (159.6×)&amp;lt;br/&amp;gt;• collection_rate (199.5×)&amp;lt;br/&amp;gt;• portfolio_summary (111.5×)&amp;lt;hr style=&amp;quot;border-color:#D1FAE5;&amp;quot;/&amp;gt;&amp;lt;div style=&amp;quot;text-align:center;&amp;quot;&amp;gt;&amp;lt;b style=&amp;quot;color:#065F46;&amp;quot;&amp;gt;Thin BI Views (v_*)&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:9.4px;color:#475569;&amp;quot;&amp;gt;Read-only grants&amp;lt;/font&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;mart_box&quot;&gt;
+          &lt;mxGeometry x=&quot;8&quot; y=&quot;36&quot; width=&quot;132&quot; height=&quot;200&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Security Band --&gt;
+        &lt;mxCell id=&quot;sec_box&quot; value=&quot;Security, Governance &amp;amp; Audit Layer  (19 / 19 Automated Checks Passing)&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.3;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontStyle=1;fontSize=11.5;fontColor=#991B1B;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;298&quot; y=&quot;392&quot; width=&quot;812&quot; height=&quot;90&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;sec1&quot; value=&quot;&amp;lt;b&amp;gt;Least-Privilege RBAC&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:9.6px;&amp;quot;&amp;gt;4 scoped roles · 0 shared logins&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#FECACA;strokeWidth=1;fontColor=#7F1D1D;fontSize=10.4;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;314&quot; y=&quot;426&quot; width=&quot;186&quot; height=&quot;44&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;sec2&quot; value=&quot;&amp;lt;b&amp;gt;PII Masking View&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:9.6px;&amp;quot;&amp;gt;v_dim_member_masked&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#FECACA;strokeWidth=1;fontColor=#7F1D1D;fontSize=10.4;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;512&quot; y=&quot;426&quot; width=&quot;188&quot; height=&quot;44&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;sec3&quot; value=&quot;&amp;lt;b&amp;gt;Native Region RLS&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:9.6px;&amp;quot;&amp;gt;session_user policy scoping&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#FECACA;strokeWidth=1;fontColor=#7F1D1D;fontSize=10.4;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;712&quot; y=&quot;426&quot; width=&quot;192&quot; height=&quot;44&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;sec4&quot; value=&quot;&amp;lt;b&amp;gt;Audit &amp;amp;amp; Slow Logs&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:9.6px;&amp;quot;&amp;gt;Conn · DDL · &amp;amp;gt;1s queries&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#FECACA;strokeWidth=1;fontColor=#7F1D1D;fontSize=10.4;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;916&quot; y=&quot;426&quot; width=&quot;178&quot; height=&quot;44&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- ==================== (c) BI &amp; ANALYTICS ==================== --&gt;
+        &lt;mxCell id=&quot;g_bi&quot; value=&quot;(c) BI &amp;amp; Analytics&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=4;dashed=1;dashPattern=5 4;fillColor=#FAFAFA;strokeColor=#94A3B8;strokeWidth=1.2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11.5;fontColor=#334155;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1168&quot; y=&quot;88&quot; width=&quot;240&quot; height=&quot;410&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;pbi_box&quot; value=&quot;Power BI Desktop (.pbip)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=8;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#5B21B6;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1182&quot; y=&quot;124&quot; width=&quot;212&quot; height=&quot;110&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;pbi_body&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.2px;line-height:1.65;color:#334155;&amp;quot;&amp;gt;• 4 executive pages · 29 DAX&amp;lt;br/&amp;gt;• Star model · Region Hierarchy&amp;lt;br/&amp;gt;• Role: report_reader + RLS&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;pbi_box&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;34&quot; width=&quot;192&quot; height=&quot;70&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;xl_box&quot; value=&quot;Excel MIS Pack (Python)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=8;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#5B21B6;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1182&quot; y=&quot;254&quot; width=&quot;212&quot; height=&quot;114&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;xl_body&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.2px;line-height:1.65;color:#334155;&amp;quot;&amp;gt;• OpenPyXL + psycopg&amp;lt;br/&amp;gt;• 5 sheets · 30 live SUMIFS&amp;lt;br/&amp;gt;• Pivot table + PAR30 CF&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;xl_box&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;34&quot; width=&quot;192&quot; height=&quot;72&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ana_box&quot; value=&quot;Regional Analysts (RLS)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=26;rounded=1;arcSize=8;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.3;swimlaneFillColor=#FFFFFF;fontColor=#991B1B;fontStyle=1;fontSize=11.2;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1182&quot; y=&quot;392&quot; width=&quot;212&quot; height=&quot;90&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;ana_body&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10px;line-height:1.6;color:#334155;&amp;quot;&amp;gt;• analyst_padma → Padma (72)&amp;lt;br/&amp;gt;• analyst_meghna → Meghna&amp;lt;br/&amp;gt;&amp;lt;font color=&amp;quot;#64748B&amp;quot;&amp;gt;Scoped via branch_analyst&amp;lt;/font&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;ana_box&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;30&quot; width=&quot;192&quot; height=&quot;56&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- ==================== LOWER TIER: (d), (e), (f) ==================== --&gt;
+        &lt;mxCell id=&quot;op_etl&quot; value=&quot;(d) Orchestration &amp;amp; Control Plane&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=6;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=1.4;swimlaneFillColor=#FFFFFF;fontColor=#115E59;fontStyle=1;fontSize=11.5;align=left;spacingLeft=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;32&quot; y=&quot;544&quot; width=&quot;424&quot; height=&quot;150&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;op_etl_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.4px;line-height:1.7;color:#334155;&amp;quot;&amp;gt;• &amp;lt;b&amp;gt;etl-cron&amp;lt;/b&amp;gt; (02:30 Asia/Dhaka) · run_etl.sh + flock&amp;lt;br/&amp;gt;• Atomic transactions · Out-of-band &amp;lt;b style=&amp;quot;color:#991B1B;&amp;quot;&amp;gt;FAILED&amp;lt;/b&amp;gt; audit log&amp;lt;br/&amp;gt;• Control tables: etl.watermark · etl.run_log · etl.backup_log&amp;lt;br/&amp;gt;• Verified: idempotency (0 diffs) · kill recovery (300/300)&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;op_etl&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;38&quot; width=&quot;404&quot; height=&quot;104&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;mxCell id=&quot;op_dr&quot; value=&quot;(e) Backup, WAL Archiving &amp;amp; PITR&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=6;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=1.4;swimlaneFillColor=#FFFFFF;fontColor=#115E59;fontStyle=1;fontSize=11.5;align=left;spacingLeft=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;488&quot; y=&quot;544&quot; width=&quot;428&quot; height=&quot;150&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;op_dr_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.4px;line-height:1.7;color:#334155;&amp;quot;&amp;gt;• Nightly pg_dump -Fc (157 MB, 39 s) · 7-day retention&amp;lt;br/&amp;gt;• Verified restore drill: &amp;lt;b&amp;gt;61.74 s&amp;lt;/b&amp;gt; (0 diffs across 19 tables)&amp;lt;br/&amp;gt;• Physical pg_basebackup (389 MB) + WAL archiving&amp;lt;br/&amp;gt;• Isolated PITR drill: &amp;lt;b&amp;gt;45.56 s&amp;lt;/b&amp;gt; (100/100 rows to −1 min)&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;op_dr&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;38&quot; width=&quot;408&quot; height=&quot;104&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;mxCell id=&quot;op_mon&quot; value=&quot;(f) Observability &amp;amp; Incident Runbooks&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=6;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=1.4;swimlaneFillColor=#FFFFFF;fontColor=#115E59;fontStyle=1;fontSize=11.5;align=left;spacingLeft=12;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;948&quot; y=&quot;544&quot; width=&quot;460&quot; height=&quot;150&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;m_exp&quot; value=&quot;&amp;lt;b&amp;gt;Exporters&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:9.3px;color:#475569;&amp;quot;&amp;gt;postgres + node&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.1;fontSize=10.4;fontColor=#0F172A;&quot; vertex=&quot;1&quot; parent=&quot;op_mon&quot;&gt;
+          &lt;mxGeometry x=&quot;16&quot; y=&quot;44&quot; width=&quot;128&quot; height=&quot;50&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;m_prom&quot; value=&quot;&amp;lt;b&amp;gt;Prometheus&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:9.3px;color:#475569;&amp;quot;&amp;gt;4 SLA alert rules&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.1;fontSize=10.4;fontColor=#0F172A;&quot; vertex=&quot;1&quot; parent=&quot;op_mon&quot;&gt;
+          &lt;mxGeometry x=&quot;170&quot; y=&quot;44&quot; width=&quot;132&quot; height=&quot;50&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;m_graf&quot; value=&quot;&amp;lt;b&amp;gt;Grafana&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:9.3px;color:#475569;&amp;quot;&amp;gt;6 ops panels&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.1;fontSize=10.4;fontColor=#0F172A;&quot; vertex=&quot;1&quot; parent=&quot;op_mon&quot;&gt;
+          &lt;mxGeometry x=&quot;328&quot; y=&quot;44&quot; width=&quot;116&quot; height=&quot;50&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;em1&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#334155;strokeWidth=1.3;flowAnimation=1;&quot; edge=&quot;1&quot; parent=&quot;op_mon&quot; source=&quot;m_exp&quot; target=&quot;m_prom&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;em2&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#334155;strokeWidth=1.3;flowAnimation=1;&quot; edge=&quot;1&quot; parent=&quot;op_mon&quot; source=&quot;m_prom&quot; target=&quot;m_graf&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;op_mon_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10px;line-height:1.55;color:#334155;&amp;quot;&amp;gt;• pg_stat_statements · custom ETL &amp;amp;amp; backup SLA queries&amp;lt;br/&amp;gt;• 3 tested runbooks: WAL backlog · Startup triage · Runaway query&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;op_mon&quot;&gt;
+          &lt;mxGeometry x=&quot;14&quot; y=&quot;102&quot; width=&quot;432&quot; height=&quot;42&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- ==================== ANIMATED CONNECTORS (flowAnimation=1) ==================== --&gt;
+        &lt;mxCell id=&quot;e1&quot; value=&quot;wm−10m&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2563EB;strokeWidth=1.6;flowAnimation=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#FFFFFF;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;src_box&quot; target=&quot;stg_box&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e2&quot; value=&quot;Upsert&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2563EB;strokeWidth=1.6;flowAnimation=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#FAFCFF;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;stg_box&quot; target=&quot;core_box&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e3&quot; value=&quot;Check&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#D97706;strokeWidth=1.6;flowAnimation=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#FAFCFF;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;core_box&quot; target=&quot;dq_box&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e4&quot; value=&quot;0 Crit&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#059669;strokeWidth=1.6;flowAnimation=1;fontSize=9.5;fontStyle=1;fontColor=#059669;labelBackgroundColor=#FAFCFF;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;dq_box&quot; target=&quot;mart_box&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e5&quot; value=&quot;Crit fail&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#DC2626;strokeWidth=1.4;dashed=1;dashPattern=4 3;fontSize=9.2;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FAFCFF;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;dq_box&quot; target=&quot;skip_box&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e6&quot; value=&quot;RO SQL&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7C3AED;strokeWidth=1.6;flowAnimation=1;fontSize=9.3;fontStyle=1;labelBackgroundColor=#FFFFFF;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;mart_box&quot; target=&quot;pbi_box&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e7&quot; value=&quot;&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7C3AED;strokeWidth=1.6;flowAnimation=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;mart_box&quot; target=&quot;xl_box&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e8&quot; value=&quot;RLS&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#DC2626;strokeWidth=1.5;flowAnimation=1;fontSize=9.4;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;sec_box&quot; target=&quot;ana_box&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e9&quot; value=&quot;Schedule &amp;amp; Audit&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=4 3;flowAnimation=1;fontSize=9.6;fontStyle=1;fontColor=#475569;labelBackgroundColor=#FFFFFF;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;op_etl&quot; target=&quot;g_dw&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e10&quot; value=&quot;Dump &amp;amp; WAL Stream&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0D9488;strokeWidth=1.5;flowAnimation=1;fontSize=9.6;fontStyle=1;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;g_dw&quot; target=&quot;op_dr&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;e11&quot; value=&quot;Scrape Metrics&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=4 3;flowAnimation=1;fontSize=9.6;fontStyle=1;fontColor=#475569;labelBackgroundColor=#FFFFFF;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;op_mon&quot; target=&quot;g_dw&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+
+        &lt;!-- ==================== FOOTER ==================== --&gt;
+        &lt;mxCell id=&quot;footer&quot; value=&quot;Figure 1: MicroDW logical and operational architecture (Docker Compose · 6 services · 100% synthetic data).&quot; style=&quot;text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10.2;fontColor=#64748B;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;660&quot; y=&quot;720&quot; width=&quot;748&quot; height=&quot;26&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;/mxfile&gt;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" width="1440" height="760" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
   <defs>
-    <!-- Background gradient -->
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="50%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#111827"/>
-    </linearGradient>
-
-    <!-- Subtle grid pattern -->
-    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#1E293B"/>
-    </pattern>
-
-    <!-- Zone header gradients -->
-    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0284C7"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
-    </linearGradient>
-    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#6D28D9"/>
-      <stop offset="100%" stop-color="#A78BFA"/>
-    </linearGradient>
-    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#D97706"/>
-      <stop offset="100%" stop-color="#FBBF24"/>
-    </linearGradient>
-    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="100%" stop-color="#34D399"/>
-    </linearGradient>
-    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0891B2"/>
-      <stop offset="100%" stop-color="#22D3EE"/>
-    </linearGradient>
-    <linearGradient id="roseGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#E11D48"/>
-      <stop offset="100%" stop-color="#FB7185"/>
-    </linearGradient>
-    <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#EA580C"/>
-      <stop offset="100%" stop-color="#FB923C"/>
-    </linearGradient>
-
-    <!-- Card glow / shadow -->
-    <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
-    </filter>
-    <filter id="glowBlue" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#38BDF8" flood-opacity="0.35"/>
-    </filter>
-    <filter id="glowPurple" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#A78BFA" flood-opacity="0.40"/>
-    </filter>
-    <filter id="glowAmber" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#FBBF24" flood-opacity="0.38"/>
-    </filter>
-    <filter id="glowGreen" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#34D399" flood-opacity="0.35"/>
-    </filter>
-    <filter id="glowRose" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#FB7185" flood-opacity="0.35"/>
-    </filter>
-    <filter id="glowOrange" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#FB923C" flood-opacity="0.35"/>
-    </filter>
-
-    <!-- Arrowhead markers (colored) -->
-    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    <style>
+      @keyframes flowDash {
+        from { stroke-dashoffset: 24; }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes flowDashSlow {
+        from { stroke-dashoffset: 28; }
+        to   { stroke-dashoffset: 0; }
+      }
+      .flow-primary {
+        stroke-dasharray: 6 6;
+        animation: flowDash 1.4s linear infinite;
+      }
+      .flow-control {
+        stroke-dasharray: 4 5;
+        animation: flowDashSlow 2.2s linear infinite;
+      }
+      .flow-wal {
+        stroke-dasharray: 5 5;
+        animation: flowDash 1.8s linear infinite;
+      }
+      .flow-alert {
+        stroke-dasharray: 4 4;
+        animation: flowDashSlow 2.4s linear infinite;
+      }
+    </style>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
     </marker>
-    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA"/>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
     </marker>
-    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
     </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
     </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
     </marker>
-    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
     </marker>
-    <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FB923C"/>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
     </marker>
   </defs>
 
-  <!-- Canvas Background -->
-  <rect width="1600" height="980" rx="20" fill="url(#bgGrad)"/>
-  <rect width="1600" height="980" rx="20" fill="url(#dotGrid)"/>
-  <rect x="6" y="6" width="1588" height="968" rx="16" fill="none" stroke="#334155" stroke-width="2"/>
+  <!-- Pure White Academic Background -->
+  <rect x="0" y="0" width="1440" height="760" fill="#FFFFFF"/>
 
-  <!-- ==================== TOP HEADER BANNER ==================== -->
-  <rect x="28" y="24" width="1544" height="92" rx="14" fill="#131C31" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="54" y="64" fill="#F8FAFC" font-size="30" font-weight="800" letter-spacing="0.4">MicroDW — Microfinance Data Warehouse Architecture</text>
-  <text x="54" y="96" fill="#94A3B8" font-size="15" font-weight="500">PostgreSQL 16 Star Schema  •  Incremental Watermark ETL  •  15-Check DQ Gate  •  Native Region RLS  •  PITR &amp; Prometheus/Grafana Ops</text>
+  <!-- ==================== HEADER ==================== -->
+  <text x="32" y="37" font-size="20" font-weight="700" fill="#0F172A" letter-spacing="-0.3">MicroDW System Architecture</text>
+  <text x="32" y="56" font-size="11.5" fill="#475569">Microfinance Data Warehouse  ·  Incremental Watermark ETL  ·  15-Check Quality Gate  ·  RBAC &amp; Native RLS  ·  PITR &amp; Observability</text>
 
-  <!-- Top-Right Highlight Pills -->
-  <g font-size="13" font-weight="700" text-anchor="middle">
-    <rect x="1028" y="42" width="130" height="32" rx="16" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.5"/>
-    <text x="1093" y="63" fill="#E0F2FE">3.12M+ Rows</text>
+  <g font-size="10.5" font-weight="600">
+    <rect x="1032" y="22" width="118" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1091" y="39" text-anchor="middle" fill="#334155">PostgreSQL 16</text>
 
-    <rect x="1170" y="42" width="136" height="32" rx="16" fill="#064E3B" stroke="#34D399" stroke-width="1.5"/>
-    <text x="1238" y="63" fill="#D1FAE5">111x–199x Fast</text>
+    <rect x="1160" y="22" width="122" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1221" y="39" text-anchor="middle" fill="#334155">3.12M+ Rows</text>
 
-    <rect x="1318" y="42" width="118" height="32" rx="16" fill="#4C1D95" stroke="#A78BFA" stroke-width="1.5"/>
-    <text x="1377" y="63" fill="#EDE9FE">RBAC + RLS</text>
+    <rect x="1292" y="22" width="116" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1350" y="39" text-anchor="middle" fill="#334155">111×–199× Mart</text>
+  </g>
+  <line x1="32" y1="70" x2="1408" y2="70" stroke="#E2E8F0" stroke-width="1"/>
 
-    <rect x="1448" y="42" width="106" height="32" rx="16" fill="#7C2D12" stroke="#FB923C" stroke-width="1.5"/>
-    <text x="1501" y="63" fill="#FFEDD5">PITR 45.6s</text>
+  <!-- ==================== (a) SOURCE LAYER ==================== -->
+  <rect x="32" y="88" width="208" height="410" rx="6" fill="#FAFAFA" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="44" y="109" font-size="11.5" font-weight="700" fill="#334155">(a) Source Layer</text>
 
-    <text x="1290" y="99" fill="#64748B" font-size="12" font-weight="600">100% Synthetic Data  •  6 Docker Services + Power BI Desktop</text>
+  <g>
+    <rect x="46" y="124" width="180" height="244" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+    <path d="M 46 129 Q 46 124 51 124 L 221 124 Q 226 124 226 129 L 226 154 L 46 154 Z" fill="#F1F5F9"/>
+    <line x1="46" y1="154" x2="226" y2="154" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="136" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">src.* (Simulated LMS)</text>
+    <g font-size="10.8" fill="#334155">
+      <text x="58" y="178">• 400 branches (6 regions)</text>
+      <text x="58" y="201">• 180K borrowers</text>
+      <text x="58" y="224">• 240K loan accounts</text>
+      <text x="58" y="247">• 3.12M weekly repayments</text>
+      <text x="58" y="270">• 900K savings transactions</text>
+    </g>
+    <line x1="58" y1="292" x2="214" y2="292" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="58" y="313" font-size="10.2" fill="#475569">Watermark key:</text>
+    <rect x="58" y="322" width="156" height="26" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="136" y="339" text-anchor="middle" font-family="'Consolas','Courier New',monospace" font-size="10.2" fill="#0F172A">INDEX (updated_at)</text>
   </g>
 
-  <!-- ==================== MAIN PIPELINE ROW (y = 140..610) ==================== -->
-
-  <!-- ========== ZONE 1: SOURCE & STAGING (SKY BLUE) ========== -->
-  <g filter="url(#glowBlue)">
-    <rect x="28" y="142" width="280" height="460" rx="16" fill="#0C1B2E" stroke="#38BDF8" stroke-width="2.5"/>
-    <rect x="28" y="142" width="280" height="44" rx="14" fill="url(#blueGrad)"/>
-    <rect x="28" y="170" width="280" height="16" fill="url(#blueGrad)"/>
-    <text x="168" y="171" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">1. SOURCE &amp; STAGING</text>
+  <g>
+    <rect x="46" y="388" width="180" height="94" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+    <text x="136" y="408" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">Planted Data Anomalies</text>
+    <g font-size="10.2" fill="#78350F" text-anchor="middle">
+      <text x="136" y="428">200 duplicate NIDs</text>
+      <text x="136" y="446">500 NULL phones · 50 neg bal</text>
+      <text x="136" y="464">4 zero-loan branches</text>
+    </g>
   </g>
 
-  <!-- src.* box -->
-  <rect x="48" y="206" width="240" height="202" rx="12" fill="#0F2942" stroke="#0EA5E9" stroke-width="2"/>
-  <text x="168" y="233" text-anchor="middle" fill="#7DD3FC" font-size="17" font-weight="800">src.* (Simulated LMS)</text>
-  <line x1="66" y1="245" x2="270" y2="245" stroke="#0369A1" stroke-width="1.2"/>
-  <g fill="#E2E8F0" font-size="13.5" font-weight="500">
-    <text x="64" y="269">• 400 branches (6 regions)</text>
-    <text x="64" y="292">• 180K members • 240K loans</text>
-    <text x="64" y="315">• 3.12M weekly repayments</text>
-    <text x="64" y="338">• 900K savings transactions</text>
-    <text x="64" y="361">• Indexed updated_at column</text>
-  </g>
-  <rect x="64" y="373" width="208" height="24" rx="6" fill="#7F1D1D" stroke="#F87171" stroke-width="1"/>
-  <text x="168" y="390" text-anchor="middle" fill="#FECACA" font-size="12" font-weight="700">Planted: 200 NID • 500 NULL • 50 Neg</text>
+  <!-- ==================== (b) POSTGRESQL 16 DATA WAREHOUSE ==================== -->
+  <rect x="282" y="88" width="844" height="410" rx="6" fill="#FAFCFF" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="296" y="109" font-size="11.5" font-weight="700" fill="#1E293B">(b) PostgreSQL 16 Data Warehouse  (database: microdw)</text>
 
-  <!-- Arrow src -> staging -->
-  <line x1="168" y1="408" x2="168" y2="452" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrBlue)"/>
-  <rect x="82" y="416" width="172" height="22" rx="6" fill="#0B1120" stroke="#38BDF8" stroke-width="1"/>
-  <text x="168" y="431" text-anchor="middle" fill="#7DD3FC" font-size="11.5" font-weight="700">updated_at &gt; wm − 10m</text>
-
-  <!-- staging.* box -->
-  <rect x="48" y="458" width="240" height="122" rx="12" fill="#0F2942" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6,3"/>
-  <text x="168" y="486" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="800">staging.* (UNLOGGED)</text>
-  <g fill="#CBD5E1" font-size="13" text-anchor="middle">
-    <text x="168" y="512">Transient changed-row landing</text>
-    <text x="168" y="534">Zero WAL overhead • Fast load</text>
-    <text x="168" y="558" fill="#7DD3FC" font-weight="700">TRUNCATE staging.* per batch</text>
+  <g>
+    <rect x="298" y="124" width="144" height="244" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <path d="M 298 129 Q 298 124 303 124 L 437 124 Q 442 124 442 129 L 442 154 L 298 154 Z" fill="#F1F5F9"/>
+    <line x1="298" y1="154" x2="442" y2="154" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="370" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">staging.*</text>
+    <text x="370" y="176" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">UNLOGGED Tables</text>
+    <g font-size="10.5" fill="#334155">
+      <text x="310" y="206">• Delta row landing</text>
+      <text x="310" y="229">• Zero WAL overhead</text>
+      <text x="310" y="252">• Type &amp; hash prep</text>
+      <text x="310" y="275">• Truncated per run</text>
+    </g>
+    <rect x="310" y="318" width="120" height="30" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="370" y="337" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">10-min Overlap</text>
   </g>
 
-  <!-- Arrow Zone 1 -> Zone 2 -->
-  <path d="M 288 518 L 333 518 L 333 365 L 352 365" fill="none" stroke="#A78BFA" stroke-width="3.5" marker-end="url(#arrPurple)"/>
-  <rect x="303" y="424" width="60" height="34" rx="7" fill="#1E1B4B" stroke="#A78BFA" stroke-width="1.3"/>
-  <text x="333" y="439" text-anchor="middle" fill="#DDD6FE" font-size="10.5" font-weight="800">Atomic</text>
-  <text x="333" y="452" text-anchor="middle" fill="#DDD6FE" font-size="10.5" font-weight="800">Upsert</text>
-
-  <!-- ========== ZONE 2: CORE STAR SCHEMA + SECURITY (PURPLE/INDIGO) ========== -->
-  <g filter="url(#glowPurple)">
-    <rect x="358" y="142" width="406" height="460" rx="16" fill="#16112E" stroke="#A78BFA" stroke-width="2.5"/>
-    <rect x="358" y="142" width="406" height="44" rx="14" fill="url(#purpleGrad)"/>
-    <rect x="358" y="170" width="406" height="16" fill="url(#purpleGrad)"/>
-    <text x="561" y="171" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">2. CORE STAR SCHEMA &amp; SECURITY (PG 16)</text>
+  <g>
+    <rect x="488" y="124" width="234" height="244" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <path d="M 488 129 Q 488 124 493 124 L 717 124 Q 722 124 722 129 L 722 154 L 488 154 Z" fill="#EFF6FF"/>
+    <line x1="488" y1="154" x2="722" y2="154" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="605" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">core.* Star Schema</text>
+    <text x="502" y="174" font-size="10.5" font-weight="700" fill="#1D4ED8">5 Conformed Dimensions</text>
+    <g font-size="10.2" fill="#334155">
+      <text x="502" y="192">• dim_date · dim_product · dim_loan</text>
+      <text x="502" y="209">• dim_branch, dim_member (SCD2)</text>
+      <text x="502" y="226">• −1 Unknown sentinel keys</text>
+    </g>
+    <line x1="502" y1="240" x2="708" y2="240" stroke="#DBEAFE" stroke-width="1"/>
+    <text x="502" y="259" font-size="10.5" font-weight="700" fill="#1D4ED8">4 Partitioned Fact Tables</text>
+    <g font-size="10.2" fill="#334155">
+      <text x="502" y="278">• fact_repayment (3.12M · 73 parts)</text>
+      <text x="502" y="296">• fact_loan_snapshot (1.46M · 90d)</text>
+      <text x="502" y="314">• fact_disbursement (240K)</text>
+      <text x="502" y="332">• fact_savings (900K)</text>
+    </g>
+    <text x="502" y="355" font-size="9.6" font-weight="600" fill="#1E40AF">Covering indexes · Partition pruning</text>
   </g>
 
-  <!-- Dimensions card -->
-  <rect x="378" y="206" width="176" height="252" rx="12" fill="#231942" stroke="#8B5CF6" stroke-width="2"/>
-  <text x="466" y="232" text-anchor="middle" fill="#C4B5FD" font-size="15.5" font-weight="800">5 Dimensions</text>
-  <line x1="392" y1="243" x2="540" y2="243" stroke="#5B21B6" stroke-width="1.2"/>
-  <g fill="#E2E8F0" font-size="13">
-    <text x="392" y="268" font-weight="700" fill="#DDD6FE">dim_date</text>
-    <text x="392" y="286" fill="#94A3B8" font-size="11.5">2022–2027 • Fri wknd</text>
-
-    <text x="392" y="313" font-weight="700" fill="#DDD6FE">dim_branch</text>
-    <text x="392" y="331" fill="#FDE68A" font-size="11.5" font-weight="700">SCD Type 2 + Hash</text>
-
-    <text x="392" y="358" font-weight="700" fill="#DDD6FE">dim_member</text>
-    <text x="392" y="376" fill="#FDE68A" font-size="11.5" font-weight="700">SCD Type 2 + PII</text>
-
-    <text x="392" y="403" font-weight="700" fill="#DDD6FE">dim_product</text>
-    <text x="392" y="426" font-weight="700" fill="#DDD6FE">dim_loan</text>
-    <text x="392" y="445" fill="#94A3B8" font-size="11.5">SCD Type 1 • -1 Unk</text>
+  <g>
+    <rect x="766" y="124" width="152" height="162" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+    <path d="M 766 129 Q 766 124 771 124 L 913 124 Q 918 124 918 129 L 918 154 L 766 154 Z" fill="#FFFBEB"/>
+    <line x1="766" y1="154" x2="918" y2="154" stroke="#FDE68A" stroke-width="1"/>
+    <text x="842" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">dq.* Quality Gate</text>
+    <g font-size="10.4" fill="#334155">
+      <text x="778" y="176" font-weight="700" fill="#0F172A">15 Automated Checks</text>
+      <text x="778" y="198">• 9 Critical (counts,</text>
+      <text x="786" y="214">sums, SCD2, keys)</text>
+      <text x="778" y="236">• 6 Warning (NID,</text>
+      <text x="786" y="252">phone, neg bal)</text>
+      <text x="778" y="274" font-size="9.6" fill="#92400E">Logged to dq.check_result</text>
+    </g>
   </g>
 
-  <!-- Facts card -->
-  <rect x="568" y="206" width="176" height="252" rx="12" fill="#231942" stroke="#A78BFA" stroke-width="2"/>
-  <text x="656" y="232" text-anchor="middle" fill="#C4B5FD" font-size="15.5" font-weight="800">4 Fact Tables</text>
-  <line x1="582" y1="243" x2="730" y2="243" stroke="#5B21B6" stroke-width="1.2"/>
-  <g fill="#E2E8F0" font-size="13">
-    <text x="582" y="268" font-weight="700" fill="#DDD6FE">fact_disbursement</text>
-    <text x="582" y="286" fill="#94A3B8" font-size="11.5">240K rows • 1/loan</text>
-
-    <text x="582" y="313" font-weight="700" fill="#DDD6FE">fact_repayment</text>
-    <text x="582" y="331" fill="#34D399" font-size="11.5" font-weight="700">3.12M • 73 Parts/mo</text>
-
-    <text x="582" y="358" font-weight="700" fill="#DDD6FE">fact_loan_snapshot</text>
-    <text x="582" y="376" fill="#34D399" font-size="11.5" font-weight="700">1.46M • 90d Daily</text>
-
-    <text x="582" y="403" font-weight="700" fill="#DDD6FE">fact_savings</text>
-    <text x="582" y="421" fill="#94A3B8" font-size="11.5">900K signed txns</text>
-    <text x="582" y="445" fill="#7DD3FC" font-size="11.5" font-weight="700">Covering Indexes</text>
+  <g>
+    <rect x="766" y="318" width="152" height="50" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+    <text x="842" y="339" text-anchor="middle" font-size="10.8" font-weight="700" fill="#991B1B">Halt: SKIPPED (Exit 2)</text>
+    <text x="842" y="356" text-anchor="middle" font-size="9.8" fill="#B91C1C">Blocks mart refresh</text>
   </g>
 
-  <!-- Security Highlight Bar inside Core -->
-  <rect x="378" y="474" width="366" height="108" rx="12" fill="#2E1065" stroke="#EC4899" stroke-width="2"/>
-  <text x="561" y="500" text-anchor="middle" fill="#F9A8D4" font-size="15" font-weight="800">GOVERNANCE, MASKING &amp; NATIVE RLS (19/19 PASS)</text>
-  <g fill="#FCE7F3" font-size="12.5" text-anchor="middle">
-    <text x="561" y="524">• PII Masked View: core.v_dim_member_masked (NID &amp; Phone hidden)</text>
-    <text x="561" y="545">• Native Row-Level Security via session_user (Padma / Meghna isolated)</text>
-    <text x="561" y="566">• Least-Privilege Roles + Connection &amp; DDL Audit Logging</text>
+  <g>
+    <rect x="962" y="124" width="148" height="244" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <path d="M 962 129 Q 962 124 967 124 L 1105 124 Q 1110 124 1110 129 L 1110 154 L 962 154 Z" fill="#ECFDF5"/>
+    <line x1="962" y1="154" x2="1110" y2="154" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="1036" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">mart.* Views</text>
+    <text x="1036" y="174" text-anchor="middle" font-size="10" font-weight="600" fill="#047857">Matviews (1.0–3.9 ms)</text>
+    <g font-size="10.4" fill="#334155">
+      <text x="974" y="202">• par_by_branch</text>
+      <text x="982" y="218" font-size="9.4" fill="#64748B">36.4K rows · 159.6×</text>
+      <text x="974" y="242">• collection_rate</text>
+      <text x="982" y="258" font-size="9.4" fill="#64748B">25.7K rows · 199.5×</text>
+      <text x="974" y="282">• portfolio_summary</text>
+      <text x="982" y="298" font-size="9.4" fill="#64748B">60 months · 111.5×</text>
+    </g>
+    <line x1="974" y1="316" x2="1098" y2="316" stroke="#D1FAE5" stroke-width="1"/>
+    <text x="1036" y="336" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">Thin BI Views (v_*)</text>
+    <text x="1036" y="353" text-anchor="middle" font-size="9.4" fill="#475569">Read-only grants</text>
   </g>
 
-  <!-- Arrow Zone 2 -> Zone 3 -->
-  <line x1="764" y1="330" x2="808" y2="330" stroke="#FBBF24" stroke-width="3.5" marker-end="url(#arrAmber)"/>
+  <g>
+    <rect x="298" y="392" width="812" height="90" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+    <text x="314" y="414" font-size="11.5" font-weight="700" fill="#991B1B">Security, Governance &amp; Audit Layer  (19 / 19 Automated Checks Passing)</text>
+    <g font-size="10.4" fill="#7F1D1D">
+      <rect x="314" y="426" width="186" height="44" rx="4" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+      <text x="407" y="444" text-anchor="middle" font-weight="700">Least-Privilege RBAC</text>
+      <text x="407" y="460" text-anchor="middle" font-size="9.6">4 scoped roles · 0 shared logins</text>
 
-  <!-- ========== ZONE 3: DATA QUALITY GATE (AMBER/GOLD) ========== -->
-  <g filter="url(#glowAmber)">
-    <rect x="814" y="142" width="270" height="460" rx="16" fill="#231907" stroke="#FBBF24" stroke-width="2.5"/>
-    <rect x="814" y="142" width="270" height="44" rx="14" fill="url(#amberGrad)"/>
-    <rect x="814" y="170" width="270" height="16" fill="url(#amberGrad)"/>
-    <text x="949" y="171" text-anchor="middle" fill="#111827" font-size="16" font-weight="800">3. DATA QUALITY GATE</text>
+      <rect x="512" y="426" width="188" height="44" rx="4" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+      <text x="606" y="444" text-anchor="middle" font-weight="700">PII Masking View</text>
+      <text x="606" y="460" text-anchor="middle" font-size="9.6">v_dim_member_masked</text>
+
+      <rect x="712" y="426" width="192" height="44" rx="4" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+      <text x="808" y="444" text-anchor="middle" font-weight="700">Native Region RLS</text>
+      <text x="808" y="460" text-anchor="middle" font-size="9.6">session_user policy scoping</text>
+
+      <rect x="916" y="426" width="178" height="44" rx="4" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+      <text x="1005" y="444" text-anchor="middle" font-weight="700">Audit &amp; Slow Logs</text>
+      <text x="1005" y="460" text-anchor="middle" font-size="9.6">Conn · DDL · &gt;1s queries</text>
+    </g>
   </g>
 
-  <!-- dq.run_checks box -->
-  <rect x="834" y="206" width="230" height="222" rx="12" fill="#352408" stroke="#F59E0B" stroke-width="2"/>
-  <text x="949" y="233" text-anchor="middle" fill="#FDE68A" font-size="16.5" font-weight="800">dq.run_checks (15)</text>
-  <line x1="850" y1="245" x2="1048" y2="245" stroke="#B45309" stroke-width="1.2"/>
-  <g font-size="13">
-    <text x="848" y="270" fill="#86EFAC" font-weight="800">9 CRITICAL (9/9 PASS):</text>
-    <text x="854" y="291" fill="#FEF3C7">• Exact src vs core counts</text>
-    <text x="854" y="311" fill="#FEF3C7">• Principal &amp; paid sums</text>
-    <text x="854" y="331" fill="#FEF3C7">• SCD2, -1 keys, &gt;5% jump</text>
+  <!-- ==================== (c) BI & ANALYTICS ==================== -->
+  <rect x="1168" y="88" width="240" height="410" rx="6" fill="#FAFAFA" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="1180" y="109" font-size="11.5" font-weight="700" fill="#334155">(c) BI &amp; Analytics</text>
 
-    <text x="848" y="361" fill="#FDE047" font-weight="800">6 WARNING (5 Caught):</text>
-    <text x="854" y="382" fill="#FEF3C7">• 200 dup NIDs • 500 NULLs</text>
-    <text x="854" y="402" fill="#FEF3C7">• 50 neg bal • 4 zero-loan</text>
+  <g>
+    <rect x="1182" y="124" width="212" height="110" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+    <path d="M 1182 129 Q 1182 124 1187 124 L 1389 124 Q 1394 124 1394 129 L 1394 152 L 1182 152 Z" fill="#F5F3FF"/>
+    <line x1="1182" y1="152" x2="1394" y2="152" stroke="#DDD6FE" stroke-width="1"/>
+    <text x="1288" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B21B6">Power BI Desktop (.pbip)</text>
+    <g font-size="10.2" fill="#334155">
+      <text x="1194" y="172">• 4 executive pages · 29 DAX</text>
+      <text x="1194" y="191">• Star model · Region Hierarchy</text>
+      <text x="1194" y="210">• Role: report_reader + RLS</text>
+    </g>
   </g>
 
-  <!-- Fail branch inside DQ Zone -->
-  <line x1="949" y1="428" x2="949" y2="482" stroke="#F43F5E" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arrRed)"/>
-  <rect x="875" y="440" width="148" height="22" rx="6" fill="#4C0519" stroke="#F43F5E" stroke-width="1"/>
-  <text x="949" y="455" text-anchor="middle" fill="#FDA4AF" font-size="11.5" font-weight="700">Any CRITICAL fail</text>
-
-  <rect x="834" y="488" width="230" height="94" rx="12" fill="#4C0519" stroke="#F43F5E" stroke-width="2"/>
-  <text x="949" y="516" text-anchor="middle" fill="#FDA4AF" font-size="15.5" font-weight="800">MART REFRESH SKIPPED</text>
-  <text x="949" y="540" text-anchor="middle" fill="#FECDD3" font-size="12.5">Raises ALERT • Exit Code 2</text>
-  <text x="949" y="563" text-anchor="middle" fill="#FCA5A5" font-size="12" font-weight="700">Blocks bad data from BI</text>
-
-  <!-- Pass branch Zone 3 -> Zone 4 -->
-  <line x1="1084" y1="304" x2="1142" y2="304" stroke="#34D399" stroke-width="3.5" marker-end="url(#arrGreen)"/>
-  <rect x="1086" y="268" width="60" height="24" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
-  <text x="1116" y="284" text-anchor="middle" fill="#A7F3D0" font-size="11" font-weight="800">0 CRIT</text>
-
-  <!-- ========== ZONE 4: MARTS & BI CONSUMERS (EMERALD GREEN) ========== -->
-  <g filter="url(#glowGreen)">
-    <rect x="1148" y="142" width="424" height="460" rx="16" fill="#062019" stroke="#34D399" stroke-width="2.5"/>
-    <rect x="1148" y="142" width="424" height="44" rx="14" fill="url(#greenGrad)"/>
-    <rect x="1148" y="170" width="424" height="16" fill="url(#greenGrad)"/>
-    <text x="1360" y="171" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">4. REPORTING MARTS &amp; MIS CONSUMERS</text>
+  <g>
+    <rect x="1182" y="254" width="212" height="114" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+    <path d="M 1182 259 Q 1182 254 1187 254 L 1389 254 Q 1394 254 1394 259 L 1394 282 L 1182 282 Z" fill="#F5F3FF"/>
+    <line x1="1182" y1="282" x2="1394" y2="282" stroke="#DDD6FE" stroke-width="1"/>
+    <text x="1288" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B21B6">Excel MIS Pack (Python)</text>
+    <g font-size="10.2" fill="#334155">
+      <text x="1194" y="302">• OpenPyXL + psycopg</text>
+      <text x="1194" y="321">• 5 sheets · 30 live SUMIFS</text>
+      <text x="1194" y="340">• Pivot table + PAR30 CF</text>
+    </g>
   </g>
 
-  <!-- mart.* box -->
-  <rect x="1168" y="206" width="384" height="132" rx="12" fill="#0A3327" stroke="#10B981" stroke-width="2"/>
-  <text x="1360" y="232" text-anchor="middle" fill="#6EE7B7" font-size="16.5" font-weight="800">mart.* Materialized Views (1.0–3.9 ms)</text>
-  <line x1="1186" y1="244" x2="1534" y2="244" stroke="#047857" stroke-width="1.2"/>
-  <g fill="#ECFDF5" font-size="13">
-    <text x="1184" y="268">• <tspan font-weight="700" fill="#A7F3D0">mart.par_by_branch</tspan> (36.4K rows • 159.6x faster)</text>
-    <text x="1184" y="292">• <tspan font-weight="700" fill="#A7F3D0">mart.collection_rate</tspan> (25.7K rows • 199.5x faster)</text>
-    <text x="1184" y="316">• <tspan font-weight="700" fill="#A7F3D0">mart.portfolio_summary</tspan> + <tspan font-weight="700" fill="#A7F3D0">v_par_by_branch_scoped</tspan></text>
+  <g>
+    <rect x="1182" y="392" width="212" height="90" rx="5" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.3"/>
+    <path d="M 1182 397 Q 1182 392 1187 392 L 1389 392 Q 1394 392 1394 397 L 1394 418 L 1182 418 Z" fill="#FEF2F2"/>
+    <line x1="1182" y1="418" x2="1394" y2="418" stroke="#FECACA" stroke-width="1"/>
+    <text x="1288" y="409" text-anchor="middle" font-size="11.2" font-weight="700" fill="#991B1B">Regional Analysts (RLS)</text>
+    <g font-size="10" fill="#334155">
+      <text x="1194" y="438">• analyst_padma → Padma (72)</text>
+      <text x="1194" y="456">• analyst_meghna → Meghna</text>
+      <text x="1194" y="473" fill="#64748B">Scoped via branch_analyst</text>
+    </g>
   </g>
 
-  <!-- Arrows mart -> consumers -->
-  <line x1="1264" y1="338" x2="1264" y2="380" stroke="#34D399" stroke-width="2.5" marker-end="url(#arrGreen)"/>
-  <line x1="1456" y1="338" x2="1456" y2="380" stroke="#34D399" stroke-width="2.5" marker-end="url(#arrGreen)"/>
-  <rect x="1282" y="346" width="156" height="22" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
-  <text x="1360" y="361" text-anchor="middle" fill="#D1FAE5" font-size="11.5" font-weight="700">report_reader (RO)</text>
-
-  <!-- Power BI Desktop card -->
-  <rect x="1168" y="386" width="186" height="110" rx="12" fill="#2B2106" stroke="#F2C811" stroke-width="2.2"/>
-  <text x="1261" y="412" text-anchor="middle" fill="#FDE047" font-size="15.5" font-weight="800">Power BI Desktop</text>
-  <text x="1261" y="432" text-anchor="middle" fill="#F2C811" font-size="12" font-weight="700">.pbip • 26 DAX</text>
-  <g fill="#FEF9C3" font-size="12" text-anchor="middle">
-    <text x="1261" y="454">4 Pages • Star Model</text>
-    <text x="1261" y="474">Region → Branch + RLS</text>
+  <!-- ==================== LOWER TIER: (d), (e), (f) ==================== -->
+  <g>
+    <rect x="32" y="544" width="424" height="150" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+    <path d="M 32 549 Q 32 544 37 544 L 451 544 Q 456 544 456 549 L 456 574 L 32 574 Z" fill="#F0FDFA"/>
+    <line x1="32" y1="574" x2="456" y2="574" stroke="#99F6E4" stroke-width="1"/>
+    <text x="46" y="563" font-size="11.5" font-weight="700" fill="#115E59">(d) Orchestration &amp; Control Plane</text>
+    <g font-size="10.4" fill="#334155">
+      <text x="46" y="598">• <tspan font-weight="600" fill="#0F172A">etl-cron</tspan> container (02:30 Asia/Dhaka) · <tspan font-family="'Consolas',monospace" font-size="9.8">run_etl.sh</tspan> + <tspan font-family="'Consolas',monospace" font-size="9.8">flock</tspan></text>
+      <text x="46" y="621">• Atomic transactions · Out-of-band <tspan font-weight="600" fill="#991B1B">FAILED</tspan> log on crash</text>
+      <text x="46" y="644">• Control tables: <tspan font-family="'Consolas',monospace" font-size="9.8">etl.watermark · etl.run_log · etl.backup_log</tspan></text>
+      <text x="46" y="667">• Verified: idempotency (0 diffs) · mid-job kill recovery (300/300)</text>
+    </g>
   </g>
 
-  <!-- Excel MIS Pack card -->
-  <rect x="1366" y="386" width="186" height="110" rx="12" fill="#0A3327" stroke="#34D399" stroke-width="2"/>
-  <text x="1459" y="412" text-anchor="middle" fill="#6EE7B7" font-size="15.5" font-weight="800">Excel MIS Pack</text>
-  <text x="1459" y="432" text-anchor="middle" fill="#34D399" font-size="12" font-weight="700">Python + OpenPyXL</text>
-  <g fill="#E2E8F0" font-size="12" text-anchor="middle">
-    <text x="1459" y="454">5 Sheets • 30 SUMIFS</text>
-    <text x="1459" y="474">Pivot Table + PAR CF</text>
+  <g>
+    <rect x="488" y="544" width="428" height="150" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+    <path d="M 488 549 Q 488 544 493 544 L 911 544 Q 916 544 916 549 L 916 574 L 488 574 Z" fill="#F0FDFA"/>
+    <line x1="488" y1="574" x2="916" y2="574" stroke="#99F6E4" stroke-width="1"/>
+    <text x="502" y="563" font-size="11.5" font-weight="700" fill="#115E59">(e) Backup, WAL Archiving &amp; PITR</text>
+    <g font-size="10.4" fill="#334155">
+      <text x="502" y="598">• Nightly <tspan font-family="'Consolas',monospace" font-size="9.8">pg_dump -Fc</tspan> (157 MB, 39 s) · 7-day retention</text>
+      <text x="502" y="621">• Verified restore drill: <tspan font-weight="600" fill="#0F172A">61.74 s</tspan> (0 diffs across 19 tables)</text>
+      <text x="502" y="644">• Physical <tspan font-family="'Consolas',monospace" font-size="9.8">pg_basebackup</tspan> (389 MB) + WAL archiving</text>
+      <text x="502" y="667">• Isolated PITR drill: <tspan font-weight="600" fill="#0F172A">45.56 s</tspan> (100/100 rows to −1 min)</text>
+    </g>
   </g>
 
-  <!-- Regional Analysts (RLS) bar -->
-  <rect x="1168" y="510" width="384" height="72" rx="12" fill="#2E1065" stroke="#EC4899" stroke-width="2"/>
-  <text x="1360" y="536" text-anchor="middle" fill="#F9A8D4" font-size="14.5" font-weight="800">Regional Analysts (branch_analyst — No Shared Logins)</text>
-  <text x="1360" y="560" text-anchor="middle" fill="#FCE7F3" font-size="12.5">analyst_padma → Padma only (72 branches)  •  analyst_meghna → Meghna only</text>
+  <g>
+    <rect x="948" y="544" width="460" height="150" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+    <path d="M 948 549 Q 948 544 953 544 L 1403 544 Q 1408 544 1408 549 L 1408 574 L 948 574 Z" fill="#F0FDFA"/>
+    <line x1="948" y1="574" x2="1408" y2="574" stroke="#99F6E4" stroke-width="1"/>
+    <text x="962" y="563" font-size="11.5" font-weight="700" fill="#115E59">(f) Observability &amp; Incident Runbooks</text>
 
-  <!-- ==================== OPERATIONS & PLATFORM ROW (y = 636..896) ==================== -->
+    <rect x="964" y="588" width="128" height="50" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="1028" y="608" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0F172A">Exporters</text>
+    <text x="1028" y="625" text-anchor="middle" font-size="9.3" fill="#475569">postgres + node</text>
 
-  <!-- ========== ZONE 5: ORCHESTRATION & AUDIT (CYAN/TEAL) ========== -->
-  <g filter="url(#shadow)">
-    <rect x="28" y="636" width="460" height="252" rx="16" fill="#071E26" stroke="#22D3EE" stroke-width="2.5"/>
-    <rect x="28" y="636" width="460" height="42" rx="14" fill="url(#cyanGrad)"/>
-    <rect x="28" y="662" width="460" height="16" fill="url(#cyanGrad)"/>
-    <text x="258" y="663" text-anchor="middle" fill="#083344" font-size="15.5" font-weight="800">5. ETL ORCHESTRATION, CRON &amp; AUDIT LOG</text>
+    <rect x="1118" y="588" width="132" height="50" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="1184" y="608" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0F172A">Prometheus</text>
+    <text x="1184" y="625" text-anchor="middle" font-size="9.3" fill="#475569">4 SLA alert rules</text>
+
+    <rect x="1276" y="588" width="116" height="50" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="1334" y="608" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0F172A">Grafana</text>
+    <text x="1334" y="625" text-anchor="middle" font-size="9.3" fill="#475569">6 ops panels</text>
+
+    <line x1="1092" y1="613" x2="1115" y2="613" stroke="#CBD5E1" stroke-width="1.4"/>
+    <line x1="1092" y1="613" x2="1115" y2="613" stroke="#0D9488" stroke-width="1.4" class="flow-control" marker-end="url(#arrTeal)"/>
+    <line x1="1250" y1="613" x2="1273" y2="613" stroke="#CBD5E1" stroke-width="1.4"/>
+    <line x1="1250" y1="613" x2="1273" y2="613" stroke="#0D9488" stroke-width="1.4" class="flow-control" marker-end="url(#arrTeal)"/>
+
+    <text x="964" y="660" font-size="10" fill="#334155">• <tspan font-family="'Consolas',monospace" font-size="9.6">pg_stat_statements</tspan> · custom ETL &amp; backup SLA queries</text>
+    <text x="964" y="678" font-size="10" fill="#334155">• 3 tested runbooks: WAL backlog · Startup triage · Runaway query</text>
   </g>
 
-  <rect x="48" y="696" width="204" height="172" rx="12" fill="#0C2D3A" stroke="#06B6D4" stroke-width="1.8"/>
-  <text x="150" y="723" text-anchor="middle" fill="#67E8F9" font-size="15" font-weight="800">etl-cron Container</text>
-  <g fill="#E0F2FE" font-size="12.5">
-    <text x="62" y="750">• Nightly 02:30 Asia/Dhaka</text>
-    <text x="62" y="773">• scripts/run_etl.sh + flock</text>
-    <text x="62" y="796">• Runs as etl_runner role</text>
-    <text x="62" y="819">• Out-of-band FAILED log</text>
-    <text x="62" y="844" fill="#67E8F9" font-weight="700">Idempotent &amp; Kill-Tested</text>
+  <!-- ==================== ANIMATED ORTHOGONAL DATA-FLOW CONNECTORS ==================== -->
+  <!-- Base subtle track + animated flowing pulse overlay (works in GitHub README <img> & browsers!) -->
+
+  <!-- e1: src -> staging -->
+  <g class="edge-grp">
+    <line x1="226" y1="246" x2="294" y2="246" stroke="#CBD5E1" stroke-width="1.8"/>
+    <line x1="226" y1="246" x2="294" y2="246" stroke="#2563EB" stroke-width="1.8" class="flow-primary" marker-end="url(#arrBlue)"/>
+    <rect x="234" y="226" width="54" height="16" rx="2" fill="#FFFFFF"/>
+    <text x="261" y="238" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">wm−10m</text>
   </g>
 
-  <rect x="266" y="696" width="202" height="172" rx="12" fill="#0C2D3A" stroke="#22D3EE" stroke-width="1.8"/>
-  <text x="367" y="723" text-anchor="middle" fill="#67E8F9" font-size="15" font-weight="800">etl.* Control Tables</text>
-  <g fill="#E0F2FE" font-size="12.5">
-    <text x="280" y="750">• etl.watermark (6 tables)</text>
-    <text x="280" y="773">• etl.run_log (rows &amp; ms)</text>
-    <text x="280" y="796">• etl.backup_log (SLA)</text>
-    <text x="280" y="819">• dq.check_result history</text>
-    <text x="280" y="844" fill="#A5F3FC" font-weight="700">Zero Partial Commits</text>
+  <!-- e2: staging -> core -->
+  <g class="edge-grp">
+    <line x1="442" y1="246" x2="484" y2="246" stroke="#CBD5E1" stroke-width="1.8"/>
+    <line x1="442" y1="246" x2="484" y2="246" stroke="#2563EB" stroke-width="1.8" class="flow-primary" marker-end="url(#arrBlue)"/>
+    <rect x="446" y="226" width="38" height="16" rx="2" fill="#FAFCFF"/>
+    <text x="465" y="238" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">Upsert</text>
   </g>
 
-  <!-- Connector Zone 5 -> Zone 1/2 -->
-  <line x1="258" y1="636" x2="258" y2="606" stroke="#22D3EE" stroke-width="3" stroke-dasharray="5,3" marker-end="url(#arrCyan)"/>
-
-  <!-- ========== ZONE 6: BACKUP, WAL & PITR (ROSE/CORAL) ========== -->
-  <g filter="url(#glowRose)">
-    <rect x="514" y="636" width="490" height="252" rx="16" fill="#240A14" stroke="#FB7185" stroke-width="2.5"/>
-    <rect x="514" y="636" width="490" height="42" rx="14" fill="url(#roseGrad)"/>
-    <rect x="514" y="662" width="490" height="16" fill="url(#roseGrad)"/>
-    <text x="759" y="663" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="800">6. BACKUP, WAL ARCHIVING &amp; PITR RECOVERY</text>
+  <!-- e3: core -> dq -->
+  <g class="edge-grp">
+    <line x1="722" y1="205" x2="762" y2="205" stroke="#FDE68A" stroke-width="1.8"/>
+    <line x1="722" y1="205" x2="762" y2="205" stroke="#D97706" stroke-width="1.8" class="flow-primary" marker-end="url(#arrAmber)"/>
+    <rect x="724" y="185" width="38" height="16" rx="2" fill="#FAFCFF"/>
+    <text x="743" y="197" text-anchor="middle" font-size="9.5" font-weight="600" fill="#92400E">Check</text>
   </g>
 
-  <rect x="534" y="696" width="218" height="172" rx="12" fill="#3B0D1E" stroke="#F43F5E" stroke-width="1.8"/>
-  <text x="643" y="723" text-anchor="middle" fill="#FDA4AF" font-size="15" font-weight="800">Logical &amp; Physical</text>
-  <g fill="#FFE4E6" font-size="12.5">
-    <text x="548" y="750">• pg_dump -Fc (157 MB, 39s)</text>
-    <text x="548" y="773">• Verified: pg_restore --list</text>
-    <text x="548" y="796">• 7-day retention + atomic tmp</text>
-    <text x="548" y="819">• pg_basebackup (389 MB, 64s)</text>
-    <text x="548" y="844" fill="#FDA4AF" font-weight="700">Restore Drill: 61.74s (0 diffs)</text>
+  <!-- e4: dq -> mart (PASS) -->
+  <g class="edge-grp">
+    <line x1="918" y1="205" x2="958" y2="205" stroke="#A7F3D0" stroke-width="1.8"/>
+    <line x1="918" y1="205" x2="958" y2="205" stroke="#059669" stroke-width="1.8" class="flow-primary" marker-end="url(#arrGreen)"/>
+    <rect x="920" y="185" width="38" height="16" rx="2" fill="#FAFCFF"/>
+    <text x="939" y="197" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">0 Crit</text>
   </g>
 
-  <rect x="766" y="696" width="218" height="172" rx="12" fill="#3B0D1E" stroke="#FB7185" stroke-width="1.8"/>
-  <text x="875" y="723" text-anchor="middle" fill="#FDA4AF" font-size="15" font-weight="800">WAL Archive &amp; PITR</text>
-  <g fill="#FFE4E6" font-size="12.5">
-    <text x="780" y="750">• wal_level=replica + archive</text>
-    <text x="780" y="773">• Isolated PG 16 PITR drill</text>
-    <text x="780" y="796">• Recovered 100 deleted rows</text>
-    <text x="780" y="819">  to -1 min in 45.56 seconds</text>
-    <text x="780" y="844" fill="#FDE047" font-weight="700">NEVER delete WAL by hand!</text>
+  <!-- e5: dq -> skip (FAIL) -->
+  <g class="edge-grp">
+    <line x1="842" y1="286" x2="842" y2="314" stroke="#DC2626" stroke-width="1.5" class="flow-alert" marker-end="url(#arrRed)"/>
+    <text x="850" y="305" font-size="9.2" font-weight="600" fill="#DC2626">Crit fail</text>
   </g>
 
-  <!-- Connector Core -> Backup -->
-  <line x1="656" y1="602" x2="656" y2="632" stroke="#FB7185" stroke-width="3" marker-end="url(#arrRed)"/>
-
-  <!-- ========== ZONE 7: MONITORING, ALERTS & RUNBOOKS (VIVID ORANGE) ========== -->
-  <g filter="url(#glowOrange)">
-    <rect x="1030" y="636" width="542" height="252" rx="16" fill="#241206" stroke="#FB923C" stroke-width="2.5"/>
-    <rect x="1030" y="636" width="542" height="42" rx="14" fill="url(#orangeGrad)"/>
-    <rect x="1030" y="662" width="542" height="16" fill="url(#orangeGrad)"/>
-    <text x="1301" y="663" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="800">7. OBSERVABILITY, ALERTS &amp; INCIDENT RUNBOOKS</text>
+  <!-- e6/e7: mart -> Power BI & Excel (clean split bus at x=1152) -->
+  <g class="edge-grp">
+    <path d="M 1110 246 L 1152 246 L 1152 179 L 1178 179" fill="none" stroke="#DDD6FE" stroke-width="1.8"/>
+    <path d="M 1152 246 L 1152 311 L 1178 311" fill="none" stroke="#DDD6FE" stroke-width="1.8"/>
+    <path d="M 1110 246 L 1152 246 L 1152 179 L 1178 179" fill="none" stroke="#7C3AED" stroke-width="1.8" class="flow-primary" marker-end="url(#arrPurple)"/>
+    <path d="M 1152 246 L 1152 311 L 1178 311" fill="none" stroke="#7C3AED" stroke-width="1.8" class="flow-primary" marker-end="url(#arrPurple)"/>
+    <rect x="1112" y="226" width="38" height="15" rx="2" fill="#FFFFFF"/>
+    <text x="1131" y="237" text-anchor="middle" font-size="9" font-weight="600" fill="#5B21B6">RO SQL</text>
   </g>
 
-  <rect x="1050" y="696" width="160" height="172" rx="12" fill="#3D1C09" stroke="#F97316" stroke-width="1.8"/>
-  <text x="1130" y="723" text-anchor="middle" fill="#FDBA74" font-size="14.5" font-weight="800">Exporters</text>
-  <g fill="#FFEDD5" font-size="12">
-    <text x="1062" y="750">• pg_stat_statements</text>
-    <text x="1062" y="773">• postgres_exporter</text>
-    <text x="1062" y="794" fill="#FDBA74">  (dwh_monitor role)</text>
-    <text x="1062" y="819">• node_exporter</text>
-    <text x="1062" y="844" fill="#FDE68A" font-weight="700">Custom SLA Metrics</text>
+  <!-- e8: Security -> Regional Analysts -->
+  <g class="edge-grp">
+    <line x1="1110" y1="437" x2="1178" y2="437" stroke="#FECACA" stroke-width="1.6"/>
+    <line x1="1110" y1="437" x2="1178" y2="437" stroke="#DC2626" stroke-width="1.6" class="flow-primary" marker-end="url(#arrRed)"/>
+    <rect x="1126" y="418" width="32" height="15" rx="2" fill="#FFFFFF"/>
+    <text x="1142" y="429" text-anchor="middle" font-size="9.4" font-weight="700" fill="#DC2626">RLS</text>
   </g>
 
-  <line x1="1210" y1="782" x2="1230" y2="782" stroke="#FB923C" stroke-width="2.5" marker-end="url(#arrOrange)"/>
-
-  <rect x="1236" y="696" width="154" height="172" rx="12" fill="#3D1C09" stroke="#FB923C" stroke-width="1.8"/>
-  <text x="1313" y="723" text-anchor="middle" fill="#FDBA74" font-size="14.5" font-weight="800">Prometheus</text>
-  <text x="1313" y="741" text-anchor="middle" fill="#FB923C" font-size="11.5" font-weight="700">localhost:9090</text>
-  <g fill="#FFEDD5" font-size="12">
-    <text x="1248" y="768">• Disk &gt; 80% alert</text>
-    <text x="1248" y="791">• Backup &gt; 26h alert</text>
-    <text x="1248" y="814">• WAL archive fail</text>
-    <text x="1248" y="837">• ETL stale &gt; 26h</text>
+  <!-- e9: Orchestration -> Warehouse -->
+  <g class="edge-grp">
+    <line x1="370" y1="544" x2="370" y2="502" stroke="#64748B" stroke-width="1.5" class="flow-control" marker-end="url(#arrMuted)"/>
+    <text x="378" y="527" font-size="9.6" font-weight="600" fill="#475569">Schedule &amp; Audit</text>
   </g>
 
-  <line x1="1390" y1="782" x2="1410" y2="782" stroke="#FB923C" stroke-width="2.5" marker-end="url(#arrOrange)"/>
-
-  <rect x="1416" y="696" width="138" height="172" rx="12" fill="#3D1C09" stroke="#FBBF24" stroke-width="1.8"/>
-  <text x="1485" y="723" text-anchor="middle" fill="#FDE68A" font-size="14.5" font-weight="800">Grafana</text>
-  <text x="1485" y="741" text-anchor="middle" fill="#FBBF24" font-size="11.5" font-weight="700">localhost:3001</text>
-  <g fill="#FFEDD5" font-size="12">
-    <text x="1426" y="768">• 6 Ops Panels</text>
-    <text x="1426" y="791">• Connections</text>
-    <text x="1426" y="814">• Longest Query</text>
-    <text x="1426" y="839" fill="#86EFAC" font-weight="700">3 Tested Runbooks</text>
+  <!-- e10: Warehouse -> Backup & PITR -->
+  <g class="edge-grp">
+    <line x1="702" y1="498" x2="702" y2="540" stroke="#99F6E4" stroke-width="1.7"/>
+    <line x1="702" y1="498" x2="702" y2="540" stroke="#0D9488" stroke-width="1.7" class="flow-wal" marker-end="url(#arrTeal)"/>
+    <text x="710" y="527" font-size="9.6" font-weight="600" fill="#0F766E">Dump &amp; WAL Stream</text>
   </g>
 
-  <!-- Connector Monitoring -> Core/Backup -->
-  <path d="M 1130 636 L 1130 618 L 730 618 L 730 606" fill="none" stroke="#FB923C" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arrOrange)"/>
+  <!-- e11: Observability -> Warehouse -->
+  <g class="edge-grp">
+    <line x1="1036" y1="544" x2="1036" y2="502" stroke="#64748B" stroke-width="1.5" class="flow-control" marker-end="url(#arrMuted)"/>
+    <text x="1044" y="527" font-size="9.6" font-weight="600" fill="#475569">Scrape Metrics</text>
+  </g>
 
-  <!-- ==================== COLOR LEGEND FOOTER BAR ==================== -->
-  <rect x="28" y="908" width="1544" height="48" rx="12" fill="#131C31" stroke="#334155" stroke-width="1.2"/>
-  <g font-size="13" font-weight="700" fill="#E2E8F0">
-    <rect x="52" y="924" width="16" height="16" rx="4" fill="#38BDF8"/>
-    <text x="76" y="937">Source &amp; Staging</text>
+  <!-- ==================== ACADEMIC FIGURE FOOTER / LEGEND ==================== -->
+  <line x1="32" y1="712" x2="1408" y2="712" stroke="#E2E8F0" stroke-width="1"/>
+  <g font-size="10.2" fill="#475569">
+    <line x1="32" y1="734" x2="58" y2="734" stroke="#2563EB" stroke-width="1.8" class="flow-primary" marker-end="url(#arrBlue)"/>
+    <text x="66" y="738">Animated data flow</text>
 
-    <rect x="228" y="924" width="16" height="16" rx="4" fill="#A78BFA"/>
-    <text x="252" y="937">Core Star Schema</text>
+    <line x1="186" y1="734" x2="212" y2="734" stroke="#64748B" stroke-width="1.5" class="flow-control" marker-end="url(#arrMuted)"/>
+    <text x="220" y="738">Control / metrics</text>
 
-    <rect x="412" y="924" width="16" height="16" rx="4" fill="#EC4899"/>
-    <text x="436" y="937">Security &amp; Native RLS</text>
+    <line x1="336" y1="734" x2="362" y2="734" stroke="#DC2626" stroke-width="1.5" class="flow-alert" marker-end="url(#arrRed)"/>
+    <text x="370" y="738">Quality gate block</text>
 
-    <rect x="616" y="924" width="16" height="16" rx="4" fill="#FBBF24"/>
-    <text x="640" y="937">Data Quality Gate</text>
+    <line x1="490" y1="734" x2="516" y2="734" stroke="#059669" stroke-width="1.8" class="flow-primary" marker-end="url(#arrGreen)"/>
+    <text x="524" y="738">Verified mart release</text>
 
-    <rect x="798" y="924" width="16" height="16" rx="4" fill="#34D399"/>
-    <text x="822" y="937">Marts, Power BI &amp; Excel</text>
-
-    <rect x="1024" y="924" width="16" height="16" rx="4" fill="#22D3EE"/>
-    <text x="1048" y="937">Cron ETL &amp; Audit</text>
-
-    <rect x="1202" y="924" width="16" height="16" rx="4" fill="#FB7185"/>
-    <text x="1226" y="937">Backup &amp; PITR</text>
-
-    <rect x="1364" y="924" width="16" height="16" rx="4" fill="#FB923C"/>
-    <text x="1388" y="937">Prometheus &amp; Grafana</text>
+    <text x="1408" y="738" text-anchor="end" fill="#64748B">Figure 1: MicroDW logical and operational architecture (Docker Compose · 6 services · 100% synthetic data).</text>
   </g>
 </svg>

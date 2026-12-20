@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MicroDW — Interactive System Architecture</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --accent: #2563EB;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    button.mode-btn {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button.mode-btn:hover {
+      border-color: #2563EB;
+      color: #1D4ED8;
+      background: #EFF6FF;
+    }
+    button.mode-btn.active {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+    button.step-btn {
+      border: 1px solid #2563EB;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.step-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .layout {
+      max-width: 1560px;
+      margin: 16px auto;
+      padding: 0 20px 28px;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1180px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .canvas-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .scenario-bar {
+      padding: 10px 16px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+    }
+    .step-badge {
+      display: inline-block;
+      background: #DBEAFE;
+      color: #1E40AF;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 8px;
+      white-space: nowrap;
+    }
+    .svg-wrap {
+      padding: 8px;
+      background: #FFFFFF;
+    }
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .arch-node {
+      cursor: pointer;
+      transition: opacity 0.22s ease, filter 0.22s ease;
+    }
+    .arch-node:hover {
+      filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.28));
+    }
+    .arch-node.dimmed {
+      opacity: 0.24;
+    }
+    .arch-node.selected > rect:first-of-type {
+      stroke-width: 2.6 !important;
+      filter: drop-shadow(0 0 7px rgba(37, 99, 235, 0.35));
+    }
+    .arch-edge {
+      transition: opacity 0.22s ease;
+    }
+    .arch-edge.dimmed {
+      opacity: 0.14;
+    }
+    .arch-edge.focused line, .arch-edge.focused path {
+      stroke-width: 2.6;
+    }
+    .inspector {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      position: sticky;
+      top: 74px;
+    }
+    .insp-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      margin-bottom: 8px;
+    }
+    .inspector h2 {
+      font-size: 15px;
+      margin: 0 0 8px 0;
+      line-height: 1.35;
+    }
+    .insp-file {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 11px;
+      color: #0F766E;
+      background: #F0FDFA;
+      border: 1px solid #CCFBF1;
+      padding: 5px 8px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+    .inspector p {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #334155;
+      margin: 0 0 12px 0;
+    }
+    .inspector ul {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #1E293B;
+    }
+    .inspector li {
+      margin-bottom: 6px;
+    }
+    .hint {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .hint a {
+      color: #2563EB;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .hint a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>MicroDW Interactive Architecture</h1>
+      <span>Research-Paper Vector Diagram · Live Data-Flow Simulator</span>
+    </div>
+    <div class="controls" id="modeControls">
+      <button class="mode-btn active" data-mode="all">Full Architecture</button>
+      <button class="mode-btn" data-mode="etl">1. Nightly ETL</button>
+      <button class="mode-btn" data-mode="dq_fail">2. DQ Gate Block</button>
+      <button class="mode-btn" data-mode="rls">3. Regional RLS</button>
+      <button class="mode-btn" data-mode="pitr">4. Backup &amp; PITR</button>
+      <button class="step-btn" id="playBtn" disabled>▶ Play Steps</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-card">
+      <div class="scenario-bar">
+        <div id="scenarioText"></div>
+      </div>
+      <div class="svg-wrap">
+        <svg id="archSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <style>
+      @keyframes flowDash {
+        from { stroke-dashoffset: 24; }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes flowDashSlow {
+        from { stroke-dashoffset: 28; }
+        to   { stroke-dashoffset: 0; }
+      }
+      .flow-primary {
+        stroke-dasharray: 6 6;
+        animation: flowDash 1.4s linear infinite;
+      }
+      .flow-control {
+        stroke-dasharray: 4 5;
+        animation: flowDashSlow 2.2s linear infinite;
+      }
+      .flow-wal {
+        stroke-dasharray: 5 5;
+        animation: flowDash 1.8s linear infinite;
+      }
+      .flow-alert {
+        stroke-dasharray: 4 4;
+        animation: flowDashSlow 2.4s linear infinite;
+      }
+    </style>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Pure White Academic Background -->
+  <rect x="0" y="0" width="1440" height="760" fill="#FFFFFF"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="32" y="37" font-size="20" font-weight="700" fill="#0F172A" letter-spacing="-0.3">MicroDW System Architecture</text>
+  <text x="32" y="56" font-size="11.5" fill="#475569">Microfinance Data Warehouse  ·  Incremental Watermark ETL  ·  15-Check Quality Gate  ·  RBAC &amp; Native RLS  ·  PITR &amp; Observability</text>
+
+  <g font-size="10.5" font-weight="600">
+    <rect x="1032" y="22" width="118" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1091" y="39" text-anchor="middle" fill="#334155">PostgreSQL 16</text>
+
+    <rect x="1160" y="22" width="122" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1221" y="39" text-anchor="middle" fill="#334155">3.12M+ Rows</text>
+
+    <rect x="1292" y="22" width="116" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1350" y="39" text-anchor="middle" fill="#334155">111×–199× Mart</text>
+  </g>
+  <line x1="32" y1="70" x2="1408" y2="70" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ==================== (a) SOURCE LAYER ==================== -->
+  <rect x="32" y="88" width="208" height="410" rx="6" fill="#FAFAFA" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="44" y="109" font-size="11.5" font-weight="700" fill="#334155">(a) Source Layer</text>
+
+  <g class="arch-node" data-node="src">
+    <rect x="46" y="124" width="180" height="244" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+    <path d="M 46 129 Q 46 124 51 124 L 221 124 Q 226 124 226 129 L 226 154 L 46 154 Z" fill="#F1F5F9"/>
+    <line x1="46" y1="154" x2="226" y2="154" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="136" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">src.* (Simulated LMS)</text>
+    <g font-size="10.8" fill="#334155">
+      <text x="58" y="178">• 400 branches (6 regions)</text>
+      <text x="58" y="201">• 180K borrowers</text>
+      <text x="58" y="224">• 240K loan accounts</text>
+      <text x="58" y="247">• 3.12M weekly repayments</text>
+      <text x="58" y="270">• 900K savings transactions</text>
+    </g>
+    <line x1="58" y1="292" x2="214" y2="292" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="58" y="313" font-size="10.2" fill="#475569">Watermark key:</text>
+    <rect x="58" y="322" width="156" height="26" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="136" y="339" text-anchor="middle" font-family="'Consolas','Courier New',monospace" font-size="10.2" fill="#0F172A">INDEX (updated_at)</text>
+  </g>
+
+  <g class="arch-node" data-node="anomalies">
+    <rect x="46" y="388" width="180" height="94" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+    <text x="136" y="408" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">Planted Data Anomalies</text>
+    <g font-size="10.2" fill="#78350F" text-anchor="middle">
+      <text x="136" y="428">200 duplicate NIDs</text>
+      <text x="136" y="446">500 NULL phones · 50 neg bal</text>
+      <text x="136" y="464">4 zero-loan branches</text>
+    </g>
+  </g>
+
+  <!-- ==================== (b) POSTGRESQL 16 DATA WAREHOUSE ==================== -->
+  <rect x="282" y="88" width="844" height="410" rx="6" fill="#FAFCFF" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="296" y="109" font-size="11.5" font-weight="700" fill="#1E293B">(b) PostgreSQL 16 Data Warehouse  (database: microdw)</text>
+
+  <g class="arch-node" data-node="staging">
+    <rect x="298" y="124" width="144" height="244" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <path d="M 298 129 Q 298 124 303 124 L 437 124 Q 442 124 442 129 L 442 154 L 298 154 Z" fill="#F1F5F9"/>
+    <line x1="298" y1="154" x2="442" y2="154" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="370" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">staging.*</text>
+    <text x="370" y="176" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">UNLOGGED Tables</text>
+    <g font-size="10.5" fill="#334155">
+      <text x="310" y="206">• Delta row landing</text>
+      <text x="310" y="229">• Zero WAL overhead</text>
+      <text x="310" y="252">• Type &amp; hash prep</text>
+      <text x="310" y="275">• Truncated per run</text>
+    </g>
+    <rect x="310" y="318" width="120" height="30" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="370" y="337" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">10-min Overlap</text>
+  </g>
+
+  <g class="arch-node" data-node="core">
+    <rect x="488" y="124" width="234" height="244" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <path d="M 488 129 Q 488 124 493 124 L 717 124 Q 722 124 722 129 L 722 154 L 488 154 Z" fill="#EFF6FF"/>
+    <line x1="488" y1="154" x2="722" y2="154" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="605" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">core.* Star Schema</text>
+    <text x="502" y="174" font-size="10.5" font-weight="700" fill="#1D4ED8">5 Conformed Dimensions</text>
+    <g font-size="10.2" fill="#334155">
+      <text x="502" y="192">• dim_date · dim_product · dim_loan</text>
+      <text x="502" y="209">• dim_branch, dim_member (SCD2)</text>
+      <text x="502" y="226">• −1 Unknown sentinel keys</text>
+    </g>
+    <line x1="502" y1="240" x2="708" y2="240" stroke="#DBEAFE" stroke-width="1"/>
+    <text x="502" y="259" font-size="10.5" font-weight="700" fill="#1D4ED8">4 Partitioned Fact Tables</text>
+    <g font-size="10.2" fill="#334155">
+      <text x="502" y="278">• fact_repayment (3.12M · 73 parts)</text>
+      <text x="502" y="296">• fact_loan_snapshot (1.46M · 90d)</text>
+      <text x="502" y="314">• fact_disbursement (240K)</text>
+      <text x="502" y="332">• fact_savings (900K)</text>
+    </g>
+    <text x="502" y="355" font-size="9.6" font-weight="600" fill="#1E40AF">Covering indexes · Partition pruning</text>
+  </g>
+
+  <g class="arch-node" data-node="dq">
+    <rect x="766" y="124" width="152" height="162" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+    <path d="M 766 129 Q 766 124 771 124 L 913 124 Q 918 124 918 129 L 918 154 L 766 154 Z" fill="#FFFBEB"/>
+    <line x1="766" y1="154" x2="918" y2="154" stroke="#FDE68A" stroke-width="1"/>
+    <text x="842" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">dq.* Quality Gate</text>
+    <g font-size="10.4" fill="#334155">
+      <text x="778" y="176" font-weight="700" fill="#0F172A">15 Automated Checks</text>
+      <text x="778" y="198">• 9 Critical (counts,</text>
+      <text x="786" y="214">sums, SCD2, keys)</text>
+      <text x="778" y="236">• 6 Warning (NID,</text>
+      <text x="786" y="252">phone, neg bal)</text>
+      <text x="778" y="274" font-size="9.6" fill="#92400E">Logged to dq.check_result</text>
+    </g>
+  </g>
+
+  <g class="arch-node" data-node="skip">
+    <rect x="766" y="318" width="152" height="50" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+    <text x="842" y="339" text-anchor="middle" font-size="10.8" font-weight="700" fill="#991B1B">Halt: SKIPPED (Exit 2)</text>
+    <text x="842" y="356" text-anchor="middle" font-size="9.8" fill="#B91C1C">Blocks mart refresh</text>
+  </g>
+
+  <g class="arch-node" data-node="mart">
+    <rect x="962" y="124" width="148" height="244" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <path d="M 962 129 Q 962 124 967 124 L 1105 124 Q 1110 124 1110 129 L 1110 154 L 962 154 Z" fill="#ECFDF5"/>
+    <line x1="962" y1="154" x2="1110" y2="154" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="1036" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">mart.* Views</text>
+    <text x="1036" y="174" text-anchor="middle" font-size="10" font-weight="600" fill="#047857">Matviews (1.0–3.9 ms)</text>
+    <g font-size="10.4" fill="#334155">
+      <text x="974" y="202">• par_by_branch</text>
+      <text x="982" y="218" font-size="9.4" fill="#64748B">36.4K rows · 159.6×</text>
+      <text x="974" y="242">• collection_rate</text>
+      <text x="982" y="258" font-size="9.4" fill="#64748B">25.7K rows · 199.5×</text>
+      <text x="974" y="282">• portfolio_summary</text>
+      <text x="982" y="298" font-size="9.4" fill="#64748B">60 months · 111.5×</text>
+    </g>
+    <line x1="974" y1="316" x2="1098" y2="316" stroke="#D1FAE5" stroke-width="1"/>
+    <text x="1036" y="336" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">Thin BI Views (v_*)</text>
+    <text x="1036" y="353" text-anchor="middle" font-size="9.4" fill="#475569">Read-only grants</text>
+  </g>
+
+  <g class="arch-node" data-node="security">
+    <rect x="298" y="392" width="812" height="90" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+    <text x="314" y="414" font-size="11.5" font-weight="700" fill="#991B1B">Security, Governance &amp; Audit Layer  (19 / 19 Automated Checks Passing)</text>
+    <g font-size="10.4" fill="#7F1D1D">
+      <rect x="314" y="426" width="186" height="44" rx="4" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+      <text x="407" y="444" text-anchor="middle" font-weight="700">Least-Privilege RBAC</text>
+      <text x="407" y="460" text-anchor="middle" font-size="9.6">4 scoped roles · 0 shared logins</text>
+
+      <rect x="512" y="426" width="188" height="44" rx="4" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+      <text x="606" y="444" text-anchor="middle" font-weight="700">PII Masking View</text>
+      <text x="606" y="460" text-anchor="middle" font-size="9.6">v_dim_member_masked</text>
+
+      <rect x="712" y="426" width="192" height="44" rx="4" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+      <text x="808" y="444" text-anchor="middle" font-weight="700">Native Region RLS</text>
+      <text x="808" y="460" text-anchor="middle" font-size="9.6">session_user policy scoping</text>
+
+      <rect x="916" y="426" width="178" height="44" rx="4" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+      <text x="1005" y="444" text-anchor="middle" font-weight="700">Audit &amp; Slow Logs</text>
+      <text x="1005" y="460" text-anchor="middle" font-size="9.6">Conn · DDL · &gt;1s queries</text>
+    </g>
+  </g>
+
+  <!-- ==================== (c) BI & ANALYTICS ==================== -->
+  <rect x="1168" y="88" width="240" height="410" rx="6" fill="#FAFAFA" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="1180" y="109" font-size="11.5" font-weight="700" fill="#334155">(c) BI &amp; Analytics</text>
+
+  <g class="arch-node" data-node="powerbi">
+    <rect x="1182" y="124" width="212" height="110" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+    <path d="M 1182 129 Q 1182 124 1187 124 L 1389 124 Q 1394 124 1394 129 L 1394 152 L 1182 152 Z" fill="#F5F3FF"/>
+    <line x1="1182" y1="152" x2="1394" y2="152" stroke="#DDD6FE" stroke-width="1"/>
+    <text x="1288" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B21B6">Power BI Desktop (.pbip)</text>
+    <g font-size="10.2" fill="#334155">
+      <text x="1194" y="172">• 4 executive pages · 29 DAX</text>
+      <text x="1194" y="191">• Star model · Region Hierarchy</text>
+      <text x="1194" y="210">• Role: report_reader + RLS</text>
+    </g>
+  </g>
+
+  <g class="arch-node" data-node="excel">
+    <rect x="1182" y="254" width="212" height="114" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+    <path d="M 1182 259 Q 1182 254 1187 254 L 1389 254 Q 1394 254 1394 259 L 1394 282 L 1182 282 Z" fill="#F5F3FF"/>
+    <line x1="1182" y1="282" x2="1394" y2="282" stroke="#DDD6FE" stroke-width="1"/>
+    <text x="1288" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B21B6">Excel MIS Pack (Python)</text>
+    <g font-size="10.2" fill="#334155">
+      <text x="1194" y="302">• OpenPyXL + psycopg</text>
+      <text x="1194" y="321">• 5 sheets · 30 live SUMIFS</text>
+      <text x="1194" y="340">• Pivot table + PAR30 CF</text>
+    </g>
+  </g>
+
+  <g class="arch-node" data-node="analysts">
+    <rect x="1182" y="392" width="212" height="90" rx="5" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.3"/>
+    <path d="M 1182 397 Q 1182 392 1187 392 L 1389 392 Q 1394 392 1394 397 L 1394 418 L 1182 418 Z" fill="#FEF2F2"/>
+    <line x1="1182" y1="418" x2="1394" y2="418" stroke="#FECACA" stroke-width="1"/>
+    <text x="1288" y="409" text-anchor="middle" font-size="11.2" font-weight="700" fill="#991B1B">Regional Analysts (RLS)</text>
+    <g font-size="10" fill="#334155">
+      <text x="1194" y="438">• analyst_padma → Padma (72)</text>
+      <text x="1194" y="456">• analyst_meghna → Meghna</text>
+      <text x="1194" y="473" fill="#64748B">Scoped via branch_analyst</text>
+    </g>
+  </g>
+
+  <!-- ==================== LOWER TIER: (d), (e), (f) ==================== -->
+  <g class="arch-node" data-node="etl_ops">
+    <rect x="32" y="544" width="424" height="150" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+    <path d="M 32 549 Q 32 544 37 544 L 451 544 Q 456 544 456 549 L 456 574 L 32 574 Z" fill="#F0FDFA"/>
+    <line x1="32" y1="574" x2="456" y2="574" stroke="#99F6E4" stroke-width="1"/>
+    <text x="46" y="563" font-size="11.5" font-weight="700" fill="#115E59">(d) Orchestration &amp; Control Plane</text>
+    <g font-size="10.4" fill="#334155">
+      <text x="46" y="598">• <tspan font-weight="600" fill="#0F172A">etl-cron</tspan> container (02:30 Asia/Dhaka) · <tspan font-family="'Consolas',monospace" font-size="9.8">run_etl.sh</tspan> + <tspan font-family="'Consolas',monospace" font-size="9.8">flock</tspan></text>
+      <text x="46" y="621">• Atomic transactions · Out-of-band <tspan font-weight="600" fill="#991B1B">FAILED</tspan> log on crash</text>
+      <text x="46" y="644">• Control tables: <tspan font-family="'Consolas',monospace" font-size="9.8">etl.watermark · etl.run_log · etl.backup_log</tspan></text>
+      <text x="46" y="667">• Verified: idempotency (0 diffs) · mid-job kill recovery (300/300)</text>
+    </g>
+  </g>
+
+  <g class="arch-node" data-node="dr_ops">
+    <rect x="488" y="544" width="428" height="150" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+    <path d="M 488 549 Q 488 544 493 544 L 911 544 Q 916 544 916 549 L 916 574 L 488 574 Z" fill="#F0FDFA"/>
+    <line x1="488" y1="574" x2="916" y2="574" stroke="#99F6E4" stroke-width="1"/>
+    <text x="502" y="563" font-size="11.5" font-weight="700" fill="#115E59">(e) Backup, WAL Archiving &amp; PITR</text>
+    <g font-size="10.4" fill="#334155">
+      <text x="502" y="598">• Nightly <tspan font-family="'Consolas',monospace" font-size="9.8">pg_dump -Fc</tspan> (157 MB, 39 s) · 7-day retention</text>
+      <text x="502" y="621">• Verified restore drill: <tspan font-weight="600" fill="#0F172A">61.74 s</tspan> (0 diffs across 19 tables)</text>
+      <text x="502" y="644">• Physical <tspan font-family="'Consolas',monospace" font-size="9.8">pg_basebackup</tspan> (389 MB) + WAL archiving</text>
+      <text x="502" y="667">• Isolated PITR drill: <tspan font-weight="600" fill="#0F172A">45.56 s</tspan> (100/100 rows to −1 min)</text>
+    </g>
+  </g>
+
+  <g class="arch-node" data-node="mon_ops">
+    <rect x="948" y="544" width="460" height="150" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+    <path d="M 948 549 Q 948 544 953 544 L 1403 544 Q 1408 544 1408 549 L 1408 574 L 948 574 Z" fill="#F0FDFA"/>
+    <line x1="948" y1="574" x2="1408" y2="574" stroke="#99F6E4" stroke-width="1"/>
+    <text x="962" y="563" font-size="11.5" font-weight="700" fill="#115E59">(f) Observability &amp; Incident Runbooks</text>
+
+    <rect x="964" y="588" width="128" height="50" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="1028" y="608" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0F172A">Exporters</text>
+    <text x="1028" y="625" text-anchor="middle" font-size="9.3" fill="#475569">postgres + node</text>
+
+    <rect x="1118" y="588" width="132" height="50" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="1184" y="608" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0F172A">Prometheus</text>
+    <text x="1184" y="625" text-anchor="middle" font-size="9.3" fill="#475569">4 SLA alert rules</text>
+
+    <rect x="1276" y="588" width="116" height="50" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="1334" y="608" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0F172A">Grafana</text>
+    <text x="1334" y="625" text-anchor="middle" font-size="9.3" fill="#475569">6 ops panels</text>
+
+    <line x1="1092" y1="613" x2="1115" y2="613" stroke="#CBD5E1" stroke-width="1.4"/>
+    <line x1="1092" y1="613" x2="1115" y2="613" stroke="#0D9488" stroke-width="1.4" class="flow-control" marker-end="url(#arrTeal)"/>
+    <line x1="1250" y1="613" x2="1273" y2="613" stroke="#CBD5E1" stroke-width="1.4"/>
+    <line x1="1250" y1="613" x2="1273" y2="613" stroke="#0D9488" stroke-width="1.4" class="flow-control" marker-end="url(#arrTeal)"/>
+
+    <text x="964" y="660" font-size="10" fill="#334155">• <tspan font-family="'Consolas',monospace" font-size="9.6">pg_stat_statements</tspan> · custom ETL &amp; backup SLA queries</text>
+    <text x="964" y="678" font-size="10" fill="#334155">• 3 tested runbooks: WAL backlog · Startup triage · Runaway query</text>
+  </g>
+
+  <!-- ==================== ANIMATED ORTHOGONAL DATA-FLOW CONNECTORS ==================== -->
+  <!-- Base subtle track + animated flowing pulse overlay (works in GitHub README <img> & browsers!) -->
+
+  <!-- e1: src -> staging -->
+  <g class="arch-edge edge-grp" data-edge="e_src_stg">
+    <line x1="226" y1="246" x2="294" y2="246" stroke="#CBD5E1" stroke-width="1.8"/>
+    <line x1="226" y1="246" x2="294" y2="246" stroke="#2563EB" stroke-width="1.8" class="flow-primary" marker-end="url(#arrBlue)"/>
+    <rect x="234" y="226" width="54" height="16" rx="2" fill="#FFFFFF"/>
+    <text x="261" y="238" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">wm−10m</text>
+  </g>
+
+  <!-- e2: staging -> core -->
+  <g class="arch-edge edge-grp" data-edge="e_stg_core">
+    <line x1="442" y1="246" x2="484" y2="246" stroke="#CBD5E1" stroke-width="1.8"/>
+    <line x1="442" y1="246" x2="484" y2="246" stroke="#2563EB" stroke-width="1.8" class="flow-primary" marker-end="url(#arrBlue)"/>
+    <rect x="446" y="226" width="38" height="16" rx="2" fill="#FAFCFF"/>
+    <text x="465" y="238" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">Upsert</text>
+  </g>
+
+  <!-- e3: core -> dq -->
+  <g class="arch-edge edge-grp" data-edge="e_core_dq">
+    <line x1="722" y1="205" x2="762" y2="205" stroke="#FDE68A" stroke-width="1.8"/>
+    <line x1="722" y1="205" x2="762" y2="205" stroke="#D97706" stroke-width="1.8" class="flow-primary" marker-end="url(#arrAmber)"/>
+    <rect x="724" y="185" width="38" height="16" rx="2" fill="#FAFCFF"/>
+    <text x="743" y="197" text-anchor="middle" font-size="9.5" font-weight="600" fill="#92400E">Check</text>
+  </g>
+
+  <!-- e4: dq -> mart (PASS) -->
+  <g class="arch-edge edge-grp" data-edge="e_dq_mart">
+    <line x1="918" y1="205" x2="958" y2="205" stroke="#A7F3D0" stroke-width="1.8"/>
+    <line x1="918" y1="205" x2="958" y2="205" stroke="#059669" stroke-width="1.8" class="flow-primary" marker-end="url(#arrGreen)"/>
+    <rect x="920" y="185" width="38" height="16" rx="2" fill="#FAFCFF"/>
+    <text x="939" y="197" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">0 Crit</text>
+  </g>
+
+  <!-- e5: dq -> skip (FAIL) -->
+  <g class="arch-edge edge-grp" data-edge="e_dq_skip">
+    <line x1="842" y1="286" x2="842" y2="314" stroke="#DC2626" stroke-width="1.5" class="flow-alert" marker-end="url(#arrRed)"/>
+    <text x="850" y="305" font-size="9.2" font-weight="600" fill="#DC2626">Crit fail</text>
+  </g>
+
+  <!-- e6/e7: mart -> Power BI & Excel (clean split bus at x=1152) -->
+  <g class="arch-edge edge-grp" data-edge="e_mart_bi">
+    <path d="M 1110 246 L 1152 246 L 1152 179 L 1178 179" fill="none" stroke="#DDD6FE" stroke-width="1.8"/>
+    <path d="M 1152 246 L 1152 311 L 1178 311" fill="none" stroke="#DDD6FE" stroke-width="1.8"/>
+    <path d="M 1110 246 L 1152 246 L 1152 179 L 1178 179" fill="none" stroke="#7C3AED" stroke-width="1.8" class="flow-primary" marker-end="url(#arrPurple)"/>
+    <path d="M 1152 246 L 1152 311 L 1178 311" fill="none" stroke="#7C3AED" stroke-width="1.8" class="flow-primary" marker-end="url(#arrPurple)"/>
+    <rect x="1112" y="226" width="38" height="15" rx="2" fill="#FFFFFF"/>
+    <text x="1131" y="237" text-anchor="middle" font-size="9" font-weight="600" fill="#5B21B6">RO SQL</text>
+  </g>
+
+  <!-- e8: Security -> Regional Analysts -->
+  <g class="arch-edge edge-grp" data-edge="e_sec_ana">
+    <line x1="1110" y1="437" x2="1178" y2="437" stroke="#FECACA" stroke-width="1.6"/>
+    <line x1="1110" y1="437" x2="1178" y2="437" stroke="#DC2626" stroke-width="1.6" class="flow-primary" marker-end="url(#arrRed)"/>
+    <rect x="1126" y="418" width="32" height="15" rx="2" fill="#FFFFFF"/>
+    <text x="1142" y="429" text-anchor="middle" font-size="9.4" font-weight="700" fill="#DC2626">RLS</text>
+  </g>
+
+  <!-- e9: Orchestration -> Warehouse -->
+  <g class="arch-edge edge-grp" data-edge="e_etl_dw">
+    <line x1="370" y1="544" x2="370" y2="502" stroke="#64748B" stroke-width="1.5" class="flow-control" marker-end="url(#arrMuted)"/>
+    <text x="378" y="527" font-size="9.6" font-weight="600" fill="#475569">Schedule &amp; Audit</text>
+  </g>
+
+  <!-- e10: Warehouse -> Backup & PITR -->
+  <g class="arch-edge edge-grp" data-edge="e_dw_dr">
+    <line x1="702" y1="498" x2="702" y2="540" stroke="#99F6E4" stroke-width="1.7"/>
+    <line x1="702" y1="498" x2="702" y2="540" stroke="#0D9488" stroke-width="1.7" class="flow-wal" marker-end="url(#arrTeal)"/>
+    <text x="710" y="527" font-size="9.6" font-weight="600" fill="#0F766E">Dump &amp; WAL Stream</text>
+  </g>
+
+  <!-- e11: Observability -> Warehouse -->
+  <g class="arch-edge edge-grp" data-edge="e_mon_dw">
+    <line x1="1036" y1="544" x2="1036" y2="502" stroke="#64748B" stroke-width="1.5" class="flow-control" marker-end="url(#arrMuted)"/>
+    <text x="1044" y="527" font-size="9.6" font-weight="600" fill="#475569">Scrape Metrics</text>
+  </g>
+
+  <!-- ==================== ACADEMIC FIGURE FOOTER / LEGEND ==================== -->
+  <line x1="32" y1="712" x2="1408" y2="712" stroke="#E2E8F0" stroke-width="1"/>
+  <g font-size="10.2" fill="#475569">
+    <line x1="32" y1="734" x2="58" y2="734" stroke="#2563EB" stroke-width="1.8" class="flow-primary" marker-end="url(#arrBlue)"/>
+    <text x="66" y="738">Animated data flow</text>
+
+    <line x1="186" y1="734" x2="212" y2="734" stroke="#64748B" stroke-width="1.5" class="flow-control" marker-end="url(#arrMuted)"/>
+    <text x="220" y="738">Control / metrics</text>
+
+    <line x1="336" y1="734" x2="362" y2="734" stroke="#DC2626" stroke-width="1.5" class="flow-alert" marker-end="url(#arrRed)"/>
+    <text x="370" y="738">Quality gate block</text>
+
+    <line x1="490" y1="734" x2="516" y2="734" stroke="#059669" stroke-width="1.8" class="flow-primary" marker-end="url(#arrGreen)"/>
+    <text x="524" y="738">Verified mart release</text>
+
+    <text x="1408" y="738" text-anchor="end" fill="#64748B">Figure 1: MicroDW logical and operational architecture (Docker Compose · 6 services · 100% synthetic data).</text>
+  </g>
+        </svg>
+      </div>
+    </section>
+
+    <aside class="inspector" id="inspector">
+      <span class="insp-badge" id="inspBadge">Component Inspector</span>
+      <h2 id="inspTitle">Click any architecture block</h2>
+      <div class="insp-file" id="inspFile">docs/architecture/architecture.drawio</div>
+      <p id="inspSummary">Select a scenario button above to animate specific MicroDW workflows, or click any component in the diagram to inspect its exact schemas, SQL files, and verified benchmark numbers.</p>
+      <ul id="inspFacts">
+        <li>All metrics are measured from saved logs under docs/evidence/.</li>
+        <li>100% native Draw.io source included in docs/architecture/architecture.drawio.</li>
+      </ul>
+      <div class="hint">
+        <span>100% Synthetic Data</span>
+        <a href="https://github.com/Amit20111/MicroDW" target="_blank" rel="noopener">View Repository ↗</a>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const NODES = {"src": {"title": "src.* \u2014 Simulated Loan Management System (LMS)", "badge": "Source Layer", "file": "database/ddl/04_src_tables.sql \u00b7 database/seed/10_generate_src.sql", "summary": "Deterministic PostgreSQL synthetic generator producing 5 years of realistic microfinance operations with seasonal disbursement peaks and 9.82% late payers.", "facts": ["400 branches across 6 regions (Jamuna, Karnaphuli, Meghna, Padma, Surma, Teesta)", "180K borrowers, 240K loans, 3,119,656 weekly repayments, 900,077 savings transactions", "Indexed updated_at timestamps enable fast incremental watermark extraction"]}, "anomalies": {"title": "Planted Operational Anomalies (DQ Test Harness)", "badge": "Quality Verification", "file": "database/seed/91_verify_planted.sql", "summary": "Deliberately seeded operational defects that prove automated data quality checks detect real-world MFI data issues every batch.", "facts": ["200 duplicate National IDs across borrowers", "500 NULL phone numbers & 50 negative loan balances", "4 zero-loan branches verified by dq.run_checks warning suite"]}, "staging": {"title": "staging.* \u2014 Transient UNLOGGED Landing Tables", "badge": "Ingestion Buffer", "file": "database/ddl/01_schemas.sql \u00b7 database/etl/05_etl_procedures.sql", "summary": "High-throughput UNLOGGED staging tables that skip WAL writes during delta extraction and are truncated cleanly on each run.", "facts": ["Extracts rows with updated_at > watermark \u2212 10 minutes (late-commit safety overlap)", "Zero WAL overhead for staging writes; atomic handoff into core.*", "Idempotency verified: consecutive reruns modify 0 rows across all 8 core tables"]}, "core": {"title": "core.* \u2014 Kimball Star Schema (PostgreSQL 16)", "badge": "Warehouse Core", "file": "database/ddl/02_dimensions.sql \u00b7 database/ddl/03_facts.sql", "summary": "Conformed 5-dimension, 4-fact warehouse with SCD Type 2 history tracking, declarative monthly range partitioning, and covering indexes.", "facts": ["Dimensions: dim_date (2022\u20132027), dim_branch & dim_member (SCD2 + row_hash), dim_product, dim_loan (\u22121 Unknown sentinels)", "fact_repayment: 3,119,656 rows across 73 monthly partitions on due_date (0 default rows)", "fact_loan_snapshot: 1,460,546 rows across rolling 90-day daily snapshots", "IS DISTINCT FROM upsert guards prevent phantom updates on unchanged records"]}, "dq": {"title": "dq.* \u2014 Automated 15-Check Data Quality Gate", "badge": "Quality Gate", "file": "database/etl/06_dq_checks.sql \u00b7 tests/test_dq_gate.sh", "summary": "Runs immediately after core.* loads and before mart.* refreshes. Logs every check outcome and metric delta to dq.check_result.", "facts": ["9 CRITICAL checks: exact src-vs-core row counts, principal & paid reconciliation, SCD2 overlap/gap checks, \u22121 sentinel checks, >5% jump guard", "6 WARNING checks: surfaces all planted anomalies without blocking healthy marts", "0 CRITICAL failures required to authorize etl.refresh_marts"]}, "skip": {"title": "Fail-Safe Gate Halt \u2014 SKIPPED (Exit Code 2)", "badge": "Circuit Breaker", "file": "backend/etl/run_etl.sh \u00b7 docs/evidence/etl_dq/test_dq_gate.txt", "summary": "When any CRITICAL quality check fails (such as a late parent feed), the pipeline halts before touching reporting marts so executives never see corrupted KPIs.", "facts": ["Logs SKIPPED in etl.run_log and emits ALERT: with exit code 2", "Verified in tests/test_dq_gate.sh: 3 simulated critical failures cleanly blocked mart refresh"]}, "mart": {"title": "mart.* \u2014 Materialized Views & Thin BI Views", "badge": "Serving Layer", "file": "database/marts/07_marts.sql \u00b7 docs/design/performance_results.md", "summary": "Pre-aggregated analytical marts delivering 111\u00d7\u2013199\u00d7 query speedups (1.0\u20133.9 ms) plus thin regular views (v_*) for seamless Power BI PostgreSQL Navigator compatibility.", "facts": ["mart.par_by_branch: 36,432 rows \u2014 165.8 ms \u2192 1.039 ms (159.6\u00d7 faster, \u221298.1% buffers)", "mart.collection_rate: 25,739 rows \u2014 423.7 ms \u2192 2.124 ms (199.5\u00d7 faster, \u221299.7% buffers)", "mart.portfolio_summary: 60 monthly rows \u2014 Top-3 regions 432.7 ms \u2192 3.880 ms (111.5\u00d7 faster)", "Thin views mart.v_par_by_branch, mart.v_collection_rate, mart.v_portfolio_summary granted to report_reader"]}, "security": {"title": "Security, Governance, PII Masking & Native RLS", "badge": "19 / 19 Checks Pass", "file": "database/security/08_security.sql \u00b7 tests/test_security.sh", "summary": "Defense-in-depth database security enforcing least privilege, masked PII access, native PostgreSQL Row-Level Security, and connection/DDL auditing.", "facts": ["4 scoped roles: etl_runner, report_reader, dwh_monitor (pg_monitor), branch_analyst (NOLOGIN group)", "Raw core.dim_member denied to analysts/BI; PII served via core.v_dim_member_masked (SYN******9770, ***-****-6810)", "Native RLS policies on core.dim_branch + 4 fact tables evaluated via unforgeable session_user", "Audit logging enabled: log_connections, log_disconnections, log_statement='ddl', slow queries > 1000 ms"]}, "powerbi": {"title": "Microsoft Power BI Desktop Project (.pbip)", "badge": "Executive BI", "file": "powerbi/MicroDW_MIS.pbip \u00b7 docs/guides/powerbi/dax_measures.dax", "summary": "Git-friendly Power BI project with custom executive FinTech theme, 7-table star model, 29 DAX measures, Region \u2192 Area \u2192 Branch hierarchy, and RLS roles.", "facts": ["4 executive pages: Portfolio Overview, PAR Trend by Region, Collection Performance, Branch Drill-Down", "Semi-additive snapshot DAX, weighted PAR ratios, capped collection rate, 95% target gauge & WoW bps", "Connects live to PostgreSQL 16 via least-privilege report_reader role"]}, "excel": {"title": "Automated Monthly Excel MIS Pack (Python)", "badge": "Automated Reporting", "file": "backend/reporting/make_monthly_pack.py", "summary": "Reproducible Python script generating a board-ready 5-sheet Excel workbook directly from PostgreSQL reporting marts.", "facts": ["5 formatted sheets: Executive Summary, Portfolio Trend, PAR by Branch, Collection Rate, Pivot Data", "30 live SUMIFS regional formulas + conditional formatting flagging 217 branches > 10% PAR30", "4,752-row pure monthly-grain Pivot Table (MicroDW_PivotData)"]}, "analysts": {"title": "Regional Analysts (Individual Logins + RLS)", "badge": "Scoped Access", "file": "database/security/08_security.sql \u00b7 docs/evidence/ops/test_security.txt", "summary": "Zero shared analyst credentials: each regional analyst logs in individually and sees only their assigned region across core tables and mart.v_par_by_branch_scoped.", "facts": ["analyst_padma: scoped strictly to Padma (72 branches); 0 rows returned for Meghna", "analyst_meghna: scoped strictly to Meghna; 0 rows returned for Padma", "Verified by 19/19 automated RBAC, PII masking, and RLS test assertions"]}, "etl_ops": {"title": "(d) Orchestration, Cron & Control Plane", "badge": "Automation", "file": "docker/etl-cron/ \u00b7 backend/etl/run_etl.sh", "summary": "Containerized nightly ETL scheduler using flock locking and out-of-band failure auditing so rolled-back PostgreSQL transactions still leave a permanent FAILED record.", "facts": ["Runs nightly at 02:30 Asia/Dhaka as etl_runner", "Control tables: etl.watermark (6 feeds), etl.run_log (rows & duration), etl.backup_log (SLA)", "Kill-midway drill passed: rolled back partial batch, logged FAILED out-of-band, recovered 300/300 rows on rerun"]}, "dr_ops": {"title": "(e) Backup, WAL Archiving & Point-in-Time Recovery", "badge": "Disaster Recovery", "file": "backend/backup/nightly_backup.sh \u00b7 backend/backup/pitr_drill.sh", "summary": "Verified logical and physical backup architecture supporting both fast table-level restores and sub-minute Point-in-Time Recovery.", "facts": ["Nightly pg_dump -Fc: 157 MB (39 s), 1,114 TOC entries verified via pg_restore --list, 7-day retention", "Full restore drill: 61.74 s with 0 row-count differences across all 19 src/core/mart tables", "Physical pg_basebackup (389 MB, 64 s) + wal_level=replica archiving", "Isolated PITR drill: recovered 100/100 deleted rows to \u22121 min in 45.56 s"]}, "mon_ops": {"title": "(f) Observability, Alerting & Incident Runbooks", "badge": "Live Ops", "file": "monitoring/prometheus/alerts.yml \u00b7 docs/runbooks/", "summary": "Full Prometheus & Grafana observability stack backed by pg_stat_statements, custom SLA metrics, and three live-tested break-and-recover runbooks.", "facts": ["Prometheus (:9090): 4 alert rules (DiskUsageHigh > 80%, BackupStale > 26h, ArchiveCommandFailing, ETLStale)", "Grafana (:3001): auto-provisioned 6-panel ops dashboard (connections, disk, longest query, ETL & backup age)", "3 live-tested runbooks: WAL archive backlog, DB startup failure triage, runaway query cancellation"]}};
+    const SCENARIOS = {"all": {"label": "Full Architecture", "desc": "All live data pipelines, governance policies, backup streams, and monitoring scrapes active. Click any component to inspect its exact files and verified metrics.", "nodes": ["src", "anomalies", "staging", "core", "dq", "skip", "mart", "security", "powerbi", "excel", "analysts", "etl_ops", "dr_ops", "mon_ops"], "edges": ["e_src_stg", "e_stg_core", "e_core_dq", "e_dq_mart", "e_dq_skip", "e_mart_bi", "e_sec_ana", "e_etl_dw", "e_dw_dr", "e_mon_dw"], "steps": []}, "etl": {"label": "1. Nightly ETL Flow", "desc": "Scheduled 02:30 Asia/Dhaka incremental batch: extracts changed rows (wm \u2212 10m), lands in UNLOGGED staging, upserts core star schema atomically, passes 9/9 critical DQ checks, refreshes materialized marts, and serves Power BI & Excel.", "nodes": ["etl_ops", "src", "staging", "core", "dq", "mart", "powerbi", "excel"], "edges": ["e_etl_dw", "e_src_stg", "e_stg_core", "e_core_dq", "e_dq_mart", "e_mart_bi"], "steps": [{"node": "etl_ops", "edge": "e_etl_dw", "text": "Step 1/6 \u2014 etl-cron triggers backend/etl/run_etl.sh with flock as etl_runner."}, {"node": "src", "edge": "e_src_stg", "text": "Step 2/6 \u2014 Extracts delta rows from src.* using INDEX(updated_at) with 10-min late-commit overlap."}, {"node": "staging", "edge": "e_stg_core", "text": "Step 3/6 \u2014 Lands batch into UNLOGGED staging.* (zero WAL overhead) and prepares SCD2 hashes."}, {"node": "core", "edge": "e_core_dq", "text": "Step 4/6 \u2014 Atomic idempotent upsert into core.* star schema (73 repayment partitions, IS DISTINCT FROM guards)."}, {"node": "dq", "edge": "e_dq_mart", "text": "Step 5/6 \u2014 dq.run_checks executes 15 checks; 9/9 CRITICAL pass (0 critical failures) \u2192 releases gate."}, {"node": "mart", "edge": "e_mart_bi", "text": "Step 6/6 \u2014 Refreshes mart.* materialized views (1.0\u20133.9 ms) serving Power BI Desktop & Excel MIS Pack."}]}, "dq_fail": {"label": "2. DQ Gate Block", "desc": "Fail-safe circuit breaker: when a late parent feed or reconciliation mismatch triggers any CRITICAL check failure, the gate halts mart refreshes (SKIPPED, exit code 2) so corrupted figures never reach BI dashboards.", "nodes": ["etl_ops", "src", "anomalies", "staging", "core", "dq", "skip"], "edges": ["e_etl_dw", "e_src_stg", "e_stg_core", "e_core_dq", "e_dq_skip"], "steps": [{"node": "src", "edge": "e_src_stg", "text": "Step 1/4 \u2014 Upstream feed delivers incomplete batch or planted anomalies."}, {"node": "core", "edge": "e_core_dq", "text": "Step 2/4 \u2014 core.* load completes and hands off to dq.run_checks."}, {"node": "dq", "edge": "e_dq_skip", "text": "Step 3/4 \u2014 Critical reconciliation/integrity check fails (logged to dq.check_result)."}, {"node": "skip", "edge": "e_dq_skip", "text": "Step 4/4 \u2014 etl.refresh_marts is SKIPPED (exit code 2, ALERT raised); mart.* and Power BI stay clean."}]}, "rls": {"label": "3. Regional RLS & PII", "desc": "Zero-trust regional access: analyst_padma queries through PostgreSQL native RLS (evaluated via unforgeable session_user) and core.v_dim_member_masked \u2014 isolating strictly to 72 Padma branches with NID/phone masked.", "nodes": ["core", "mart", "security", "analysts", "powerbi"], "edges": ["e_sec_ana", "e_mart_bi"], "steps": [{"node": "analysts", "edge": "e_sec_ana", "text": "Step 1/3 \u2014 analyst_padma connects with individual login (no shared credentials)."}, {"node": "security", "edge": "e_sec_ana", "text": "Step 2/3 \u2014 SECURITY DEFINER RLS helper checks session_user; raw dim_member denied, v_dim_member_masked applied."}, {"node": "core", "edge": "e_mart_bi", "text": "Step 3/3 \u2014 Only Padma's 72 branches are visible (0 Meghna rows); verified by 19/19 tests."}]}, "pitr": {"label": "4. Backup, PITR & Ops", "desc": "Continuous resilience and observability: nightly logical dumps (61.74 s verified restore), physical base backups + WAL archiving (45.56 s PITR to \u22121 min), and Prometheus/Grafana SLA monitoring.", "nodes": ["core", "dr_ops", "mon_ops", "etl_ops"], "edges": ["e_dw_dr", "e_mon_dw", "e_etl_dw"], "steps": [{"node": "core", "edge": "e_dw_dr", "text": "Step 1/3 \u2014 Nightly pg_dump -Fc (157 MB) + continuous WAL stream archived from PostgreSQL 16."}, {"node": "dr_ops", "edge": "e_dw_dr", "text": "Step 2/3 \u2014 Verified full restore in 61.74 s (0 diffs) & isolated PITR recovery of 100/100 rows in 45.56 s."}, {"node": "mon_ops", "edge": "e_mon_dw", "text": "Step 3/3 \u2014 Exporters feed Prometheus (4 SLA alert rules: Disk, Backup age, WAL fail, ETL age) & Grafana (6 panels)."}]}};
+
+    let currentMode = "all";
+    let playTimer = null;
+    let stepIndex = 0;
+
+    const scenarioTextEl = document.getElementById("scenarioText");
+    const playBtn = document.getElementById("playBtn");
+    const allNodeEls = Array.from(document.querySelectorAll(".arch-node"));
+    const allEdgeEls = Array.from(document.querySelectorAll(".arch-edge"));
+
+    function inspectNode(nodeId) {
+      const d = NODES[nodeId];
+      if (!d) return;
+      allNodeEls.forEach(el => el.classList.toggle("selected", el.dataset.node === nodeId));
+      document.getElementById("inspBadge").textContent = d.badge;
+      document.getElementById("inspTitle").textContent = d.title;
+      document.getElementById("inspFile").textContent = d.file;
+      document.getElementById("inspSummary").textContent = d.summary;
+      const ul = document.getElementById("inspFacts");
+      ul.innerHTML = "";
+      d.facts.forEach(f => {
+        const li = document.createElement("li");
+        li.textContent = f;
+        ul.appendChild(li);
+      });
+    }
+
+    function stopPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      playBtn.textContent = "▶ Play Steps";
+      allEdgeEls.forEach(el => el.classList.remove("focused"));
+    }
+
+    function applyScenario(mode) {
+      stopPlay();
+      currentMode = mode;
+      const sc = SCENARIOS[mode];
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+      scenarioTextEl.innerHTML = `<span class="step-badge">${sc.label}</span>${sc.desc}`;
+      playBtn.disabled = sc.steps.length === 0;
+
+      const activeNodes = new Set(sc.nodes);
+      const activeEdges = new Set(sc.edges);
+      allNodeEls.forEach(el => el.classList.toggle("dimmed", !activeNodes.has(el.dataset.node)));
+      allEdgeEls.forEach(el => el.classList.toggle("dimmed", !activeEdges.has(el.dataset.edge)));
+
+      if (sc.steps.length > 0) {
+        inspectNode(sc.steps[0].node);
+      }
+    }
+
+    function runStep() {
+      const sc = SCENARIOS[currentMode];
+      if (!sc.steps.length) return;
+      const st = sc.steps[stepIndex % sc.steps.length];
+      scenarioTextEl.innerHTML = `<span class="step-badge">${sc.label}</span>${st.text}`;
+      allNodeEls.forEach(el => el.classList.toggle("dimmed", el.dataset.node !== st.node));
+      allEdgeEls.forEach(el => {
+        const isHit = el.dataset.edge === st.edge;
+        el.classList.toggle("dimmed", !isHit);
+        el.classList.toggle("focused", isHit);
+      });
+      inspectNode(st.node);
+      stepIndex = (stepIndex + 1) % sc.steps.length;
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (playTimer) {
+        applyScenario(currentMode);
+        return;
+      }
+      stepIndex = 0;
+      playBtn.textContent = "■ Stop";
+      runStep();
+      playTimer = setInterval(runStep, 2400);
+    });
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyScenario(btn.dataset.mode));
+    });
+
+    allNodeEls.forEach(el => {
+      el.addEventListener("click", () => inspectNode(el.dataset.node));
+    });
+
+    applyScenario("all");
+    inspectNode("core");
+  </script>
+</body>
+</html>

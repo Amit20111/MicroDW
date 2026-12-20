@@ -42,17 +42,25 @@ MicroDW models the data platform of a microfinance institution operating **400 b
 
 <p align="center">
   <a href="docs/architecture/architecture.drawio.svg">
-    <img src="docs/architecture/architecture.drawio.svg" alt="MicroDW End-to-End Architecture Diagram" width="100%" />
+    <img src="docs/architecture/architecture.drawio.svg" alt="MicroDW End-to-End Architecture Diagram (Animated Data Flow)" width="100%" />
   </a>
 </p>
 
 <p align="center">
+  <a href="https://amit20111.github.io/MicroDW/architecture/interactive.html">
+    <img src="https://img.shields.io/badge/Launch-Interactive_Data_Flow-2563EB?style=for-the-badge&logo=githubpages&logoColor=white" alt="Launch Interactive Data Flow" />
+  </a>
+  &nbsp;
+  <a href="https://viewer.diagrams.net/?layers=1&nav=1&title=MicroDW_System_Architecture#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAmit20111%2FMicroDW%2Fmain%2Fdocs%2Farchitecture%2Farchitecture.drawio">
+    <img src="https://img.shields.io/badge/Inspect_in-draw.io_Viewer-0D9488?style=for-the-badge&logo=diagramsdotnet&logoColor=white" alt="Inspect in draw.io Viewer" />
+  </a>
+  &nbsp;
   <a href="https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAmit20111%2FMicroDW%2Fmain%2Fdocs%2Farchitecture%2Farchitecture.drawio">
     <img src="https://img.shields.io/badge/Open_%26_Edit_in-draw.io-F08705?style=for-the-badge&logo=diagramsdotnet&logoColor=white" alt="Open and Edit in draw.io" />
   </a>
   &nbsp;
   <a href="docs/architecture/architecture.drawio">
-    <img src="https://img.shields.io/badge/Diagram_Source-architecture.drawio-334155?style=for-the-badge" alt="draw.io Source File" />
+    <img src="https://img.shields.io/badge/Diagram_Source-.drawio-334155?style=for-the-badge" alt="draw.io Source File" />
   </a>
 </p>
 
@@ -234,7 +242,7 @@ MicroDW/
 │   └── screenshots/                # Exported Power BI page screenshots
 ├── tests/                          # Automated idempotency, crash-recovery, DQ gate, security & ops drills
 └── docs/
-    ├── architecture/               # Editable draw.io diagram (.drawio, .drawio.svg, .svg)
+    ├── architecture/               # Animated Draw.io diagram (.drawio, .drawio.svg) + interactive.html explorer
     ├── design/                     # Problem statement, data dictionary, KPIs, tuning, security & design notes
     ├── guides/powerbi/             # Power BI setup guide & complete DAX measure library
     ├── runbooks/                   # 3 live-tested operational incident runbooks
