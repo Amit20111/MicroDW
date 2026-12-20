@@ -22,7 +22,7 @@ REC_CONTAINER="microdw-pitr-recovery"
 PSQL=(docker exec -i "$DB_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U dwh_admin -d microdw)
 
 echo "=== [1/6] Taking fresh physical base backup ==="
-docker exec -i "$DB_CONTAINER" bash /microdw/scripts/base_backup.sh
+docker exec -i "$DB_CONTAINER" bash /microdw/backend/backup/base_backup.sh
 BASE_DIR="$(docker exec "$DB_CONTAINER" bash -c 'ls -1dt /backups/physical/base_* | head -n 1')"
 echo "Using base backup: $BASE_DIR"
 

@@ -48,7 +48,7 @@ ls -1 /var/lib/postgresql/data/pg_wal/archive_status/*.ready | wc -l
 
 ## 4. Recorded Break-and-Recover Drill Output
 
-Raw output saved in [docs/m4/runbook01_drill.txt](../m4/runbook01_drill.txt) (executed via [tests/drills/drill_runbook01_wal.sh](../../tests/drills/drill_runbook01_wal.sh)):
+Raw output saved in [docs/evidence/ops/runbook01_drill.txt](../evidence/ops/runbook01_drill.txt) (executed via [tests/drills/drill_runbook01_wal.sh](../../tests/drills/drill_runbook01_wal.sh)):
 
 ```text
 === [1] Baseline BEFORE break ===

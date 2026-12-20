@@ -2,4 +2,4 @@
 # cron starts jobs with an almost empty environment, so connection
 # settings are sourced from /etc/microdw.env (written by the entrypoint).
 # m  h  dom mon dow user command
-30 20 * * * root . /etc/microdw.env && bash /microdw/scripts/run_etl.sh >> /var/log/microdw/etl.log 2>&1
+30 20 * * * root . /etc/microdw.env && bash /microdw/backend/etl/run_etl.sh >> /var/log/microdw/etl.log 2>&1

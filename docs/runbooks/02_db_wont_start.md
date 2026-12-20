@@ -38,7 +38,7 @@ Common root causes visible directly in `docker logs`:
 
 ## 4. Recorded Break-and-Recover Drill Output
 
-Raw output saved in [docs/m4/runbook02_drill.txt](../m4/runbook02_drill.txt):
+Raw output saved in [docs/evidence/ops/runbook02_drill.txt](../evidence/ops/runbook02_drill.txt):
 
 ```text
 === [1] BREAK: add invalid parameter in docker/postgres/conf.d/99_break_test.conf and restart microdw-db ===

@@ -15,7 +15,7 @@
    * Select **Database** credentials and sign in with:
      * **User name:** `report_reader`
      * **Password:** value of `REPORT_READER_PASSWORD` in `.env`
-   * If Power BI Desktop shows an unencrypted local connection prompt for `localhost:5433`, click **OK** *(local Docker bridge uses plaintext; production `pg_hba.conf` enforces `hostssl` — see [security_notes.md](../security_notes.md))*.
+   * If Power BI Desktop shows an unencrypted local connection prompt for `localhost:5433`, click **OK** *(local Docker bridge uses plaintext; production `pg_hba.conf` enforces `hostssl` — see [security_notes.md](../../design/security_notes.md))*.
 4. All 7 tables refresh directly from `core.*` and `mart.*` in a few seconds.
 
 ---

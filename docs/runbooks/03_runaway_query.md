@@ -47,7 +47,7 @@ LIMIT 10;
 
 ## 4. Recorded Break-and-Recover Drill Output
 
-Raw output saved in [docs/m4/runbook03_drill.txt](../m4/runbook03_drill.txt) (executed via [tests/drills/drill_runbook03_runaway.sh](../../tests/drills/drill_runbook03_runaway.sh)):
+Raw output saved in [docs/evidence/ops/runbook03_drill.txt](../evidence/ops/runbook03_drill.txt) (executed via [tests/drills/drill_runbook03_runaway.sh](../../tests/drills/drill_runbook03_runaway.sh)):
 
 ```text
 === [2] Diagnose via pg_stat_activity ===

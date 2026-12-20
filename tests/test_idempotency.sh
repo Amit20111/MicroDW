@@ -20,13 +20,13 @@ echo "== 1. Simulate src changes =="
 "${PSQL[@]}" -q -f tests/sql/simulate_src_changes.sql
 
 echo "== 2. ETL run A (loads the changes) =="
-BATCH_ID="idem_A_$TS" bash scripts/run_etl.sh || { echo "ETL run A exited $?"; }
+BATCH_ID="idem_A_$TS" bash backend/etl/run_etl.sh || { echo "ETL run A exited $?"; }
 
 echo "== 3. Fingerprint after run A =="
 "${PSQL[@]}" -At -F' | ' -f tests/sql/core_checksum.sql | tee /tmp/f1.txt
 
 echo "== 4. ETL run B (same data, nothing new) =="
-BATCH_ID="idem_B_$TS" bash scripts/run_etl.sh || { echo "ETL run B exited $?"; }
+BATCH_ID="idem_B_$TS" bash backend/etl/run_etl.sh || { echo "ETL run B exited $?"; }
 
 echo "== 5. Fingerprint after run B =="
 "${PSQL[@]}" -At -F' | ' -f tests/sql/core_checksum.sql | tee /tmp/f2.txt

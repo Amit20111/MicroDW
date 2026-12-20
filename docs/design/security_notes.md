@@ -18,7 +18,7 @@
 * **PII masking (`core.v_dim_member_masked`):** Masks `national_id` (`SYN******1234`), `phone` (`***-****-1234`), `full_name` (`Member ***0001`), and reduces `date_of_birth` to `birth_year`. Because the view runs with owner privileges (`dwh_admin`), restricted roles never receive `SELECT` on raw `core.dim_member`.
 * **Native PostgreSQL RLS:** Enabled on `core.dim_branch`, `core.fact_loan_snapshot`, `core.fact_disbursement`, `core.fact_repayment`, and `core.fact_savings`. Policies call `SECURITY DEFINER` helpers (`core.current_user_regions()`, `core.current_user_branch_keys()`) keyed by `current_user`.
 * **Materialized view note:** PostgreSQL 16 does not support `CREATE POLICY` on materialized views directly, so `branch_analyst` is revoked from `mart.par_by_branch` and granted `mart.v_par_by_branch_scoped` instead.
-* Verified output saved in [docs/m4/test_security.txt](m4/test_security.txt).
+* Verified output saved in [docs/evidence/ops/test_security.txt](../evidence/ops/test_security.txt).
 
 ## 3. SSL/TLS & Hardened `pg_hba.conf` (Production Reference)
 

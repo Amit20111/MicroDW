@@ -2,7 +2,7 @@
 
 > Personal portfolio project. **All data is synthetic.** Member names are placeholders (`Member 0000001`), national IDs use a `SYN` prefix, and phone numbers use the invalid prefix `000-`.
 
-Measured row counts are in [m1_row_counts.txt](m1_row_counts.txt). They come from `scripts/build_m1.sh`, are never typed by hand, and are not repeated here.
+Measured row counts are in [m1_row_counts.txt](../evidence/foundation/m1_row_counts.txt). They come from `scripts/build_m1.sh`, are never typed by hand, and are not repeated here.
 
 ## Layers (schemas)
 
@@ -190,10 +190,10 @@ loan_key, loan_id, loan_code, loan_cycle (1 = member's first loan), purpose, ter
 | dpd_bucket | `current`, `1-30`, `31-60`, `61-90`, `90+` |
 
 ### core.fact_disbursement / core.fact_savings
-See [03_facts.sql](../sql/03_facts.sql). Every column is commented there.
+See [03_facts.sql](../../database/ddl/03_facts.sql). Every column is commented there.
 
 ## Source tables (`src`)
-`branch`, `product`, `member`, `loan`, `repayment` (one row per instalment: schedule and payment), `savings_txn`. Every table has `updated_at`, indexed, which serves as the M2 incremental watermark. Full DDL: [04_src_tables.sql](../sql/04_src_tables.sql).
+`branch`, `product`, `member`, `loan`, `repayment` (one row per instalment: schedule and payment), `savings_txn`. Every table has `updated_at`, indexed, which serves as the M2 incremental watermark. Full DDL: [04_src_tables.sql](../../database/ddl/04_src_tables.sql).
 
 ## Planted data errors (on purpose)
 | Error | Where | How |
@@ -202,4 +202,4 @@ See [03_facts.sql](../sql/03_facts.sql). Every column is commented there.
 | 500 null phone numbers | `src.member.phone` | Second evenly spaced id series, set to NULL |
 | 50 negative balances | `src.loan.outstanding_balance` (plus snapshot `total_outstanding`) | One recent payment on 50 active loans is overstated, so the loan is overpaid by 100–1,000 BDT |
 
-Proof of existence: [m1_planted_errors.txt](m1_planted_errors.txt).
+Proof of existence: [m1_planted_errors.txt](../evidence/foundation/m1_planted_errors.txt).

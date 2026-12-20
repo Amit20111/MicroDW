@@ -97,7 +97,7 @@ def connect_db() -> psycopg.Connection:
 
 
 def main() -> int:
-    repo_root = Path(__file__).resolve().parent.parent
+    repo_root = Path(__file__).resolve().parents[2]
     load_dotenv(repo_root / ".env")
 
     out_dir = Path(os.environ.get("REPORT_OUT_DIR", str(repo_root / "reports")))

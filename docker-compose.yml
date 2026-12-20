@@ -1,6 +1,6 @@
 # MicroDW - PostgreSQL 16 data warehouse (synthetic microfinance data)
-# Start:   docker compose up -d
-# Build:   docker compose exec db bash /microdw/scripts/build_m1.sh
+# Start:   docker compose up -d --build
+# Build:   docker compose exec db bash /microdw/backend/etl/build_warehouse.sh
 services:
   db:
     image: postgres:16
@@ -15,7 +15,7 @@ services:
       - "${PG_PORT:-5432}:5432"
     # /dev/shm default (64MB) is too small for parallel hash joins on millions of rows
     shm_size: 1g
-    # Configuration loaded from docker/postgres/postgresql.conf + conf.d/microdw.conf
+    # Configuration loaded from database/config/postgresql.conf + conf.d/microdw.conf
     # (memory tuning, pg_stat_statements, WAL archiving, connection/DDL logging)
     command:
       - postgres
@@ -24,11 +24,11 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data      # named volume = data survives container rebuilds
       - wal_archive:/var/lib/postgresql/wal_archive
-      - ./docker/postgres:/etc/postgresql:ro
+      - ./database/config:/etc/postgresql:ro
       - ./backups:/backups
-      - ./sql:/microdw/sql:ro
-      - ./scripts:/microdw/scripts:ro
-      - ./docs:/microdw/docs                 # build scripts write row counts here
+      - ./database:/microdw/database:ro
+      - ./backend:/microdw/backend:ro
+      - ./docs:/microdw/docs
       - ./tests:/microdw/tests:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
@@ -50,11 +50,11 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD}
       PGDATABASE: ${POSTGRES_DB}
     volumes:
-      - ./scripts:/microdw/scripts:ro
+      - ./backend:/microdw/backend:ro
       - ./logs:/var/log/microdw
     restart: unless-stopped
 
-  # --- Milestone 4 Monitoring Stack (Prometheus + Exporters + Grafana) ---
+  # --- Monitoring Stack (Prometheus + Exporters + Grafana) ---
   postgres_exporter:
     image: quay.io/prometheuscommunity/postgres-exporter:v0.15.0
     container_name: microdw-pg-exporter
@@ -67,7 +67,7 @@ services:
       DATA_SOURCE_PASS: ${PG_EXPORTER_PASSWORD}
       PG_EXPORTER_EXTEND_QUERY_PATH: /etc/postgres_exporter/queries.yaml
     volumes:
-      - ./docker/monitoring/queries.yaml:/etc/postgres_exporter/queries.yaml:ro
+      - ./monitoring/exporters/queries.yaml:/etc/postgres_exporter/queries.yaml:ro
     restart: unless-stopped
 
   node_exporter:
@@ -88,8 +88,8 @@ services:
     ports:
       - "${PROM_PORT:-9090}:9090"
     volumes:
-      - ./docker/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - ./docker/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
       - prom_data:/prometheus
     restart: unless-stopped
 
@@ -105,7 +105,7 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
       GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
-      - ./docker/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - grafana_data:/var/lib/grafana
     restart: unless-stopped
 

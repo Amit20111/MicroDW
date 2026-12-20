@@ -94,7 +94,7 @@ def slicer_visual(vid: str, x: int, y: int, w: int, h: int, title: str, entity: 
 
 
 def main() -> int:
-    repo_root = Path(__file__).resolve().parent.parent
+    repo_root = Path(__file__).resolve().parents[2]
     root = repo_root / "powerbi"
     sm_dir = root / "MicroDW_MIS.SemanticModel"
     rp_dir = root / "MicroDW_MIS.Report"

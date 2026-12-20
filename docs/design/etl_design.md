@@ -1,6 +1,6 @@
 # MicroDW ETL and data quality design (Milestone 2)
 
-> Personal project on synthetic data. Every number below was produced by a command whose raw output is saved under [docs/m2/](m2/).
+> Personal project on synthetic data. Every number below was produced by a command whose raw output is saved under [docs/evidence/etl_dq/](../evidence/etl_dq/).
 
 ## Flow
 
@@ -16,9 +16,9 @@ flowchart LR
     WRAP -.on failure writes FAILED row.-> LOG[("etl.run_log")]
 ```
 
-Order in [run_etl.sh](../scripts/run_etl.sh): `load_branches → load_products → load_members → load_loans → load_repayments → load_savings → load_snapshot → dq.run_checks → refresh_marts`. Dimensions load before facts so fact key lookups find their dimension rows.
+Order in [run_etl.sh](../../backend/etl/run_etl.sh): `load_branches → load_products → load_members → load_loans → load_repayments → load_savings → load_snapshot → dq.run_checks → refresh_marts`. Dimensions load before facts so fact key lookups find their dimension rows.
 
-## Anatomy of one load procedure ([05_etl_procedures.sql](../sql/05_etl_procedures.sql))
+## Anatomy of one load procedure ([05_etl_procedures.sql](../../database/etl/05_etl_procedures.sql))
 
 1. **Read watermark**: `etl.watermark.last_value` is the highest `src.updated_at` already loaded.
 2. **Stage**: `TRUNCATE staging.x`, then copy `src` rows with `updated_at > watermark − 10 minutes`. The 10-minute overlap catches rows whose transaction committed late with an older timestamp; step 3 makes re-reading them harmless.
@@ -53,7 +53,7 @@ When a procedure fails, PostgreSQL rolls back its whole transaction, **including
 | Snapshot recomputed per day with upsert + stale delete | same day gives same rows |
 | `flock` in the wrapper | two runs can never interleave |
 
-## Data quality ([06_dq_checks.sql](../sql/06_dq_checks.sql))
+## Data quality ([06_dq_checks.sql](../../database/etl/06_dq_checks.sql))
 
 | # | Check | Severity | Why this severity |
 |---|---|---|---|
@@ -76,14 +76,14 @@ When a procedure fails, PostgreSQL rolls back its whole transaction, **including
 **Gate:** `etl.refresh_marts(batch)` refreshes marts only if the batch has DQ results and **no CRITICAL check failed** (fail-safe: no results means skip). Otherwise it logs `SKIPPED` and raises `ALERT`, and the wrapper exits with code 2. The planted defects are WARNINGs on purpose. If they were CRITICAL, marts could never refresh until the LMS fixed its data.
 
 ## Scheduling
-The `etl-cron` service ([docker/etl-cron](../docker/etl-cron/)) is the postgres:16 image plus cron. It runs `run_etl.sh` at 20:30 UTC (02:30 Asia/Dhaka) and appends to `logs/etl.log`. Cron starts jobs with an empty environment, so the entrypoint writes the connection variables to `/etc/microdw.env` and the job sources them.
+The `etl-cron` service ([docker/etl-cron](../../docker/etl-cron/)) is the postgres:16 image plus cron. It runs `run_etl.sh` at 20:30 UTC (02:30 Asia/Dhaka) and appends to `logs/etl.log`. Cron starts jobs with an empty environment, so the entrypoint writes the connection variables to `/etc/microdw.env` and the job sources them.
 
 ## Tests
 | Test | Proves |
 |---|---|
-| [test_idempotency.sh](../tests/test_idempotency.sh) | src changes (new + updated rows) load once; a second run leaves an identical core fingerprint and changes 0 rows |
-| [test_kill_midway.sh](../tests/test_kill_midway.sh) | a load killed after writing rows but before commit leaves `fact_repayment` and the watermark unchanged; the wrapper logs FAILED; a rerun recovers |
-| [test_dq_gate.sh](../tests/test_dq_gate.sh) | a CRITICAL failure (late loan feed, so counts disagree) blocks the mart refresh; runs inside a rolled-back transaction |
+| [test_idempotency.sh](../../tests/test_idempotency.sh) | src changes (new + updated rows) load once; a second run leaves an identical core fingerprint and changes 0 rows |
+| [test_kill_midway.sh](../../tests/test_kill_midway.sh) | a load killed after writing rows but before commit leaves `fact_repayment` and the watermark unchanged; the wrapper logs FAILED; a rerun recovers |
+| [test_dq_gate.sh](../../tests/test_dq_gate.sh) | a CRITICAL failure (late loan feed, so counts disagree) blocks the mart refresh; runs inside a rolled-back transaction |
 
 The kill test uses a fault-injection parameter, `etl.load_repayments(batch, p_test_sleep_s)`. It pauses after the upsert and before commit, which gives a deterministic window to kill the session. It defaults to 0 and only the test sets it.
 
@@ -94,7 +94,7 @@ The kill test uses a fault-injection parameter, `etl.load_repayments(batch, p_te
 
 ## Measured `dq.check_result` output
 
-Raw output saved in [docs/m2/dq_check_result_latest.txt](m2/dq_check_result_latest.txt) (latest batch after simulated changes and kill-recovery):
+Raw output saved in [docs/evidence/etl_dq/dq_check_result_latest.txt](../evidence/etl_dq/dq_check_result_latest.txt) (latest batch after simulated changes and kill-recovery):
 
 ```text
  check_no |                check_name                | severity | status | failing_count |                             details                              
@@ -118,9 +118,9 @@ Raw output saved in [docs/m2/dq_check_result_latest.txt](m2/dq_check_result_late
 ```
 
 ## Saved M2 verification logs
-- Baseline ETL run via `etl-cron`: [docs/m2/initial_etl_run.txt](m2/initial_etl_run.txt)
-- Baseline DQ check results: [docs/m2/dq_check_result.txt](m2/dq_check_result.txt)
-- Full `etl.run_log` table: [docs/m2/etl_run_log.txt](m2/etl_run_log.txt)
-- Idempotency & SCD2 proof (`RESULT: PASS`, 0 rows inserted/updated on rerun): [docs/m2/test_idempotency.txt](m2/test_idempotency.txt)
-- Mid-job kill & recovery proof (`RESULT: PASS`, rollback verified, `FAILED` row logged out-of-band, 300 rows recovered): [docs/m2/test_kill_midway.txt](m2/test_kill_midway.txt)
-- Critical DQ gate proof (`RESULT: PASS`, mart refresh `SKIPPED` on 3 critical failures): [docs/m2/test_dq_gate.txt](m2/test_dq_gate.txt)
+- Baseline ETL run via `etl-cron`: [docs/evidence/etl_dq/initial_etl_run.txt](../evidence/etl_dq/initial_etl_run.txt)
+- Baseline DQ check results: [docs/evidence/etl_dq/dq_check_result.txt](../evidence/etl_dq/dq_check_result.txt)
+- Full `etl.run_log` table: [docs/evidence/etl_dq/etl_run_log.txt](../evidence/etl_dq/etl_run_log.txt)
+- Idempotency & SCD2 proof (`RESULT: PASS`, 0 rows inserted/updated on rerun): [docs/evidence/etl_dq/test_idempotency.txt](../evidence/etl_dq/test_idempotency.txt)
+- Mid-job kill & recovery proof (`RESULT: PASS`, rollback verified, `FAILED` row logged out-of-band, 300 rows recovered): [docs/evidence/etl_dq/test_kill_midway.txt](../evidence/etl_dq/test_kill_midway.txt)
+- Critical DQ gate proof (`RESULT: PASS`, mart refresh `SKIPPED` on 3 critical failures): [docs/evidence/etl_dq/test_dq_gate.txt](../evidence/etl_dq/test_dq_gate.txt)

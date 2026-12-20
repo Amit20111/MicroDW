@@ -9,9 +9,9 @@
 Every table row count, ETL duration, `EXPLAIN (ANALYZE, BUFFERS)` timing, buffer count, restore time (**61.74 s**), PITR time (**45.56 s**), backup byte size, and security test result (**19 / 19**) was produced directly by commands whose raw outputs are saved under [`docs/`](.).
 
 Three derived/approximate figures were identified during review:
-1. **`docs/performance_results.md` & `README.md`:** `~80%` (`dpd_bucket = 'current'`) and `~0.7%` (`dpd_bucket = '61-90'`) are rounded percentages derived from the single-day counts in [m1_planted_errors.txt](m1_planted_errors.txt) (`13,660 / 17,006 = 80.3%`, `111 / 17,006 = 0.65%`) rather than a saved multi-day query across all 92 snapshot days.
+1. **`docs/performance_results.md` & `README.md`:** `~80%` (`dpd_bucket = 'current'`) and `~0.7%` (`dpd_bucket = '61-90'`) are rounded percentages derived from the single-day counts in [m1_planted_errors.txt](../evidence/foundation/m1_planted_errors.txt) (`13,660 / 17,006 = 80.3%`, `111 / 17,006 = 0.65%`) rather than a saved multi-day query across all 92 snapshot days.
 2. **`docs/metric_definitions.md`:** `net effect < 0.01% of portfolio` for the 50 planted negative-balance loans was an order-of-magnitude estimate, not a saved command output.
-3. **`README.md`:** `157 MB` and `389 MB` are decimal MB conversions of the measured byte counts (`157,331,531` bytes = `150.0 MiB`; `389,644,538` bytes = `371.6 MiB`, displayed as `372M` by `ls -lh` in [base_backup.txt](m4/base_backup.txt)).
+3. **`README.md`:** `157 MB` and `389 MB` are decimal MB conversions of the measured byte counts (`157,331,531` bytes = `150.0 MiB`; `389,644,538` bytes = `371.6 MiB`, displayed as `372M` by `ls -lh` in [base_backup.txt](../evidence/ops/base_backup.txt)).
 
 ---
 
@@ -35,7 +35,7 @@ Three derived/approximate figures were identified during review:
 2. **`scripts/restore_drill.sh` — FIXED:**
    * *Finding:* Ran `DROP DATABASE IF EXISTS ${DRILL_DB} WITH (FORCE)` without guarding against `DRILL_DB=microdw`.
    * *Resolution:* Added an explicit guard refusing to run if `DRILL_DB` equals `SRC_DB` or `postgres`.
-3. **`sql/05_etl_procedures.sql`:** Confirmed atomic—each procedure runs in a single PostgreSQL transaction (proven by [test_kill_midway.txt](m2/test_kill_midway.txt)).
+3. **`sql/05_etl_procedures.sql`:** Confirmed atomic—each procedure runs in a single PostgreSQL transaction (proven by [test_kill_midway.txt](../evidence/etl_dq/test_kill_midway.txt)).
 
 ---
 

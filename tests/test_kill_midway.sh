@@ -41,7 +41,7 @@ echo "src.repayment watermark: $before_wm"
 
 echo "== 3. Start ETL with a 30 s pause inside load_repayments (before commit) =="
 BATCH="kill_$TS"
-BATCH_ID="$BATCH" REPAY_TEST_SLEEP=30 bash scripts/run_etl.sh > /tmp/kill_etl.out 2>&1 &
+BATCH_ID="$BATCH" REPAY_TEST_SLEEP=30 bash backend/etl/run_etl.sh > /tmp/kill_etl.out 2>&1 &
 etl_pid=$!
 
 # Wait until the repayment load is sleeping inside its transaction
@@ -82,7 +82,7 @@ ok=1
 grep -q '^ALERT:' /tmp/kill_etl.out || { echo "CHECK FAIL: no ALERT line"; ok=0; }
 
 echo "== 6. Recovery: normal rerun picks the 300 payments up exactly once =="
-BATCH_ID="recover_$TS" bash scripts/run_etl.sh > /tmp/recover.out 2>&1; echo "rerun exit code: $?"
+BATCH_ID="recover_$TS" bash backend/etl/run_etl.sh > /tmp/recover.out 2>&1; echo "rerun exit code: $?"
 "${PSQL[@]}" -c "SELECT proc_name, status, rows_read, rows_inserted, rows_updated FROM etl.run_log
                  WHERE batch_id = 'recover_$TS' AND proc_name = 'etl.load_repayments'"
 recovered="$("${PSQL[@]}" -At -c "SELECT rows_updated FROM etl.run_log WHERE batch_id='recover_$TS'
