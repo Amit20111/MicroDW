@@ -4,6 +4,7 @@
 
 **An end-to-end PostgreSQL 16 data warehouse, incremental ETL & data quality platform, BI reporting suite, and production-style database operations stack built for microfinance portfolio management.**
 
+[![MicroDW CI](https://github.com/Amit20111/MicroDW/actions/workflows/ci.yml/badge.svg)](https://github.com/Amit20111/MicroDW/actions/workflows/ci.yml)
 [![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/docs/16/)
 [![SQL & PL/pgSQL](https://img.shields.io/badge/SQL_%26_PL%2FpgSQL-ETL_%26_DQ-336791?style=for-the-badge&logo=postgresql&logoColor=white)](database/etl/05_etl_procedures.sql)
 [![Microsoft Power BI](https://img.shields.io/badge/Microsoft_Power_BI-PBIP_%2B_DAX-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](docs/guides/powerbi/README.md)
@@ -130,6 +131,18 @@ The Power BI Desktop project ([`powerbi/MicroDW_MIS.pbip`](powerbi/MicroDW_MIS.p
 * **Declarative Partitioning ([`03_facts.sql`](database/ddl/03_facts.sql)):** `core.fact_repayment` (**3,119,656** rows) is range-partitioned monthly on `due_date` across 73 partitions (with `due_date` in the composite PK and `ON CONFLICT` target). `core.fact_loan_snapshot` (**1,460,546** rows) is partitioned monthly on `snapshot_date` over a rolling 90-day window.
 * **Deterministic Synthetic Data ([`10_generate_src.sql`](database/seed/10_generate_src.sql)):** Pure-SQL `generate_series` + deterministic hashing (`hashint8extended`) producing realistic weekly schedules, seasonal disbursement peaks, **9.82%** late payers, a **90+ DPD** long tail (`1,501` loans), and intentionally planted operational anomalies (**200** duplicate NIDs, **500** null phones, **50** negative loan balances, **4** zero-loan branches) to test downstream quality checks.
 
+<p align="center">
+  <a href="docs/architecture/star_schema.drawio.svg">
+    <img src="docs/architecture/star_schema.drawio.svg" alt="MicroDW Kimball Star Schema ERD" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAmit20111%2FMicroDW%2Fmain%2Fdocs%2Farchitecture%2Fstar_schema.drawio">
+    <img src="https://img.shields.io/badge/Open_Star_Schema_in-draw.io-F08705?style=for-the-badge&logo=diagramsdotnet&logoColor=white" alt="Open Star Schema in draw.io" />
+  </a>
+</p>
+
 ### 2. Incremental ETL & Automated Data Quality Gate
 * **Atomic, Idempotent Loads ([`05_etl_procedures.sql`](database/etl/05_etl_procedures.sql), [`etl_design.md`](docs/design/etl_design.md)):** Each procedure reads a watermark (`etl.watermark`) with a 10-minute late-commit overlap, stages into `UNLOGGED` tables, upserts with `IS DISTINCT FROM` guards so unchanged rows are untouched, advances the watermark, and logs row counts & duration to `etl.run_log` in one transaction.
 * **Out-of-Band Failure Auditing ([`run_etl.sh`](backend/etl/run_etl.sh)):** Because a rolled-back PostgreSQL transaction also rolls back its own log row, the shell wrapper catches any non-zero exit, records `FAILED` in `etl.run_log` over a separate connection, emits an `ALERT:`, and halts the batch safely.
@@ -165,10 +178,29 @@ All measurements captured via `EXPLAIN (ANALYZE, BUFFERS)` on PostgreSQL 16 (ful
   * Timed restore drill ([`restore_drill.sh`](backend/backup/restore_drill.sh), [`restore_drill.txt`](docs/evidence/ops/restore_drill.txt)): Restored into an isolated database in **61.74 s** with **0** row-count differences across all 19 `src`/`core`/`mart` tables.
   * Physical base backup + PITR ([`base_backup.sh`](backend/backup/base_backup.sh), [`pitr_drill.sh`](backend/backup/pitr_drill.sh), [`pitr_drill.txt`](docs/evidence/ops/pitr_drill.txt)): **389 MB** base backup (**64 s**) + continuous WAL archiving; recovered **100 / 100** deleted rows to 1 minute prior inside an isolated PostgreSQL 16 recovery container in **45.56 s**.
 * **Live Observability ([`monitoring_verification.txt`](docs/evidence/ops/monitoring_verification.txt)):** `pg_stat_statements`, `postgres_exporter`, `node_exporter`, **Prometheus** (`:9090`) with 4 alert rules (`MicroDWDiskUsageHigh > 80%`, `MicroDWBackupStale > 26h`, `MicroDWArchiveCommandFailing`, `MicroDWETLStale`), and **Grafana** (`:3001`) with an auto-provisioned 6-panel operations dashboard.
+
+<p align="center">
+  <a href="monitoring/grafana/ops_dashboard.png">
+    <img src="monitoring/grafana/ops_dashboard.png" alt="MicroDW Live Grafana 6-Panel Operations Dashboard" width="100%" />
+  </a>
+</p>
+
 * **Live-Tested Incident Runbooks:**
   1. [`01_disk_full_wal.md`](docs/runbooks/01_disk_full_wal.md) — Failing `archive_command` & WAL backlog recovery without manual WAL deletion ([drill log](docs/evidence/ops/runbook01_drill.txt)).
   2. [`02_db_wont_start.md`](docs/runbooks/02_db_wont_start.md) — Startup failure triage via `docker logs`, config recovery, and zero-data-loss verification ([drill log](docs/evidence/ops/runbook02_drill.txt)).
   3. [`03_runaway_query.md`](docs/runbooks/03_runaway_query.md) — Active session diagnosis (`pg_stat_activity`) and graceful query cancellation via `pg_cancel_backend()` ([drill log](docs/evidence/ops/runbook03_drill.txt)).
+
+---
+
+## Benchmark & Verify Efficiency Yourself
+
+With the Docker stack running, run the **one-command efficiency & security suite** ([`tests/benchmark_efficiency.sh`](tests/benchmark_efficiency.sh)) to verify live `EXPLAIN (ANALYZE, BUFFERS)` query speedups, buffer reductions, cost-based index selectivity, and all `19 / 19` RBAC/RLS checks directly against PostgreSQL 16:
+
+```powershell
+docker compose exec db bash /microdw/tests/benchmark_efficiency.sh
+```
+
+Every push to `main` also runs an automated **GitHub Actions CI pipeline** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) that provisions PostgreSQL 16, builds the warehouse, verifies the DQ circuit breaker, proves ETL idempotency & SCD2 history, runs all `19 / 19` security checks, and validates Power BI JSON, Draw.io XML, Python scripts, and documentation links.
 
 ---
 
@@ -216,6 +248,7 @@ python -m venv .venv
 
 ```text
 MicroDW/
+├── .github/workflows/ci.yml        # GitHub Actions CI (PG 16 build, DQ gate, idempotency, 19/19 security, link audit)
 ├── docker-compose.yml              # 6-service stack (PostgreSQL 16, etl-cron, exporters, Prometheus, Grafana)
 ├── database/                       # Database configuration, SQL DDL, ETL, Marts, Security & Tuning
 │   ├── config/                     # postgresql.conf + conf.d/microdw.conf (tuning, WAL, pg_stat_statements, audit)
@@ -233,16 +266,17 @@ MicroDW/
 │   └── etl-cron/                   # Nightly cron scheduler image, crontab & entrypoint
 ├── monitoring/                     # Observability stack (Prometheus, Grafana, Exporters)
 │   ├── prometheus/                 # prometheus.yml, alerts.yml (4 alert rules)
-│   ├── grafana/                    # Provisioned Prometheus datasource & 6-panel ops dashboard JSON
+│   ├── grafana/                    # Provisioned datasource, 6-panel ops dashboard JSON & live screenshot
 │   └── exporters/                  # Custom postgres_exporter SLA queries (queries.yaml)
 ├── powerbi/                        # Microsoft Power BI Desktop Project (.pbip)
 │   ├── MicroDW_MIS.pbip            # Entry point (opens in Power BI Desktop)
 │   ├── MicroDW_MIS.SemanticModel/  # 7-table star model, 29 DAX measures, Region hierarchy & RLS roles
 │   ├── MicroDW_MIS.Report/         # 4 executive MIS pages + custom MicroDW_Executive_Theme.json
 │   └── screenshots/                # Exported Power BI page screenshots
-├── tests/                          # Automated idempotency, crash-recovery, DQ gate, security & ops drills
+├── tests/                          # Automated benchmark, idempotency, crash-recovery, DQ gate, security & ops drills
 └── docs/
-    ├── architecture/               # Animated Draw.io diagram (.drawio, .drawio.svg) + interactive.html explorer
+    ├── index.html                  # GitHub Pages landing redirect -> Interactive Architecture Explorer
+    ├── architecture/               # Animated Draw.io architecture & Star Schema ERD + interactive.html explorer
     ├── design/                     # Problem statement, data dictionary, KPIs, tuning, security & design notes
     ├── guides/powerbi/             # Power BI setup guide & complete DAX measure library
     ├── runbooks/                   # 3 live-tested operational incident runbooks

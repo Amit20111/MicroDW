@@ -1,0 +1,372 @@
+<svg content="&lt;mxfile host=&quot;app.diagrams.net&quot; modified=&quot;2026-12-22T06:10:00.000Z&quot; agent=&quot;MicroDW&quot; version=&quot;24.7.17&quot; type=&quot;device&quot;&gt;
+  &lt;diagram id=&quot;microdw-star-schema&quot; name=&quot;MicroDW Star Schema ERD&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1440&quot; dy=&quot;820&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;1440&quot; pageHeight=&quot;820&quot; background=&quot;#FFFFFF&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot; /&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;
+
+        &lt;!-- Title --&gt;
+        &lt;mxCell id=&quot;title&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;&amp;quot;&amp;gt;&amp;lt;b style=&amp;quot;font-size:20px;color:#0F172A;&amp;quot;&amp;gt;MicroDW Dimensional Model — Kimball Star Schema&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:11.5px;color:#475569;&amp;quot;&amp;gt;5 Conformed Dimensions (SCD Type 2 &amp;amp;amp; Type 1 · −1 Unknown Sentinels) · 4 Fact Tables (2 Monthly Range-Partitioned) · Native Region RLS &amp;amp;amp; PII Masking&amp;lt;/font&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;32&quot; y=&quot;16&quot; width=&quot;1060&quot; height=&quot;46&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Left Dimensions --&gt;
+        &lt;mxCell id=&quot;dim_date&quot; value=&quot;core.dim_date  (Conformed Time)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.4;swimlaneFillColor=#FFFFFF;fontColor=#0F172A;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;32&quot; y=&quot;92&quot; width=&quot;322&quot; height=&quot;190&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dim_date_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.3px;line-height:1.65;color:#334155;&amp;quot;&amp;gt;&amp;lt;b style=&amp;quot;color:#0F172A;&amp;quot;&amp;gt;PK  date_key&amp;lt;/b&amp;gt; (INT yyyymmdd)&amp;lt;br/&amp;gt;UQ  full_date (2022-01-01 .. 2027-12-31)&amp;lt;br/&amp;gt;year · quarter · month · month_name · year_month&amp;lt;br/&amp;gt;iso_week · day_of_week · is_weekend (Fri = BD)&amp;lt;br/&amp;gt;fiscal_year (Jul–Jun, e.g. FY2026-27)&amp;lt;br/&amp;gt;&amp;lt;i style=&amp;quot;color:#64748B;&amp;quot;&amp;gt;2,191 rows · IMMUTABLE core.date_key(d)&amp;lt;/i&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;dim_date&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;34&quot; width=&quot;302&quot; height=&quot;148&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;mxCell id=&quot;dim_branch&quot; value=&quot;core.dim_branch  (SCD Type 2 · RLS)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#5B21B6;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;32&quot; y=&quot;308&quot; width=&quot;322&quot; height=&quot;222&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dim_branch_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.3px;line-height:1.65;color:#334155;&amp;quot;&amp;gt;&amp;lt;b style=&amp;quot;color:#5B21B6;&amp;quot;&amp;gt;PK  branch_key&amp;lt;/b&amp;gt; (Surrogate · −1 Unknown)&amp;lt;br/&amp;gt;NK  branch_id · branch_code&amp;lt;br/&amp;gt;branch_name → area_name → region_name&amp;lt;br/&amp;gt;opened_date · row_hash (MD5 change detect)&amp;lt;br/&amp;gt;valid_from · valid_to · is_current [SCD2]&amp;lt;br/&amp;gt;&amp;lt;i style=&amp;quot;color:#64748B;&amp;quot;&amp;gt;402 rows (6 regions · 48 areas · Region RLS)&amp;lt;/i&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;dim_branch&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;34&quot; width=&quot;302&quot; height=&quot;178&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;mxCell id=&quot;dim_product&quot; value=&quot;core.dim_product  (SCD Type 1)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=1.4;swimlaneFillColor=#FFFFFF;fontColor=#115E59;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;32&quot; y=&quot;556&quot; width=&quot;322&quot; height=&quot;184&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dim_product_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.3px;line-height:1.7;color:#334155;&amp;quot;&amp;gt;&amp;lt;b style=&amp;quot;color:#0F766E;&amp;quot;&amp;gt;PK  product_key&amp;lt;/b&amp;gt; (Surrogate · −1 Unknown)&amp;lt;br/&amp;gt;UQ  product_id · product_code&amp;lt;br/&amp;gt;product_name&amp;lt;br/&amp;gt;interest_rate_flat (NUMERIC 5,4)&amp;lt;br/&amp;gt;&amp;lt;i style=&amp;quot;color:#64748B;&amp;quot;&amp;gt;6 rows (5 MFI products + −1 sentinel)&amp;lt;/i&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;dim_product&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;34&quot; width=&quot;302&quot; height=&quot;140&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Center Fact Tables (2x2) --&gt;
+        &lt;mxCell id=&quot;fact_repayment&quot; value=&quot;core.fact_repayment  (Partitioned Monthly)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;fontColor=#1E3A8A;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;424&quot; y=&quot;92&quot; width=&quot;284&quot; height=&quot;302&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;fact_repayment_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.2px;line-height:1.62;color:#334155;&amp;quot;&amp;gt;&amp;lt;i style=&amp;quot;color:#1D4ED8;&amp;quot;&amp;gt;Grain: 1 row / loan / weekly instalment&amp;lt;/i&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;PK,FK&amp;lt;/b&amp;gt; loan_key · &amp;lt;b&amp;gt;PK&amp;lt;/b&amp;gt; instalment_no&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;PK&amp;lt;/b&amp;gt; due_date (RANGE partition key)&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;FK&amp;lt;/b&amp;gt; due_date_key · paid_date_key (NULL ok)&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;FK&amp;lt;/b&amp;gt; branch_key · member_key · product_key&amp;lt;br/&amp;gt;due_amount · paid_amount · days_late&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;color:#1E40AF;&amp;quot;&amp;gt;3,119,668 rows · 73 partitions · 0 default&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;fact_repayment&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;34&quot; width=&quot;264&quot; height=&quot;258&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;mxCell id=&quot;fact_snapshot&quot; value=&quot;core.fact_loan_snapshot  (Semi-Additive)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;fontColor=#991B1B;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;732&quot; y=&quot;92&quot; width=&quot;284&quot; height=&quot;302&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;fact_snapshot_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.2px;line-height:1.62;color:#334155;&amp;quot;&amp;gt;&amp;lt;i style=&amp;quot;color:#B91C1C;&amp;quot;&amp;gt;Grain: 1 row / active loan / calendar day&amp;lt;/i&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;PK&amp;lt;/b&amp;gt; snapshot_date (RANGE partition key)&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;PK,FK&amp;lt;/b&amp;gt; loan_key · &amp;lt;b&amp;gt;FK&amp;lt;/b&amp;gt; snapshot_date_key&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;FK&amp;lt;/b&amp;gt; branch_key · member_key · product_key&amp;lt;br/&amp;gt;principal_outstanding (PAR basis)&amp;lt;br/&amp;gt;total_outstanding · overdue_amount&amp;lt;br/&amp;gt;days_past_due · dpd_bucket (current..90+)&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;color:#991B1B;&amp;quot;&amp;gt;1,460,546 rows · Rolling 90d window&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;fact_snapshot&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;34&quot; width=&quot;264&quot; height=&quot;258&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;mxCell id=&quot;fact_disb&quot; value=&quot;core.fact_disbursement  (Transaction)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#065F46;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;424&quot; y=&quot;424&quot; width=&quot;284&quot; height=&quot;316&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;fact_disb_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.2px;line-height:1.65;color:#334155;&amp;quot;&amp;gt;&amp;lt;i style=&amp;quot;color:#047857;&amp;quot;&amp;gt;Grain: 1 row / loan disbursement&amp;lt;/i&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;PK,FK&amp;lt;/b&amp;gt; loan_key&amp;lt;br/&amp;gt;disbursement_date · &amp;lt;b&amp;gt;FK&amp;lt;/b&amp;gt; disbursement_date_key&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;FK&amp;lt;/b&amp;gt; branch_key · member_key · product_key&amp;lt;br/&amp;gt;principal_amount · interest_amount&amp;lt;br/&amp;gt;total_repayable · term_weeks&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;color:#065F46;&amp;quot;&amp;gt;240,001 rows · Additive measures&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;fact_disb&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;34&quot; width=&quot;264&quot; height=&quot;270&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;mxCell id=&quot;fact_sav&quot; value=&quot;core.fact_savings  (Transaction)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#92400E;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;732&quot; y=&quot;424&quot; width=&quot;284&quot; height=&quot;316&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;fact_sav_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.2px;line-height:1.65;color:#334155;&amp;quot;&amp;gt;&amp;lt;i style=&amp;quot;color:#B45309;&amp;quot;&amp;gt;Grain: 1 row / savings txn / member&amp;lt;/i&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;PK&amp;lt;/b&amp;gt; txn_id (Degenerate dimension)&amp;lt;br/&amp;gt;txn_date · &amp;lt;b&amp;gt;FK&amp;lt;/b&amp;gt; txn_date_key&amp;lt;br/&amp;gt;&amp;lt;b&amp;gt;FK&amp;lt;/b&amp;gt; member_key · &amp;lt;b&amp;gt;FK&amp;lt;/b&amp;gt; branch_key&amp;lt;br/&amp;gt;txn_type (DEPOSIT / WITHDRAWAL)&amp;lt;br/&amp;gt;amount · signed_amount (+dep / −wdr)&amp;lt;br/&amp;gt;&amp;lt;b style=&amp;quot;color:#92400E;&amp;quot;&amp;gt;900,078 rows · Additive net flow&amp;lt;/b&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;fact_sav&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;34&quot; width=&quot;264&quot; height=&quot;270&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Right Dimensions --&gt;
+        &lt;mxCell id=&quot;dim_loan&quot; value=&quot;core.dim_loan  (SCD Type 1)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.4;swimlaneFillColor=#FFFFFF;fontColor=#0F172A;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1086&quot; y=&quot;92&quot; width=&quot;322&quot; height=&quot;258&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dim_loan_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.3px;line-height:1.65;color:#334155;&amp;quot;&amp;gt;&amp;lt;b style=&amp;quot;color:#0F172A;&amp;quot;&amp;gt;PK  loan_key&amp;lt;/b&amp;gt; (Surrogate · −1 Unknown)&amp;lt;br/&amp;gt;UQ  loan_id · loan_code&amp;lt;br/&amp;gt;loan_cycle · purpose · term_weeks&amp;lt;br/&amp;gt;disbursement_date · first_due_date · maturity_date&amp;lt;br/&amp;gt;status · closed_date · write_off_date&amp;lt;br/&amp;gt;&amp;lt;i style=&amp;quot;color:#64748B;&amp;quot;&amp;gt;240,002 rows · Contract attributes only&amp;lt;/i&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;dim_loan&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;34&quot; width=&quot;302&quot; height=&quot;214&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;mxCell id=&quot;dim_member&quot; value=&quot;core.dim_member  (SCD Type 2 · PII)&quot; style=&quot;swimlane;whiteSpace=wrap;html=1;startSize=28;rounded=1;arcSize=6;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#5B21B6;fontStyle=1;fontSize=11.5;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1086&quot; y=&quot;376&quot; width=&quot;322&quot; height=&quot;252&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dim_member_b&quot; value=&quot;&amp;lt;div style=&amp;quot;text-align:left;font-size:10.3px;line-height:1.62;color:#334155;&amp;quot;&amp;gt;&amp;lt;b style=&amp;quot;color:#5B21B6;&amp;quot;&amp;gt;PK  member_key&amp;lt;/b&amp;gt; (Surrogate · −1 Unknown)&amp;lt;br/&amp;gt;NK  member_id · member_code&amp;lt;br/&amp;gt;full_name · national_id · phone (Restricted PII)&amp;lt;br/&amp;gt;gender · date_of_birth · branch_id&amp;lt;br/&amp;gt;join_date · status · dropout_date&amp;lt;br/&amp;gt;row_hash · valid_from · valid_to · is_current [SCD2]&amp;lt;br/&amp;gt;&amp;lt;i style=&amp;quot;color:#64748B;&amp;quot;&amp;gt;180,006 rows · Raw SELECT denied to BI&amp;lt;/i&amp;gt;&amp;lt;/div&amp;gt;&quot; style=&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;&quot; vertex=&quot;1&quot; parent=&quot;dim_member&quot;&gt;
+          &lt;mxGeometry x=&quot;10&quot; y=&quot;34&quot; width=&quot;302&quot; height=&quot;210&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;mxCell id=&quot;v_member_masked&quot; value=&quot;&amp;lt;b style=&amp;quot;color:#991B1B;&amp;quot;&amp;gt;core.v_dim_member_masked (PII View)&amp;lt;/b&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;font style=&amp;quot;font-size:10px;color:#7F1D1D;&amp;quot;&amp;gt;SYN******9770 · ***-****-6810 · Granted to BI &amp;amp;amp; Analysts&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=10;dashed=1;dashPattern=4 3;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.3;fontSize=11;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1086&quot; y=&quot;654&quot; width=&quot;322&quot; height=&quot;86&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Clean Relationships --&gt;
+        &lt;mxCell id=&quot;r1&quot; value=&quot;1:N&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.3;fontSize=9;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;dim_date&quot; target=&quot;fact_repayment&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;r2&quot; value=&quot;1:N&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7C3AED;strokeWidth=1.3;fontSize=9;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;dim_branch&quot; target=&quot;fact_repayment&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;r3&quot; value=&quot;1:N&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7C3AED;strokeWidth=1.3;fontSize=9;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;dim_branch&quot; target=&quot;fact_disb&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;r4&quot; value=&quot;1:N&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0D9488;strokeWidth=1.3;fontSize=9;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;dim_product&quot; target=&quot;fact_disb&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;r5&quot; value=&quot;1:N&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.3;fontSize=9;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;dim_loan&quot; target=&quot;fact_snapshot&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;r6&quot; value=&quot;1:N&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7C3AED;strokeWidth=1.3;fontSize=9;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;dim_member&quot; target=&quot;fact_sav&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+        &lt;mxCell id=&quot;r7&quot; value=&quot;Masks PII&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#DC2626;strokeWidth=1.3;dashed=1;fontSize=9;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;dim_member&quot; target=&quot;v_member_masked&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;/mxfile&gt;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" width="1440" height="820" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="820" fill="#FFFFFF"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="32" y="37" font-size="20" font-weight="700" fill="#0F172A" letter-spacing="-0.3">MicroDW Dimensional Model — Kimball Star Schema</text>
+  <text x="32" y="56" font-size="11.5" fill="#475569">5 Conformed Dimensions (SCD Type 2 &amp; Type 1 · −1 Unknown Sentinels)  ·  4 Fact Tables (2 Monthly Range-Partitioned)  ·  Native Region RLS &amp; PII Masking</text>
+  <g font-size="10.2" font-weight="600">
+    <rect x="1152" y="22" width="122" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1213" y="39" text-anchor="middle" fill="#334155">5 Dimensions</text>
+    <rect x="1284" y="22" width="124" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1346" y="39" text-anchor="middle" fill="#334155">4 Fact Tables</text>
+  </g>
+  <line x1="32" y1="70" x2="1408" y2="70" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Column Zone Headers (subtle academic labels) -->
+  <text x="32" y="88" font-size="10.8" font-weight="700" fill="#64748B">CONFORMED DIMENSIONS (LEFT)</text>
+  <text x="424" y="88" font-size="10.8" font-weight="700" fill="#1E3A8A">FACT TABLES — EXPLICIT GRAIN &amp; SURROGATE FKs (CENTER)</text>
+  <text x="1086" y="88" font-size="10.8" font-weight="700" fill="#64748B">CONFORMED DIMENSIONS &amp; PII VIEW (RIGHT)</text>
+
+  <!-- ==================== LEFT DIMENSIONS ==================== -->
+  <!-- dim_date -->
+  <rect x="32" y="98" width="320" height="190" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+  <path d="M 32 103 Q 32 98 37 98 L 347 98 Q 352 98 352 103 L 352 126 L 32 126 Z" fill="#F1F5F9"/>
+  <line x1="32" y1="126" x2="352" y2="126" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="44" y="116" font-size="11.5" font-weight="700" fill="#0F172A">core.dim_date</text>
+  <text x="340" y="116" text-anchor="end" font-size="9.5" font-weight="600" fill="#475569">Conformed Time</text>
+  <g font-size="10.2" fill="#334155">
+    <text x="44" y="148"><tspan font-weight="700" fill="#0F172A">PK</tspan>  <tspan font-family="'Consolas',monospace">date_key</tspan> (INT yyyymmdd)</text>
+    <text x="44" y="168"><tspan font-weight="700" fill="#475569">UQ</tspan>  <tspan font-family="'Consolas',monospace">full_date</tspan> (2022–2027)</text>
+    <text x="44" y="188"><tspan font-family="'Consolas',monospace">year · quarter · month · year_month</tspan></text>
+    <text x="44" y="208"><tspan font-family="'Consolas',monospace">iso_week · is_weekend</tspan> (Fri = BD)</text>
+    <text x="44" y="228"><tspan font-family="'Consolas',monospace">fiscal_year</tspan> (Jul–Jun, FY2026-27)</text>
+  </g>
+  <line x1="44" y1="246" x2="340" y2="246" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="44" y="268" font-size="9.8" font-weight="600" fill="#475569">2,191 rows  ·  IMMUTABLE core.date_key(d)</text>
+
+  <!-- dim_branch -->
+  <rect x="32" y="312" width="320" height="222" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+  <path d="M 32 317 Q 32 312 37 312 L 347 312 Q 352 312 352 317 L 352 340 L 32 340 Z" fill="#F5F3FF"/>
+  <line x1="32" y1="340" x2="352" y2="340" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="44" y="330" font-size="11.5" font-weight="700" fill="#5B21B6">core.dim_branch</text>
+  <text x="340" y="330" text-anchor="end" font-size="9.5" font-weight="700" fill="#7C3AED">SCD Type 2 · RLS</text>
+  <g font-size="10.2" fill="#334155">
+    <text x="44" y="362"><tspan font-weight="700" fill="#5B21B6">PK</tspan>  <tspan font-family="'Consolas',monospace">branch_key</tspan> (Surrogate · −1 Unk)</text>
+    <text x="44" y="382"><tspan font-weight="700" fill="#475569">NK</tspan>  <tspan font-family="'Consolas',monospace">branch_id · branch_code</tspan></text>
+    <text x="44" y="402"><tspan font-family="'Consolas',monospace">branch_name → area_name → region_name</tspan></text>
+    <text x="44" y="422"><tspan font-family="'Consolas',monospace">opened_date · row_hash</tspan> (MD5)</text>
+    <text x="44" y="442"><tspan font-family="'Consolas',monospace">valid_from · valid_to · is_current</tspan></text>
+    <text x="44" y="462" font-size="9.6" fill="#64748B">Unique partial index: (branch_id) WHERE is_current</text>
+  </g>
+  <line x1="44" y1="482" x2="340" y2="482" stroke="#EDE9FE" stroke-width="1"/>
+  <text x="44" y="504" font-size="9.8" font-weight="600" fill="#5B21B6">402 rows · 6 regions · 48 areas</text>
+  <text x="44" y="521" font-size="9.4" fill="#991B1B">Native RLS enforced via session_user</text>
+
+  <!-- dim_product -->
+  <rect x="32" y="558" width="320" height="184" rx="5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+  <path d="M 32 563 Q 32 558 37 558 L 347 558 Q 352 558 352 563 L 352 586 L 32 586 Z" fill="#F0FDFA"/>
+  <line x1="32" y1="586" x2="352" y2="586" stroke="#99F6E4" stroke-width="1"/>
+  <text x="44" y="576" font-size="11.5" font-weight="700" fill="#115E59">core.dim_product</text>
+  <text x="340" y="576" text-anchor="end" font-size="9.5" font-weight="600" fill="#0F766E">SCD Type 1</text>
+  <g font-size="10.2" fill="#334155">
+    <text x="44" y="610"><tspan font-weight="700" fill="#0F766E">PK</tspan>  <tspan font-family="'Consolas',monospace">product_key</tspan> (Surrogate · −1 Unk)</text>
+    <text x="44" y="632"><tspan font-weight="700" fill="#475569">UQ</tspan>  <tspan font-family="'Consolas',monospace">product_id · product_code</tspan></text>
+    <text x="44" y="654"><tspan font-family="'Consolas',monospace">product_name</tspan></text>
+    <text x="44" y="676"><tspan font-family="'Consolas',monospace">interest_rate_flat</tspan> (NUMERIC 5,4)</text>
+  </g>
+  <line x1="44" y1="696" x2="340" y2="696" stroke="#CCFBF1" stroke-width="1"/>
+  <text x="44" y="720" font-size="9.8" font-weight="600" fill="#115E59">6 rows  (5 MFI loan products + −1 sentinel)</text>
+
+  <!-- ==================== CENTER 4 FACT TABLES (2×2) ==================== -->
+  <!-- fact_repayment -->
+  <rect x="424" y="98" width="284" height="302" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <path d="M 424 103 Q 424 98 429 98 L 703 98 Q 708 98 708 103 L 708 126 L 424 126 Z" fill="#EFF6FF"/>
+  <line x1="424" y1="126" x2="708" y2="126" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="436" y="116" font-size="11.5" font-weight="700" fill="#1E3A8A">core.fact_repayment</text>
+  <text x="696" y="116" text-anchor="end" font-size="9.3" font-weight="700" fill="#2563EB">RANGE(due_date)</text>
+  <text x="436" y="144" font-size="9.8" font-style="italic" fill="#1D4ED8">Grain: 1 row / loan / weekly instalment</text>
+  <line x1="436" y1="154" x2="696" y2="154" stroke="#E2E8F0" stroke-width="1"/>
+  <g font-size="10.1" fill="#334155">
+    <text x="436" y="174"><tspan font-weight="700" fill="#1E3A8A">PK,FK</tspan> <tspan font-family="'Consolas',monospace">loan_key</tspan> · <tspan font-weight="700" fill="#1E3A8A">PK</tspan> <tspan font-family="'Consolas',monospace">instalment_no</tspan></text>
+    <text x="436" y="194"><tspan font-weight="700" fill="#1E3A8A">PK</tspan>    <tspan font-family="'Consolas',monospace">due_date</tspan> (partition key)</text>
+    <text x="436" y="214"><tspan font-weight="700" fill="#475569">FK</tspan>    <tspan font-family="'Consolas',monospace">due_date_key · paid_date_key</tspan></text>
+    <text x="436" y="234"><tspan font-weight="700" fill="#475569">FK</tspan>    <tspan font-family="'Consolas',monospace">branch_key · member_key</tspan></text>
+    <text x="436" y="254"><tspan font-weight="700" fill="#475569">FK</tspan>    <tspan font-family="'Consolas',monospace">product_key</tspan></text>
+    <line x1="436" y1="268" x2="696" y2="268" stroke="#DBEAFE" stroke-width="1"/>
+    <text x="436" y="288" font-weight="600" fill="#0F172A">Measures (Additive):</text>
+    <text x="436" y="307"><tspan font-family="'Consolas',monospace">due_amount · paid_amount · days_late</tspan></text>
+    <text x="436" y="327" font-size="9.5" fill="#64748B">Capped collection: LEAST(paid, due)</text>
+  </g>
+  <rect x="436" y="352" width="260" height="34" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="566" y="367" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1E3A8A">3,119,668 rows · 73 monthly partitions</text>
+  <text x="566" y="380" text-anchor="middle" font-size="8.9" fill="#1D4ED8">Covering index · 0 rows in default partition</text>
+
+  <!-- fact_loan_snapshot -->
+  <rect x="732" y="98" width="284" height="302" rx="5" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+  <path d="M 732 103 Q 732 98 737 98 L 1011 98 Q 1016 98 1016 103 L 1016 126 L 732 126 Z" fill="#FEF2F2"/>
+  <line x1="732" y1="126" x2="1016" y2="126" stroke="#FECACA" stroke-width="1"/>
+  <text x="744" y="116" font-size="11.5" font-weight="700" fill="#991B1B">core.fact_loan_snapshot</text>
+  <text x="1004" y="116" text-anchor="end" font-size="9.3" font-weight="700" fill="#DC2626">Semi-Additive</text>
+  <text x="744" y="144" font-size="9.8" font-style="italic" fill="#B91C1C">Grain: 1 row / active loan / calendar day</text>
+  <line x1="744" y1="154" x2="1004" y2="154" stroke="#E2E8F0" stroke-width="1"/>
+  <g font-size="10.1" fill="#334155">
+    <text x="744" y="174"><tspan font-weight="700" fill="#991B1B">PK</tspan>    <tspan font-family="'Consolas',monospace">snapshot_date</tspan> (partition key)</text>
+    <text x="744" y="194"><tspan font-weight="700" fill="#991B1B">PK,FK</tspan> <tspan font-family="'Consolas',monospace">loan_key</tspan> · <tspan font-weight="700" fill="#475569">FK</tspan> <tspan font-family="'Consolas',monospace">snapshot_date_key</tspan></text>
+    <text x="744" y="214"><tspan font-weight="700" fill="#475569">FK</tspan>    <tspan font-family="'Consolas',monospace">branch_key · member_key</tspan></text>
+    <text x="744" y="234"><tspan font-weight="700" fill="#475569">FK</tspan>    <tspan font-family="'Consolas',monospace">product_key</tspan></text>
+    <line x1="744" y1="248" x2="1004" y2="248" stroke="#FECACA" stroke-width="1"/>
+    <text x="744" y="268" font-weight="600" fill="#0F172A">Measures (Never SUM across days):</text>
+    <text x="744" y="288"><tspan font-family="'Consolas',monospace">principal_outstanding</tspan> (PAR basis)</text>
+    <text x="744" y="307"><tspan font-family="'Consolas',monospace">total_outstanding · overdue_amount</tspan></text>
+    <text x="744" y="327"><tspan font-family="'Consolas',monospace">days_past_due · dpd_bucket</tspan></text>
+  </g>
+  <rect x="744" y="352" width="260" height="34" rx="4" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="874" y="367" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991B1B">1,460,546 rows · Rolling 90-day window</text>
+  <text x="874" y="380" text-anchor="middle" font-size="8.9" fill="#B91C1C">Monthly RANGE(snapshot_date) · Native RLS</text>
+
+  <!-- fact_disbursement -->
+  <rect x="424" y="426" width="284" height="316" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <path d="M 424 431 Q 424 426 429 426 L 703 426 Q 708 426 708 431 L 708 454 L 424 454 Z" fill="#ECFDF5"/>
+  <line x1="424" y1="454" x2="708" y2="454" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="436" y="444" font-size="11.5" font-weight="700" fill="#065F46">core.fact_disbursement</text>
+  <text x="696" y="444" text-anchor="end" font-size="9.3" font-weight="600" fill="#059669">Transaction Fact</text>
+  <text x="436" y="472" font-size="9.8" font-style="italic" fill="#047857">Grain: 1 row / loan disbursement</text>
+  <line x1="436" y1="482" x2="696" y2="482" stroke="#E2E8F0" stroke-width="1"/>
+  <g font-size="10.1" fill="#334155">
+    <text x="436" y="504"><tspan font-weight="700" fill="#065F46">PK,FK</tspan> <tspan font-family="'Consolas',monospace">loan_key</tspan></text>
+    <text x="436" y="526"><tspan font-weight="700" fill="#475569">FK</tspan>    <tspan font-family="'Consolas',monospace">disbursement_date_key</tspan></text>
+    <text x="436" y="548"><tspan font-weight="700" fill="#475569">FK</tspan>    <tspan font-family="'Consolas',monospace">branch_key · member_key</tspan></text>
+    <text x="436" y="570"><tspan font-weight="700" fill="#475569">FK</tspan>    <tspan font-family="'Consolas',monospace">product_key</tspan></text>
+    <line x1="436" y1="586" x2="696" y2="586" stroke="#D1FAE5" stroke-width="1"/>
+    <text x="436" y="608" font-weight="600" fill="#0F172A">Measures (Additive):</text>
+    <text x="436" y="629"><tspan font-family="'Consolas',monospace">principal_amount · interest_amount</tspan></text>
+    <text x="436" y="650"><tspan font-family="'Consolas',monospace">total_repayable · term_weeks</tspan></text>
+  </g>
+  <rect x="436" y="690" width="260" height="36" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="566" y="706" text-anchor="middle" font-size="9.8" font-weight="700" fill="#065F46">240,001 rows · 1 per loan contract</text>
+  <text x="566" y="719" text-anchor="middle" font-size="8.9" fill="#047857">Exact src.loan sum reconciliation (DQ #2)</text>
+
+  <!-- fact_savings -->
+  <rect x="732" y="426" width="284" height="316" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <path d="M 732 431 Q 732 426 737 426 L 1011 426 Q 1016 426 1016 431 L 1016 454 L 732 454 Z" fill="#FFFBEB"/>
+  <line x1="732" y1="454" x2="1016" y2="454" stroke="#FDE68A" stroke-width="1"/>
+  <text x="744" y="444" font-size="11.5" font-weight="700" fill="#92400E">core.fact_savings</text>
+  <text x="1004" y="444" text-anchor="end" font-size="9.3" font-weight="600" fill="#D97706">Transaction Fact</text>
+  <text x="744" y="472" font-size="9.8" font-style="italic" fill="#B45309">Grain: 1 row / savings txn / member</text>
+  <line x1="744" y1="482" x2="1004" y2="482" stroke="#E2E8F0" stroke-width="1"/>
+  <g font-size="10.1" fill="#334155">
+    <text x="744" y="504"><tspan font-weight="700" fill="#92400E">PK</tspan>    <tspan font-family="'Consolas',monospace">txn_id</tspan> (Degenerate dim)</text>
+    <text x="744" y="526"><tspan font-weight="700" fill="#475569">FK</tspan>    <tspan font-family="'Consolas',monospace">txn_date_key</tspan> (<tspan font-family="'Consolas',monospace">txn_date</tspan>)</text>
+    <text x="744" y="548"><tspan font-weight="700" fill="#475569">FK</tspan>    <tspan font-family="'Consolas',monospace">member_key · branch_key</tspan></text>
+    <line x1="744" y1="566" x2="1004" y2="566" stroke="#FDE68A" stroke-width="1"/>
+    <text x="744" y="588" font-weight="600" fill="#0F172A">Attributes &amp; Measures (Additive):</text>
+    <text x="744" y="610"><tspan font-family="'Consolas',monospace">txn_type</tspan> (DEPOSIT / WITHDRAWAL)</text>
+    <text x="744" y="631"><tspan font-family="'Consolas',monospace">amount</tspan> (unsigned magnitude)</text>
+    <text x="744" y="652"><tspan font-family="'Consolas',monospace">signed_amount</tspan> (+dep / −wdr)</text>
+  </g>
+  <rect x="744" y="690" width="260" height="36" rx="4" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <text x="874" y="706" text-anchor="middle" font-size="9.8" font-weight="700" fill="#92400E">900,078 rows · Direct SUM balances</text>
+  <text x="874" y="719" text-anchor="middle" font-size="8.9" fill="#B45309">Powers Net Savings Flow KPI (946.29M BDT)</text>
+
+  <!-- ==================== RIGHT DIMENSIONS & PII VIEW ==================== -->
+  <!-- dim_loan -->
+  <rect x="1086" y="98" width="322" height="254" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+  <path d="M 1086 103 Q 1086 98 1091 98 L 1403 98 Q 1408 98 1408 103 L 1408 126 L 1086 126 Z" fill="#F1F5F9"/>
+  <line x1="1086" y1="126" x2="1408" y2="126" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1098" y="116" font-size="11.5" font-weight="700" fill="#0F172A">core.dim_loan</text>
+  <text x="1396" y="116" text-anchor="end" font-size="9.5" font-weight="600" fill="#475569">SCD Type 1</text>
+  <g font-size="10.2" fill="#334155">
+    <text x="1098" y="148"><tspan font-weight="700" fill="#0F172A">PK</tspan>  <tspan font-family="'Consolas',monospace">loan_key</tspan> (Surrogate · −1 Unk)</text>
+    <text x="1098" y="169"><tspan font-weight="700" fill="#475569">UQ</tspan>  <tspan font-family="'Consolas',monospace">loan_id · loan_code</tspan></text>
+    <text x="1098" y="190"><tspan font-family="'Consolas',monospace">loan_cycle · purpose · term_weeks</tspan></text>
+    <text x="1098" y="211"><tspan font-family="'Consolas',monospace">disbursement_date · first_due_date</tspan></text>
+    <text x="1098" y="232"><tspan font-family="'Consolas',monospace">maturity_date · status</tspan></text>
+    <text x="1098" y="253"><tspan font-family="'Consolas',monospace">closed_date · write_off_date</tspan></text>
+  </g>
+  <line x1="1098" y1="274" x2="1396" y2="274" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1098" y="298" font-size="9.8" font-weight="600" fill="#334155">240,002 rows  ·  Descriptive attributes only</text>
+  <text x="1098" y="318" font-size="9.4" fill="#64748B">Monetary measures live strictly in fact tables</text>
+
+  <!-- dim_member -->
+  <rect x="1086" y="376" width="322" height="250" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+  <path d="M 1086 381 Q 1086 376 1091 376 L 1403 376 Q 1408 376 1408 381 L 1408 404 L 1086 404 Z" fill="#F5F3FF"/>
+  <line x1="1086" y1="404" x2="1408" y2="404" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="1098" y="394" font-size="11.5" font-weight="700" fill="#5B21B6">core.dim_member</text>
+  <text x="1396" y="394" text-anchor="end" font-size="9.5" font-weight="700" fill="#7C3AED">SCD Type 2 · PII</text>
+  <g font-size="10.2" fill="#334155">
+    <text x="1098" y="426"><tspan font-weight="700" fill="#5B21B6">PK</tspan>  <tspan font-family="'Consolas',monospace">member_key</tspan> (Surrogate · −1 Unk)</text>
+    <text x="1098" y="447"><tspan font-weight="700" fill="#475569">NK</tspan>  <tspan font-family="'Consolas',monospace">member_id · member_code</tspan></text>
+    <text x="1098" y="468"><tspan font-family="'Consolas',monospace">full_name · national_id · phone</tspan> <tspan fill="#DC2626" font-weight="600">(PII)</tspan></text>
+    <text x="1098" y="489"><tspan font-family="'Consolas',monospace">gender · date_of_birth · branch_id</tspan></text>
+    <text x="1098" y="510"><tspan font-family="'Consolas',monospace">join_date · status · dropout_date</tspan></text>
+    <text x="1098" y="531"><tspan font-family="'Consolas',monospace">row_hash · valid_from · valid_to · is_current</tspan></text>
+  </g>
+  <line x1="1098" y1="552" x2="1396" y2="552" stroke="#EDE9FE" stroke-width="1"/>
+  <text x="1098" y="576" font-size="9.8" font-weight="600" fill="#5B21B6">180,006 rows  ·  Branch/status/phone tracked</text>
+  <text x="1098" y="596" font-size="9.4" fill="#991B1B">Direct SELECT denied to report_reader &amp; analysts</text>
+
+  <!-- v_dim_member_masked -->
+  <rect x="1086" y="656" width="322" height="86" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="1247" y="680" text-anchor="middle" font-size="11" font-weight="700" fill="#991B1B">core.v_dim_member_masked (PII View)</text>
+  <text x="1247" y="700" text-anchor="middle" font-size="10" font-family="'Consolas',monospace" fill="#7F1D1D">SYN******9770  ·  ***-****-6810</text>
+  <text x="1247" y="720" text-anchor="middle" font-size="9.6" fill="#991B1B">Granted to Power BI (report_reader) &amp; branch_analyst</text>
+
+  <!-- ==================== CLEAN NON-CROSSING STAR CONNECTORS ==================== -->
+  <!-- Left Gutter (x=352..424): 3 dedicated vertical rails at x=374 (date), x=390 (branch), x=406 (product) -->
+  <!-- dim_date (1) -> fact_repayment & fact_disbursement (N) -->
+  <path d="M 352 178 L 420 178" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#arrSlate)"/>
+  <path d="M 374 178 L 374 522 L 420 522" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrSlate)"/>
+  <circle cx="374" cy="178" r="2.8" fill="#475569"/>
+  <text x="360" y="172" font-size="8.8" font-weight="700" fill="#475569">1</text>
+  <text x="411" y="172" font-size="8.8" font-weight="700" fill="#475569">N</text>
+
+  <!-- dim_branch (1) -> all facts via rail x=390 -->
+  <path d="M 352 412 L 390 412 L 390 232 L 420 232" fill="none" stroke="#7C3AED" stroke-width="1.5" marker-end="url(#arrViolet)"/>
+  <path d="M 390 412 L 390 546 L 420 546" fill="none" stroke="#7C3AED" stroke-width="1.5" marker-end="url(#arrViolet)"/>
+  <circle cx="390" cy="412" r="2.8" fill="#7C3AED"/>
+  <text x="360" y="406" font-size="8.8" font-weight="700" fill="#7C3AED">1</text>
+  <text x="411" y="226" font-size="8.8" font-weight="700" fill="#7C3AED">N</text>
+  <text x="411" y="540" font-size="8.8" font-weight="700" fill="#7C3AED">N</text>
+
+  <!-- dim_product (1) -> fact_disbursement & fact_repayment via rail x=406 -->
+  <path d="M 352 630 L 406 630 L 406 570 L 420 570" fill="none" stroke="#0D9488" stroke-width="1.4" marker-end="url(#arrTeal)"/>
+  <path d="M 406 570 L 406 254 L 420 254" fill="none" stroke="#0D9488" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrTeal)"/>
+  <circle cx="406" cy="570" r="2.8" fill="#0D9488"/>
+  <text x="360" y="624" font-size="8.8" font-weight="700" fill="#0D9488">1</text>
+  <text x="411" y="564" font-size="8.8" font-weight="700" fill="#0D9488">N</text>
+
+  <!-- Right Gutter (x=1016..1086): 2 dedicated vertical rails at x=1058 (loan) and x=1040 (member) -->
+  <!-- dim_loan (1) -> fact_loan_snapshot & fact_repayment/disb (1:N) -->
+  <path d="M 1086 192 L 1020 192" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+  <text x="1073" y="186" font-size="8.8" font-weight="700" fill="#475569">1</text>
+  <text x="1024" y="186" font-size="8.8" font-weight="700" fill="#475569">N</text>
+
+  <!-- dim_member (1) -> fact_savings & fact_loan_snapshot via rail x=1044 -->
+  <path d="M 1086 500 L 1044 500 L 1044 548 L 1020 548" fill="none" stroke="#7C3AED" stroke-width="1.5" marker-end="url(#arrViolet)"/>
+  <path d="M 1044 500 L 1044 214 L 1020 214" fill="none" stroke="#7C3AED" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrViolet)"/>
+  <circle cx="1044" cy="500" r="2.8" fill="#7C3AED"/>
+  <text x="1073" y="494" font-size="8.8" font-weight="700" fill="#7C3AED">1</text>
+  <text x="1024" y="542" font-size="8.8" font-weight="700" fill="#7C3AED">N</text>
+
+  <!-- dim_member -> v_dim_member_masked -->
+  <line x1="1247" y1="626" x2="1247" y2="652" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrRed)"/>
+  <text x="1256" y="644" font-size="9.2" font-weight="600" fill="#DC2626">Masks PII</text>
+
+  <!-- ==================== FOOTER & LEGEND ==================== -->
+  <rect x="32" y="758" width="1376" height="24" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="44" y="773.5" font-size="9.8" fill="#334155">
+    <tspan font-weight="700" fill="#0F172A">Conformed Join Note:</tspan>
+    <tspan dx="4">Every fact table enforces NOT NULL foreign keys to dim_date, dim_branch, and dim_member (plus dim_loan &amp; dim_product on loan facts); missing references resolve to key −1 (Unknown) so loads never abort silently.</tspan>
+  </text>
+
+  <g font-size="10" fill="#475569">
+    <line x1="32" y1="800" x2="58" y2="800" stroke="#7C3AED" stroke-width="1.5" marker-end="url(#arrViolet)"/>
+    <text x="66" y="804">1:N Surrogate FK (SCD2)</text>
+
+    <line x1="214" y1="800" x2="240" y2="800" stroke="#475569" stroke-width="1.4" marker-end="url(#arrSlate)"/>
+    <text x="248" y="804">1:N Surrogate FK (Time / SCD1)</text>
+
+    <line x1="428" y1="800" x2="454" y2="800" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrRed)"/>
+    <text x="462" y="804">PII masking boundary</text>
+
+    <text x="1408" y="804" text-anchor="end" fill="#64748B">Figure 2: MicroDW Kimball Star Schema (PostgreSQL 16 · core.* · 100% synthetic data).</text>
+  </g>
+</svg>

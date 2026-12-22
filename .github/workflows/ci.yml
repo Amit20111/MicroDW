@@ -1,0 +1,131 @@
+name: MicroDW CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-warehouse-and-docs:
+    name: Warehouse ETL, DQ Gate, Security & Artifacts
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dwh_admin
+          POSTGRES_PASSWORD: ci_admin_password_2026
+          POSTGRES_DB: microdw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U dwh_admin -d microdw"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: dwh_admin
+      PGPASSWORD: ci_admin_password_2026
+      PGDATABASE: microdw
+      POSTGRES_USER: dwh_admin
+      POSTGRES_DB: microdw
+      ETL_RUNNER_PASSWORD: ci_etl_password_2026
+      REPORT_READER_PASSWORD: ci_reader_password_2026
+      ANALYST_PADMA_PASSWORD: ci_padma_password_2026
+      ANALYST_MEGHNA_PASSWORD: ci_meghna_password_2026
+      PG_EXPORTER_PASSWORD: ci_monitor_password_2026
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python & PostgreSQL client
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install psql client & link /microdw workspace
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-16
+          sudo ln -sfn "$GITHUB_WORKSPACE" /microdw
+
+      - name: Static validation (Python syntax, Power BI JSON, Draw.io XML, Markdown links)
+        run: |
+          python3 -m py_compile backend/reporting/make_monthly_pack.py backend/reporting/generate_powerbi_pbip.py
+          python3 - <<'PY'
+          import json, pathlib, re, xml.etree.ElementTree as ET
+
+          root = pathlib.Path(".")
+          for jp in [
+              "powerbi/MicroDW_MIS.pbip",
+              "powerbi/MicroDW_MIS.SemanticModel/definition.pbism",
+              "powerbi/MicroDW_MIS.SemanticModel/model.bim",
+              "powerbi/MicroDW_MIS.Report/definition.pbir",
+              "powerbi/MicroDW_MIS.Report/report.json",
+              "powerbi/MicroDW_MIS.Report/StaticResources/RegisteredResources/MicroDW_Executive_Theme.json",
+              "monitoring/grafana/provisioning/dashboards/microdw_ops.json",
+          ]:
+              json.loads((root / jp).read_text(encoding="utf-8"))
+              print("JSON OK:", jp)
+
+          for xp in [
+              "docs/architecture/architecture.drawio",
+              "docs/architecture/architecture.drawio.svg",
+              "docs/architecture/star_schema.drawio",
+              "docs/architecture/star_schema.drawio.svg",
+          ]:
+              ET.parse(root / xp)
+              print("XML  OK:", xp)
+
+          bad = []
+          md_files = [root / "README.md"] + list((root / "docs").rglob("*.md")) + list((root / "powerbi").rglob("*.md"))
+          for f in md_files:
+              txt = f.read_text(encoding="utf-8")
+              for u in re.findall(r'(?:!\[[^\]]*\]\(|\]\(|src="|href=")([^)"#]+)', txt):
+                  if u.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  if not (f.parent / u).resolve().exists():
+                      bad.append((str(f), u))
+          assert not bad, f"Broken markdown/image links: {bad}"
+          print(f"LINKS OK: {len(md_files)} markdown files checked, 0 broken.")
+          PY
+
+      - name: Build warehouse (DDL + deterministic synthetic seed + initial load)
+        env:
+          REPAY_TARGET: "300000"
+          SNAPSHOT_DAYS: "15"
+          AS_OF: "2026-12-15"
+        run: bash /microdw/backend/etl/build_warehouse.sh
+
+      - name: Deploy ETL procedures, 15 DQ checks, reporting marts, and RBAC/RLS security
+        run: |
+          psql -X -v ON_ERROR_STOP=1 \
+            -f /microdw/database/etl/05_etl_procedures.sql \
+            -f /microdw/database/etl/06_dq_checks.sql \
+            -f /microdw/database/marts/07_marts.sql
+          psql -X -v ON_ERROR_STOP=1 \
+            -v etl_pw="$ETL_RUNNER_PASSWORD" \
+            -v reader_pw="$REPORT_READER_PASSWORD" \
+            -v padma_pw="$ANALYST_PADMA_PASSWORD" \
+            -v meghna_pw="$ANALYST_MEGHNA_PASSWORD" \
+            -v monitor_pw="$PG_EXPORTER_PASSWORD" \
+            -f /microdw/database/security/08_security.sql
+
+      - name: Run automated DQ circuit-breaker gate test
+        run: |
+          out="$(bash /microdw/tests/test_dq_gate.sh)"
+          echo "$out"
+          echo "$out" | grep -q "RESULT: PASS"
+
+      - name: Run automated ETL idempotency & SCD2 verification
+        run: bash /microdw/tests/test_idempotency.sh
+
+      - name: Run 19/19 RBAC, PII masking, and native Region RLS security suite
+        run: bash /microdw/tests/test_security.sh
