@@ -161,13 +161,18 @@ PAR30 % 7d Ago =
 VAR TargetDate = [Latest Snapshot Date] - 7
 RETURN
     CALCULATE (
-        [PAR30 %],
+        DIVIDE (
+            SUM ( 'mart_par_by_branch'[par30_principal] ),
+            SUM ( 'mart_par_by_branch'[principal_outstanding] )
+        ),
         REMOVEFILTERS ( 'dim_date' ),
         'dim_date'[full_date] = TargetDate
     )
 
 PAR30 WoW (bps) =
-( [PAR30 %] - [PAR30 % 7d Ago] ) * 10000
+VAR Prev = [PAR30 % 7d Ago]
+RETURN
+    IF ( NOT ISBLANK ( Prev ), ( [PAR30 %] - Prev ) * 10000 )
 
 PAR30 Alert Flag =
 IF ( [PAR30 %] > 0.10, "ABOVE 10% THRESHOLD", "OK" )

@@ -1,5 +1,5 @@
 # =====================================================================
-# docker/monitoring/queries.yaml - Custom metrics for postgres_exporter
+# monitoring/exporters/queries.yaml - Custom metrics for postgres_exporter
 # Exposes MicroDW operational SLAs: longest query, last successful ETL,
 # last successful backup (>26h alert), and WAL archiver health.
 # =====================================================================

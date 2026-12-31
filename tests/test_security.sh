@@ -51,12 +51,12 @@ expect_deny report_reader "$REPORT_READER_PASSWORD" "INSERT into core.dim_produc
 echo "=== 2. branch_analyst (analyst_padma & analyst_meghna): native RLS by region ==="
 expect_ok   analyst_padma "$ANALYST_PADMA_PASSWORD" "core.dim_branch regions visible" \
             "SELECT string_agg(DISTINCT region_name, ','), count(*) FROM core.dim_branch"
-expect_ok   analyst_padma "$ANALYST_PADMA_PASSWORD" "core.fact_loan_snapshot (2026-12-17) scoped to Padma only" \
-            "SELECT count(*), count(*) FILTER (WHERE b.region_name <> 'Padma') AS non_padma FROM core.fact_loan_snapshot s JOIN core.dim_branch b ON b.branch_key = s.branch_key WHERE s.snapshot_date = DATE '2026-12-17'"
+expect_ok   analyst_padma "$ANALYST_PADMA_PASSWORD" "core.fact_loan_snapshot (latest day) scoped to Padma only" \
+            "SELECT count(*), count(*) FILTER (WHERE b.region_name <> 'Padma') AS non_padma FROM core.fact_loan_snapshot s JOIN core.dim_branch b ON b.branch_key = s.branch_key WHERE s.snapshot_date = (SELECT max(snapshot_date) FROM core.fact_loan_snapshot)"
 expect_ok   analyst_meghna "$ANALYST_MEGHNA_PASSWORD" "core.dim_branch regions visible" \
             "SELECT string_agg(DISTINCT region_name, ','), count(*) FROM core.dim_branch"
 expect_ok   analyst_meghna "$ANALYST_MEGHNA_PASSWORD" "mart.v_par_by_branch_scoped regions visible" \
-            "SELECT string_agg(DISTINCT region_name, ','), count(*) FROM mart.v_par_by_branch_scoped WHERE snapshot_date = DATE '2026-12-17'"
+            "SELECT string_agg(DISTINCT region_name, ','), count(*) FROM mart.v_par_by_branch_scoped WHERE snapshot_date = (SELECT max(snapshot_date) FROM mart.v_par_by_branch_scoped)"
 expect_ok   analyst_padma "$ANALYST_PADMA_PASSWORD" "masked member view (Padma only)" \
             "SELECT count(*), min(national_id_masked), min(phone_masked) FROM core.v_dim_member_masked WHERE is_current AND member_key > 0"
 expect_deny analyst_padma "$ANALYST_PADMA_PASSWORD" "raw core.dim_member (PII)" \

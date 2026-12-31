@@ -4,7 +4,7 @@
 -- Non-destructive & idempotent (IF NOT EXISTS only; no DROP/TRUNCATE).
 -- Materialized views in schema mart are created WITH NO DATA so that
 -- population ALWAYS goes through the DQ-gated etl.refresh_marts(batch)
--- procedure (defined in sql/06_dq_checks.sql) after CRITICAL DQ checks pass.
+-- procedure (defined in database/etl/06_dq_checks.sql) after CRITICAL DQ checks pass.
 -- =====================================================================
 
 -- ---------------------------------------------------------------------

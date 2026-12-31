@@ -5,7 +5,7 @@
 # without ever touching live microdw_pgdata).
 #
 # Steps:
-#   1. Take a fresh physical base backup (scripts/base_backup.sh)
+#   1. Take a fresh physical base backup (backend/backup/base_backup.sh)
 #   2. Create src.pitr_drill_ledger and insert 100 marker rows
 #   3. Wait 65 seconds so (T_delete - 1 minute) sits cleanly after insert
 #   4. Note T_delete, DELETE all 100 rows, and force pg_switch_wal()
@@ -53,50 +53,24 @@ sleep 3
 
 echo "=== [5/6] Booting isolated PostgreSQL 16 PITR recovery container ==="
 T0="$(date +%s)"
+trap 'docker rm -f "$REC_CONTAINER" >/dev/null 2>&1 || true' EXIT
 docker rm -f "$REC_CONTAINER" >/dev/null 2>&1 || true
 
-# Run a self-contained recovery container: extracts base.tar.gz + pg_wal.tar.gz,
-# configures PITR recovery_target_time, starts postgres, waits for promotion,
-# and queries src.pitr_drill_ledger.
-docker run --rm --name "$REC_CONTAINER" \
+# Run a self-contained recovery container using backend/backup/pitr_recover_inner.sh
+REC_OUT="$(docker run --rm --name "$REC_CONTAINER" \
   -v "${PWD}/backups:/backups:ro" \
+  -v "${PWD}/backend:/microdw/backend:ro" \
   -v "${WAL_VOL}:/wal_archive:ro" \
   -e BASE_DIR="$BASE_DIR" \
   -e T_TARGET="$T_TARGET" \
-  postgres:16 bash -euo pipefail -c '
-    mkdir -p /tmp/pgrec /tmp/pgrec/pg_wal
-    tar -xzf "${BASE_DIR}/base.tar.gz" -C /tmp/pgrec
-    [[ -f "${BASE_DIR}/pg_wal.tar.gz" ]] && tar -xzf "${BASE_DIR}/pg_wal.tar.gz" -C /tmp/pgrec/pg_wal
-    chown -R postgres:postgres /tmp/pgrec
-    chmod 700 /tmp/pgrec
-
-    cat >> /tmp/pgrec/postgresql.auto.conf <<EOF
-restore_command = '\''cp /wal_archive/%f %p'\''
-recovery_target_time = '\''${T_TARGET}'\''
-recovery_target_action = '\''promote'\''
-archive_mode = off
-log_connections = off
-log_disconnections = off
-shared_preload_libraries = '\'''\''
-EOF
-    su - postgres -c "touch /tmp/pgrec/recovery.signal"
-    su - postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pgrec -l /tmp/pgrec.log -o \"-p 5499 -k /tmp\" start"
-
-    # Wait until recovery promotes the standby to read-write
-    for i in $(seq 1 60); do
-      if su - postgres -c "psql -h /tmp -p 5499 -U dwh_admin -d microdw -At -c \"SELECT NOT pg_is_in_recovery()\"" 2>/dev/null | grep -q "^t$"; then
-        break
-      fi
-      sleep 1
-    done
-
-    echo "--- Recovery log highlights ---"
-    grep -E "starting point-in-time recovery|recovery stopping|database system is ready" /tmp/pgrec.log || true
-    echo "--- Recovered row count in isolated PITR instance ---"
-    su - postgres -c "psql -h /tmp -p 5499 -U dwh_admin -d microdw -c \"SELECT count(*) AS recovered_rows, min(id) AS min_id, max(id) AS max_id FROM src.pitr_drill_ledger;\""
-    su - postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pgrec stop -m fast"
-  '
+  postgres:16 bash /microdw/backend/backup/pitr_recover_inner.sh)"
+echo "$REC_OUT"
 
 T1="$(date +%s)"
 echo "=== [6/6] PITR recovery wall time: $(( T1 - T0 ))s ==="
-echo "RESULT: PASS - isolated PITR recovered 100 deleted rows to $T_TARGET (1 minute before DELETE at $T_DELETE)"
+if echo "$REC_OUT" | grep -Eq '^\s*100\s*\|\s*1\s*\|\s*100\b'; then
+  echo "RESULT: PASS - isolated PITR recovered 100 deleted rows to $T_TARGET (1 minute before DELETE at $T_DELETE)"
+else
+  echo "RESULT: FAIL - expected 100 recovered rows (min_id=1, max_id=100)" >&2
+  exit 1
+fi

@@ -10,7 +10,7 @@
 --   5. write rows_read / rows_inserted / rows_updated / duration to etl.run_log
 -- All five steps run inside ONE transaction (the CALL). If anything fails,
 -- PostgreSQL rolls back everything, including the log row from step 5.
--- That is why scripts/run_etl.sh writes the FAILED row itself, from a
+-- That is why backend/etl/run_etl.sh writes the FAILED row itself, from a
 -- separate connection, after the failed CALL.
 --
 -- Why idempotent:
@@ -408,10 +408,12 @@ BEGIN
         PERFORM pg_sleep(p_test_sleep_s);       -- test hook: window to kill the session mid-load
     END IF;
 
-    SELECT max(updated_at) INTO v_max FROM staging.repayment;
-    CALL etl.set_watermark('src.repayment', v_max);
+    IF v_orphan = 0 THEN
+        SELECT max(updated_at) INTO v_max FROM staging.repayment;
+        CALL etl.set_watermark('src.repayment', v_max);
+    END IF;
     CALL etl.log_run(p_batch, 'etl.load_repayments', 'SUCCESS', v_start, v_read, v_ins, v_upd,
-                     CASE WHEN v_orphan > 0 THEN format('%s rows skipped: loan not in warehouse', v_orphan) END);
+                     CASE WHEN v_orphan > 0 THEN format('%s rows skipped (watermark held): loan not in warehouse', v_orphan) END);
 END $$;
 
 -- ==================================================================

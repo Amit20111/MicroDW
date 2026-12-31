@@ -2,7 +2,7 @@
 # =====================================================================
 # run_etl.sh - MicroDW incremental ETL wrapper
 #
-#   docker compose exec db bash /microdw/scripts/run_etl.sh        (manual)
+#   docker compose exec db bash /microdw/backend/etl/run_etl.sh   (manual)
 #   cron in the etl-cron container runs it nightly                 (scheduled)
 #
 # Order: branches -> products -> members -> loans -> repayments -> savings

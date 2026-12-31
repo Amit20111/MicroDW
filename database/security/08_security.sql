@@ -3,12 +3,12 @@
 --
 -- Run with:
 --   psql -v etl_pw='...' -v reader_pw='...' -v padma_pw='...' -v meghna_pw='...' \
---        -v monitor_pw='...' -f sql/08_security.sql
+--        -v monitor_pw='...' -f database/security/08_security.sql
 --
 -- Roles (least privilege, NO shared analyst logins):
 --   dwh_admin      : superuser / warehouse administrator (already exists)
 --   etl_runner     : runs ETL procedures, refreshes marts; read-only on src
---   report_reader  : BI read-only (Metabase / Excel); NO raw PII access
+--   report_reader  : BI read-only (Power BI / Excel); NO raw PII access
 --   branch_analyst : NOLOGIN group role; RLS restricts every query to the
 --                    individual user's assigned region(s)
 --   analyst_padma  : named LOGIN member of branch_analyst -> region 'Padma'
@@ -98,6 +98,9 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = core, pg_temp AS $$
     JOIN core.user_region_access u ON u.region_name = b.region_name
     WHERE u.db_user = session_user
 $$;
+
+REVOKE EXECUTE ON FUNCTION core.current_user_regions(), core.current_user_branch_keys() FROM PUBLIC;
+GRANT  EXECUTE ON FUNCTION core.current_user_regions(), core.current_user_branch_keys() TO branch_analyst, report_reader, etl_runner;
 
 -- ---------------------------------------------------------------------
 -- 4. Masked view for member PII (national_id and phone)

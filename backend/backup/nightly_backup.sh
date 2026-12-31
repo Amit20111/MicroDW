@@ -5,7 +5,7 @@
 #   * Verifies archive integrity with pg_restore --list
 #   * Enforces 7-day retention on /backups/logical
 #   * Logs result into etl.backup_log (monitored by Prometheus >26h alert)
-# Run: docker compose exec db bash /microdw/scripts/nightly_backup.sh
+# Run: docker compose exec db bash /microdw/backend/backup/nightly_backup.sh
 # =====================================================================
 set -euo pipefail
 

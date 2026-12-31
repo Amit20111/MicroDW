@@ -62,7 +62,7 @@ def load_dotenv(env_path: Path) -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         k, v = line.split("=", 1)
-        os.environ.setdefault(k.strip(), v.strip())
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
 def style_header_row(ws, row_idx: int, col_count: int) -> None:

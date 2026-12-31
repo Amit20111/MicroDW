@@ -19,8 +19,43 @@ least-privilege read-only role `report_reader`.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
+
+
+def load_pg_target(repo_root: Path) -> tuple[str, str]:
+    """Read host:port and database from environment / .env (defaults: localhost:5433, microdw)."""
+    env_vals: dict[str, str] = {}
+    env_path = repo_root / ".env"
+    if env_path.exists():
+        for raw in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            env_vals[k.strip()] = v.strip().strip('"').strip("'")
+    host = os.environ.get("PGHOST", env_vals.get("PGHOST", "localhost"))
+    port = os.environ.get("PGPORT", os.environ.get("PG_PORT", env_vals.get("PG_PORT", "5433")))
+    db = os.environ.get("PGDATABASE", os.environ.get("POSTGRES_DB", env_vals.get("POSTGRES_DB", "microdw")))
+    return f"{host}:{port}", db
+
+
+def pg_partition(schema: str, table: str, server: str = "localhost:5433", database: str = "microdw") -> dict:
+    return {
+        "name": f"{schema}_{table}",
+        "mode": "import",
+        "source": {
+            "type": "m",
+            "expression": [
+                "let",
+                f'    Source = PostgreSQL.Database("{server}", "{database}", [CreateNavigationProperties=false]),',
+                f'    Data = Source{{[Schema="{schema}", Item="{table}"]}}[Data]',
+                "in",
+                "    Data",
+            ],
+        },
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -77,23 +112,6 @@ def lit_num(val: int | float) -> dict:
 
 def lit_color(hex_color: str) -> dict:
     return {"solid": {"color": lit_str(hex_color)}}
-
-
-def pg_partition(schema: str, table: str) -> dict:
-    return {
-        "name": f"{schema}_{table}",
-        "mode": "import",
-        "source": {
-            "type": "m",
-            "expression": [
-                "let",
-                '    Source = PostgreSQL.Database("localhost:5433", "microdw", [CreateNavigationProperties=false]),',
-                f'    Data = Source{{[Schema="{schema}", Item="{table}"]}}[Data]',
-                "in",
-                "    Data",
-            ],
-        },
-    }
 
 
 def col(name: str, dtype: str, **extra) -> dict:
@@ -608,6 +626,8 @@ def build_executive_theme() -> dict:
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parents[2]
+    pg_server, pg_db = load_pg_target(repo_root)
+    part = lambda s, t: pg_partition(s, t, pg_server, pg_db)
     root = repo_root / "powerbi"
     sm_dir = root / "MicroDW_MIS.SemanticModel"
     rp_dir = root / "MicroDW_MIS.Report"
@@ -670,7 +690,7 @@ def main() -> int:
                 col("is_weekend", "boolean"),
                 col("fiscal_year", "string"),
             ],
-            "partitions": [pg_partition("core", "dim_date")],
+            "partitions": [part("core", "dim_date")],
         },
         {
             "name": "dim_branch",
@@ -696,7 +716,7 @@ def main() -> int:
                     ],
                 }
             ],
-            "partitions": [pg_partition("core", "dim_branch")],
+            "partitions": [part("core", "dim_branch")],
         },
         {
             "name": "dim_product",
@@ -707,7 +727,7 @@ def main() -> int:
                 col("product_name", "string"),
                 col("interest_rate_flat", "double", formatString="0.00%"),
             ],
-            "partitions": [pg_partition("core", "dim_product")],
+            "partitions": [part("core", "dim_product")],
         },
         {
             "name": "v_dim_member_masked",
@@ -726,7 +746,7 @@ def main() -> int:
                 col("dropout_date", "dateTime", formatString="yyyy-mm-dd"),
                 col("is_current", "boolean"),
             ],
-            "partitions": [pg_partition("core", "v_dim_member_masked")],
+            "partitions": [part("core", "v_dim_member_masked")],
         },
         {
             "name": "mart_par_by_branch",
@@ -757,7 +777,7 @@ def main() -> int:
                 col("par60_pct", "double"),
                 col("par90_pct", "double"),
             ],
-            "partitions": [pg_partition("mart", "v_par_by_branch")],
+            "partitions": [part("mart", "v_par_by_branch")],
         },
         {
             "name": "mart_collection_rate",
@@ -782,7 +802,7 @@ def main() -> int:
                 col("collection_rate_pct", "double"),
                 col("on_time_rate_pct", "double"),
             ],
-            "partitions": [pg_partition("mart", "v_collection_rate")],
+            "partitions": [part("mart", "v_collection_rate")],
         },
         {
             "name": "mart_portfolio_summary",
@@ -818,7 +838,7 @@ def main() -> int:
                 col("dpd_61_90_principal", "double", formatString="#,##0.00"),
                 col("dpd_90_plus_principal", "double", formatString="#,##0.00"),
             ],
-            "partitions": [pg_partition("mart", "v_portfolio_summary")],
+            "partitions": [part("mart", "v_portfolio_summary")],
         },
         {
             "name": "_Measures",
@@ -915,10 +935,14 @@ def main() -> int:
                 measure("Net Savings Flow (BDT)", "SUM('mart_portfolio_summary'[net_savings_flow])", "#,##0.00", "04 Disbursements & Members"),
                 measure(
                     "PAR30 % 7d Ago",
-                    "VAR TargetDate = [Latest Snapshot Date] - 7 RETURN CALCULATE([PAR30 %], REMOVEFILTERS('dim_date'), 'dim_date'[full_date] = TargetDate)",
+                    "VAR TargetDate = [Latest Snapshot Date] - 7 RETURN CALCULATE(DIVIDE(SUM('mart_par_by_branch'[par30_principal]), SUM('mart_par_by_branch'[principal_outstanding])), REMOVEFILTERS('dim_date'), 'dim_date'[full_date] = TargetDate)",
                     "0.00%", "05 Alerts & Deltas",
                 ),
-                measure("PAR30 WoW (bps)", "([PAR30 %] - [PAR30 % 7d Ago]) * 10000", "+#,##0.0;-#,##0.0;0.0", "05 Alerts & Deltas"),
+                measure(
+                    "PAR30 WoW (bps)",
+                    "VAR Prev = [PAR30 % 7d Ago] RETURN IF(NOT ISBLANK(Prev), ([PAR30 %] - Prev) * 10000)",
+                    "+#,##0.0;-#,##0.0;0.0", "05 Alerts & Deltas",
+                ),
                 measure("PAR30 Alert Flag", 'IF([PAR30 %] > 0.10, "ABOVE 10% THRESHOLD", "OK")', "@", "05 Alerts & Deltas"),
                 measure(
                     "Branches Above 10% PAR30",

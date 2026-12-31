@@ -3,7 +3,7 @@
 # base_backup.sh - Physical base backup (pg_basebackup) for PITR
 # Uses tar+gzip (-Ft -z -X fetch) and triggers a WAL switch so the
 # continuous WAL archive is verified alongside the base backup.
-# Run: docker compose exec db bash /microdw/scripts/base_backup.sh
+# Run: docker compose exec db bash /microdw/backend/backup/base_backup.sh
 # =====================================================================
 set -euo pipefail
 

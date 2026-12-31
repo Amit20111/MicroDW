@@ -19,7 +19,7 @@ groups:
           severity: critical
         annotations:
           summary: "MicroDW last verified backup is older than 26 hours"
-          description: "Last verified backup age is {{ printf \"%.1f\" $value }} hours (threshold: 26 hours). Check scripts/nightly_backup.sh and etl.backup_log."
+          description: "Last verified backup age is {{ printf \"%.1f\" $value }} hours (threshold: 26 hours). Check backend/backup/nightly_backup.sh and etl.backup_log."
 
       # WAL archiving failure (ties to Runbook 1)
       - alert: MicroDWArchiveCommandFailing

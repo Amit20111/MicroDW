@@ -5,7 +5,7 @@
 # `microdw_restore_drill`, measures exact restore wall time, compares exact
 # row counts of every src.* and core.* table against live `microdw`, and
 # leaves `microdw` completely untouched.
-# Run: docker compose exec db bash /microdw/scripts/restore_drill.sh
+# Run: docker compose exec db bash /microdw/backend/backup/restore_drill.sh
 # =====================================================================
 set -euo pipefail
 

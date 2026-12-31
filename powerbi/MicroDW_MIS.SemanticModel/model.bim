@@ -1154,13 +1154,13 @@
           },
           {
             "name": "PAR30 % 7d Ago",
-            "expression": "VAR TargetDate = [Latest Snapshot Date] - 7 RETURN CALCULATE([PAR30 %], REMOVEFILTERS('dim_date'), 'dim_date'[full_date] = TargetDate)",
+            "expression": "VAR TargetDate = [Latest Snapshot Date] - 7 RETURN CALCULATE(DIVIDE(SUM('mart_par_by_branch'[par30_principal]), SUM('mart_par_by_branch'[principal_outstanding])), REMOVEFILTERS('dim_date'), 'dim_date'[full_date] = TargetDate)",
             "formatString": "0.00%",
             "displayFolder": "05 Alerts & Deltas"
           },
           {
             "name": "PAR30 WoW (bps)",
-            "expression": "([PAR30 %] - [PAR30 % 7d Ago]) * 10000",
+            "expression": "VAR Prev = [PAR30 % 7d Ago] RETURN IF(NOT ISBLANK(Prev), ([PAR30 %] - Prev) * 10000)",
             "formatString": "+#,##0.0;-#,##0.0;0.0",
             "displayFolder": "05 Alerts & Deltas"
           },

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # =====================================================================
-# build_m1.sh - Milestone 1 build: DDL -> synthetic src data -> initial
+# build_warehouse.sh - Full warehouse build: DDL -> synthetic src data -> initial
 # core load -> row counts + planted-error proof (saved under docs/).
 #
 # Run from the host:
 #   docker compose up -d
-#   docker compose exec db bash /microdw/scripts/build_m1.sh
+#   docker compose exec db bash /microdw/backend/etl/build_warehouse.sh
 #
 # Safe to re-run DDL (IF NOT EXISTS); the generator and the initial load
 # each refuse to run if their target tables already contain data, so this
