@@ -20,7 +20,8 @@
 
 ---
 
-> **Note:** MicroDW is a personal portfolio project built on **100% synthetic data** (no real personal, institutional, or financial records are included). Every metric, row count, query timing, and recovery duration below is measured directly from saved command logs under [`docs/evidence/`](docs/evidence/).
+> **Note:** MicroDW is a personal portfolio project built on **100% synthetic data** (no real personal, institutional, or financial records are included). Every metric, row count, query timing, and recovery duration below is measured directly from saved command logs under [`docs/evidence/`](docs/evidence/).  
+> **Documentation:** [`Technical Design Document`](docs/TECHNICAL_DOCUMENTATION.md) · [`Unified API & Interface Reference`](docs/API_REFERENCE.md) · [`Interactive Architecture`](https://amit20111.github.io/MicroDW/architecture/interactive.html)
 
 ---
 
@@ -276,6 +277,8 @@ MicroDW/
 ├── tests/                          # Automated benchmark, idempotency, crash-recovery, DQ gate, security & ops drills
 └── docs/
     ├── index.html                  # GitHub Pages landing redirect -> Interactive Architecture Explorer
+    ├── TECHNICAL_DOCUMENTATION.md  # Industry-standard Technical Design Document (TDD + ADRs)
+    ├── API_REFERENCE.md            # Unified API & Interface Reference (SQL, Views, CLI, Metrics, RBAC)
     ├── architecture/               # Animated Draw.io architecture & Star Schema ERD + interactive.html explorer
     ├── design/                     # Problem statement, data dictionary, KPIs, tuning, security & design notes
     ├── guides/powerbi/             # Power BI setup guide & complete DAX measure library
