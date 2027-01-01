@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: core
+    database: microdw
+    schema: core
+    description: "MicroDW Kimball star schema (PostgreSQL 16, 100% synthetic data)."
+    tables:
+      - name: dim_date
+        description: "Conformed calendar dimension (2022–2027, Friday BD weekend, Jul–Jun FY)."
+      - name: dim_branch
+        description: "SCD Type 2 branch hierarchy (branch -> area -> region) with native RLS."
+      - name: dim_product
+        description: "SCD Type 1 loan product catalog."
+      - name: dim_loan
+        description: "SCD Type 1 loan contract attributes."
+      - name: v_dim_member_masked
+        description: "PII-masked borrower view (hides raw national_id, phone, exact DOB)."
+      - name: fact_disbursement
+        description: "Loan disbursement transaction fact (1 row per loan)."
+      - name: fact_repayment
+        description: "Monthly range-partitioned weekly repayment fact (3.12M+ rows, 73 partitions)."
+      - name: fact_loan_snapshot
+        description: "Semi-additive daily active-loan snapshot (rolling 90d window)."
+      - name: fact_savings
+        description: "Member savings deposit/withdrawal transaction fact."

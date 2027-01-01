@@ -10,6 +10,7 @@
 [![Microsoft Power BI](https://img.shields.io/badge/Microsoft_Power_BI-PBIP_%2B_DAX-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](docs/guides/powerbi/README.md)
 [![Python 3](https://img.shields.io/badge/Python-OpenPyXL_%2B_psycopg-3776AB?style=for-the-badge&logo=python&logoColor=white)](backend/reporting/make_monthly_pack.py)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Analytics_REST_API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](backend/api/main.py)
+[![dbt Core](https://img.shields.io/badge/dbt_Core-Models_%26_Lineage-FF694B?style=for-the-badge&logo=dbt&logoColor=white)](dbt/README.md)
 [![Docker Compose](https://img.shields.io/badge/Docker_Compose-6_Services-2496ED?style=for-the-badge&logo=docker&logoColor=white)](docker-compose.yml)
 [![Prometheus](https://img.shields.io/badge/Prometheus-Alerting-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)](monitoring/prometheus/alerts.yml)
 [![Grafana](https://img.shields.io/badge/Grafana-Monitoring-F46800?style=for-the-badge&logo=grafana&logoColor=white)](monitoring/grafana/provisioning/dashboards/microdw_ops.json)
@@ -73,7 +74,7 @@ MicroDW models the data platform of a microfinance institution operating **400 b
 
 | Layer | Technologies & Tools | Folder | How They Are Used |
 |---|---|---|---|
-| **Database & Warehouse** | **PostgreSQL 16**, **SQL**, **PL/pgSQL** | [`database/`](database/) | 6-layer schema (`src`, `staging`, `core`, `mart`, `etl`, `dq`), Kimball star schema, SCD Type 2, monthly range partitioning, covering indexes, materialized views, native RLS, `pg_stat_statements` |
+| **Database & Warehouse** | **PostgreSQL 16**, **SQL**, **PL/pgSQL**, **dbt Core** | [`database/`](database/), [`dbt/`](dbt/) | 6-layer schema (`src`, `staging`, `core`, `mart`, `etl`, `dq`), Kimball star schema, SCD Type 2, monthly range partitioning + lifecycle, covering indexes, materialized views, dbt models/tests/lineage, native RLS, `pg_stat_statements` |
 | **Backend ETL & API** | **Bash**, **Python 3**, **FastAPI**, **OpenPyXL**, **psycopg** | [`backend/`](backend/) | Incremental watermark ETL wrapper (`flock` + out-of-band `FAILED` logging), read-only **FastAPI Analytics REST API** (`/docs` Swagger UI via `report_reader`), backup/PITR automation, Excel MIS Pack & Power BI `.pbip` generator |
 | **Docker & Scheduling** | **Docker**, **Docker Compose**, **Linux `cron`** | [`docker/`](docker/), [`docker-compose.yml`](docker-compose.yml) | Reproducible 6-container platform with persistent volumes, drop-in PostgreSQL config (`conf.d`), and nightly ETL scheduler (`02:30 Asia/Dhaka`) |
 | **Business Intelligence** | **Microsoft Power BI Desktop** (`.pbip`), **Power Query (M)**, **DAX**, **TMSL** | [`powerbi/`](powerbi/) | 7-table star model, custom executive FinTech theme, `Region → Area → Branch` hierarchy, **29 DAX measures** (semi-additive snapshots, weighted PAR, capped collection rate, WoW bps, target gauge), RLS roles, 4 multi-colored executive report pages |
@@ -268,6 +269,7 @@ MicroDW/
 │   └── reporting/                  # make_monthly_pack.py (Excel MIS Pack), generate_powerbi_pbip.py
 ├── docker/
 │   └── etl-cron/                   # Nightly cron scheduler image, crontab & entrypoint
+├── dbt/                            # dbt-postgres analytics models, schema.yml tests & lineage DAG
 ├── monitoring/                     # Observability stack (Prometheus, Grafana, Exporters)
 │   ├── prometheus/                 # prometheus.yml, alerts.yml (4 alert rules)
 │   ├── grafana/                    # Provisioned datasource, 6-panel ops dashboard JSON & live screenshot

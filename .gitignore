@@ -8,3 +8,6 @@ __pycache__/
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
 *.abf
+dbt/profiles.yml
+dbt/target/
+dbt/dbt_packages/
