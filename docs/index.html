@@ -2,25 +2,255 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="refresh" content="0; url=architecture/interactive.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MicroDW — Interactive Architecture</title>
+  <title>MicroDW — Microfinance Data Warehouse &amp; Analytics Platform</title>
   <style>
-    body {
-      font-family: 'Inter', 'Segoe UI', -apple-system, Arial, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      background: #F8FAFC;
-      color: #0F172A;
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --blue: #2563EB;
+      --emerald: #059669;
+      --violet: #7C3AED;
+      --crimson: #DC2626;
+      --teal: #0D9488;
     }
-    a { color: #2563EB; font-weight: 600; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .nav {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav-brand { font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
+    .nav-brand span { color: #38BDF8; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+    .nav-links a { color: #CBD5E1; text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: #FFFFFF; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 32px 22px 64px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 28px; letter-spacing: -0.5px; }
+    .hero p { margin: 0 0 20px; color: var(--muted); max-width: 860px; font-size: 15px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+    .btn-dark { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
+    .btn:hover { opacity: 0.92; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .kpi-val { font-size: 22px; font-weight: 700; color: var(--ink); }
+    .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+    .section h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      letter-spacing: -0.3px;
+    }
+    .section-sub { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
+    .frame {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .frame img { display: block; width: 100%; height: auto; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card-cap {
+      padding: 10px 14px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #F8FAFC; font-weight: 700; color: #1E293B; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding-top: 12px;
+    }
+    .footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <p>Redirecting to <a href="architecture/interactive.html">MicroDW Interactive Architecture</a>…</p>
+  <nav class="nav">
+    <div class="nav-brand"><span>MicroDW</span> · Microfinance Data Warehouse</div>
+    <div class="nav-links">
+      <a href="#architecture">Architecture</a>
+      <a href="#star-schema">Star Schema</a>
+      <a href="#powerbi">Power BI (4 Pages)</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#observability">Observability</a>
+      <a href="architecture/interactive.html">Interactive Flow</a>
+      <a href="https://github.com/Amit20111/MicroDW" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>MicroDW — End-to-End Microfinance Data Warehouse &amp; Analytics Platform</h1>
+      <p>
+        A production-style PostgreSQL 16 data warehouse, incremental DQ-gated ETL pipeline, FastAPI analytics REST API,
+        dbt Core modeling layer, 4-page Microsoft Power BI executive suite, and Prometheus/Alertmanager/Grafana operations stack
+        modeled on 400 branches across 6 regions (100% synthetic data).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="architecture/interactive.html">▶ Launch Interactive Data Flow</a>
+        <a class="btn btn-dark" href="https://github.com/Amit20111/MicroDW" target="_blank" rel="noopener">View GitHub Repository ↗</a>
+        <a class="btn" href="https://github.com/Amit20111/MicroDW/blob/main/docs/TECHNICAL_DOCUMENTATION.md" target="_blank" rel="noopener">Technical Design Doc</a>
+        <a class="btn" href="https://github.com/Amit20111/MicroDW/blob/main/docs/API_REFERENCE.md" target="_blank" rel="noopener">Unified API Reference</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-val">3.12M+</div><div class="kpi-lbl">Partitioned Repayments (73 parts)</div></div>
+        <div class="kpi"><div class="kpi-val">111×–199×</div><div class="kpi-lbl">Query Speedup (424 ms → 2.1 ms)</div></div>
+        <div class="kpi"><div class="kpi-val">19 / 19</div><div class="kpi-lbl">RBAC, PII Masking &amp; RLS Checks</div></div>
+        <div class="kpi"><div class="kpi-val">45.56 s</div><div class="kpi-lbl">Verified Isolated WAL PITR</div></div>
+        <div class="kpi"><div class="kpi-val">15 Checks</div><div class="kpi-lbl">Automated DQ Circuit Breaker</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <h2>System Architecture &amp; Execution Sequence (① → ⑨)</h2>
+      <p class="section-sub">
+        Native Draw.io vector architecture with animated data-flow pulses. Open the
+        <a href="architecture/interactive.html">Interactive Data-Flow Simulator</a> to step through Nightly ETL, DQ Gate Blocking, Regional RLS, and PITR Recovery.
+      </p>
+      <div class="frame">
+        <a href="architecture/interactive.html">
+          <img src="architecture/architecture.drawio.svg" alt="MicroDW System Architecture" />
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="star-schema">
+      <h2>Dimensional Model — Kimball Star Schema</h2>
+      <p class="section-sub">
+        5 conformed dimensions (SCD Type 2 with MD5 <code>row_hash</code> + <code>-1</code> Unknown sentinels) and 4 fact tables (monthly range-partitioned repayments &amp; semi-additive 90-day loan snapshots) plus PII-masked views.
+      </p>
+      <div class="frame">
+        <a href="architecture/star_schema.drawio.svg">
+          <img src="architecture/star_schema.drawio.svg" alt="MicroDW Kimball Star Schema ERD" />
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="powerbi">
+      <h2>Microsoft Power BI Executive Dashboard (4 Pages · 29 DAX Measures)</h2>
+      <p class="section-sub">
+        Connected live via the read-only <code>report_reader</code> role over <code>mart.v_*</code> views and <code>core.v_dim_member_masked</code> with custom FinTech executive theme and regional RLS roles.
+      </p>
+      <div class="grid-2">
+        <div class="frame">
+          <img src="https://raw.githubusercontent.com/Amit20111/MicroDW/main/powerbi/screenshots/01_portfolio_overview.png" alt="Power BI Page 1 — Portfolio Overview" />
+          <div class="card-cap">1. Executive Portfolio Overview (415.50M Portfolio · 10.91% PAR30 · 94.62% Collection)</div>
+        </div>
+        <div class="frame">
+          <img src="https://raw.githubusercontent.com/Amit20111/MicroDW/main/powerbi/screenshots/02_par_trend_by_region.png" alt="Power BI Page 2 — PAR Trend by Region" />
+          <div class="card-cap">2. PAR Trend by Region (90-Day Multi-Region Trajectory · Region → Area Treemap · Matrix)</div>
+        </div>
+        <div class="frame">
+          <img src="https://raw.githubusercontent.com/Amit20111/MicroDW/main/powerbi/screenshots/03_collection_performance.png" alt="Power BI Page 3 — Collection Performance" />
+          <div class="card-cap">3. Collection Performance (10.01B Due · 94.62% vs 95% Target Gauge · Branch Leaderboard)</div>
+        </div>
+        <div class="frame">
+          <img src="https://raw.githubusercontent.com/Amit20111/MicroDW/main/powerbi/screenshots/04_branch_drilldown.png" alt="Power BI Page 4 — Branch Drill-Down" />
+          <div class="card-cap">4. Branch Operational Drill-Down (Region → Area → Branch Cascade · Overdue Tail)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benchmarks">
+      <h2>Measured SQL Performance &amp; Disaster Recovery Proofs</h2>
+      <p class="section-sub">All timings recorded directly from PostgreSQL 16 <code>EXPLAIN (ANALYZE, BUFFERS)</code> and live drill logs under <code>docs/evidence/</code>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Workload / Verification</th>
+            <th class="num">Baseline</th>
+            <th class="num">Tuned / Mart</th>
+            <th class="num">Improvement / Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Q1: PAR30 by Branch (1 Day)</td><td class="num">165.81 ms</td><td class="num"><strong>1.04 ms</strong></td><td class="num"><strong>159.6× faster (−98.1% buffers)</strong></td></tr>
+          <tr><td>Q2: 12-Month Collection Rate</td><td class="num">423.74 ms</td><td class="num"><strong>2.12 ms</strong></td><td class="num"><strong>199.5× faster (−99.7% buffers)</strong></td></tr>
+          <tr><td>Q3: Top 3 Branches per Region</td><td class="num">432.66 ms</td><td class="num"><strong>3.88 ms</strong></td><td class="num"><strong>111.5× faster (−99.2% buffers)</strong></td></tr>
+          <tr><td>Full Logical Restore Drill (<code>pg_restore -j 4</code>)</td><td class="num">157 MB dump</td><td class="num"><strong>61.74 s</strong></td><td class="num"><strong>0 diffs across 19 tables</strong></td></tr>
+          <tr><td>Isolated WAL Point-in-Time Recovery (PITR)</td><td class="num">389 MB base</td><td class="num"><strong>45.56 s</strong></td><td class="num"><strong>100 / 100 rows to −1 min</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="observability">
+      <h2>Live Observability — Prometheus, Alertmanager &amp; Grafana</h2>
+      <p class="section-sub">
+        7-panel Grafana operations dashboard backed by <code>postgres_exporter</code>, <code>node_exporter</code>, <code>pg_stat_statements</code>, 4 Prometheus SLA alert rules, and Alertmanager webhook routing.
+      </p>
+      <div class="frame">
+        <img src="https://raw.githubusercontent.com/Amit20111/MicroDW/main/monitoring/grafana/ops_dashboard.png" alt="MicroDW Live Grafana Operations Dashboard" />
+      </div>
+    </section>
+
+    <footer class="footer">
+      MicroDW is a personal portfolio project built on <strong>100% synthetic data</strong> ·
+      <a href="https://github.com/Amit20111/MicroDW" target="_blank" rel="noopener">github.com/Amit20111/MicroDW</a>
+    </footer>
+  </main>
 </body>
 </html>
