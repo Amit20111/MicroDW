@@ -167,6 +167,7 @@ All measurements captured via `EXPLAIN (ANALYZE, BUFFERS)` on PostgreSQL 16 (ful
 
 ### 4. Automated Excel MIS Pack & Standardized KPIs
 * **Single Source of KPI Truth ([`metric_definitions.md`](docs/design/metric_definitions.md)):** Standardized definitions for **PAR30**, **capped collection rate** (`LEAST(paid_amount, due_amount)`), **semi-additive outstanding portfolio**, **disbursement**, **dropout rate**, and **overdue aging buckets** (`current`, `1-30`, `31-60`, `61-90`, `90+`).
+* **Early-Warning Credit Risk Scoring ([`10_early_warning.sql`](database/marts/10_early_warning.sql)):** Combines 3 forward-looking microfinance signals per branch — week-over-week PAR30 spikes (`>= +150 bps`), chronic late borrowers (`>= 3` late instalments in 90 days), and 30-day net savings outflows — into a `0–100` risk score (`HIGH` / `MEDIUM` / `LOW`), refreshed via the DQ gate and served at `GET /api/v1/risk/early-warning`.
 * **Monthly Excel MIS Pack ([`make_monthly_pack.py`](backend/reporting/make_monthly_pack.py)):** Generates a formatted 5-sheet workbook (`Executive Summary`, `Portfolio Trend`, `PAR by Branch`, `Collection Rate`, `Pivot Data`) featuring **30** live `SUMIFS` regional rollups, conditional formatting highlighting branches above the 10% PAR30 threshold (**217** of 396 branches), and a pure monthly-grain **4,752-row** Pivot Table (`MicroDW_PivotData`).
 
 ### 5. Security, Governance & Audit Logging
@@ -256,7 +257,7 @@ MicroDW/
 │   ├── config/                     # postgresql.conf + conf.d/microdw.conf (tuning, WAL, pg_stat_statements, audit)
 │   ├── ddl/                        # 01_schemas.sql .. 04_src_tables.sql (star schema + monthly partitions)
 │   ├── etl/                        # 05_etl_procedures.sql, 06_dq_checks.sql, 09_partition_lifecycle.sql
-│   ├── marts/                      # 07_marts.sql (covering indexes, 3 matviews + Power BI wrapper views)
+│   ├── marts/                      # 07_marts.sql, 10_early_warning.sql (covering indexes, 4 matviews + BI views)
 │   ├── security/                   # 07b_report_reader.sql, 08_security.sql (RBAC, PII masking, native RLS)
 │   ├── seed/                       # Deterministic synthetic generator, initial load & row-count verifiers
 │   └── perf/                       # Before/after & index-selectivity EXPLAIN (ANALYZE, BUFFERS) queries

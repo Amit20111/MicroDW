@@ -114,6 +114,24 @@ class MemberSummaryRow(BaseModel):
     member_count: int
 
 
+class EarlyWarningRow(BaseModel):
+    snapshot_date: date
+    branch_code: str
+    branch_name: str
+    area_name: str
+    region_name: str
+    active_loans: int
+    principal_outstanding: float
+    par30_pct: Optional[float]
+    par30_wow_bps: Optional[float]
+    chronic_late_borrowers: int
+    net_savings_30d: float
+    wow_spike_flag: bool
+    savings_outflow_flag: bool
+    risk_score: int
+    risk_tier: str
+
+
 app = FastAPI(
     title="MicroDW Analytics API",
     version="1.0.0",
@@ -234,3 +252,25 @@ def members_summary() -> list[MemberSummaryRow]:
     with get_conn() as conn, conn.cursor() as cur:
         cur.execute(sql)
         return [MemberSummaryRow(**r) for r in cur.fetchall()]
+
+
+@app.get("/api/v1/risk/early-warning", response_model=list[EarlyWarningRow], tags=["Early Warning Risk"])
+def early_warning_signals(
+    risk_tier: Optional[str] = Query(None, pattern="^(HIGH|MEDIUM|LOW)$"),
+    region: Optional[str] = Query(None),
+    limit: int = Query(25, ge=1, le=500),
+) -> list[EarlyWarningRow]:
+    sql = """
+        SELECT snapshot_date, branch_code, branch_name, area_name, region_name,
+               active_loans, principal_outstanding, par30_pct, par30_wow_bps,
+               chronic_late_borrowers, net_savings_30d, wow_spike_flag,
+               savings_outflow_flag, risk_score, risk_tier
+        FROM mart.v_early_warning_signals
+        WHERE (%s::text IS NULL OR risk_tier = %s::text)
+          AND (%s::text IS NULL OR region_name = %s::text)
+        ORDER BY risk_score DESC, par30_pct DESC NULLS LAST
+        LIMIT %s
+    """
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute(sql, (risk_tier, risk_tier, region, region, limit))
+        return [EarlyWarningRow(**r) for r in cur.fetchall()]

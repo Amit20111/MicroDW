@@ -51,3 +51,12 @@ def test_collections_and_masked_members() -> None:
     r_mem = client.get("/api/v1/members/summary")
     assert r_mem.status_code == 200, r_mem.text
     assert sum(row["member_count"] for row in r_mem.json()) > 0
+
+
+def test_early_warning_risk_endpoint() -> None:
+    r = client.get("/api/v1/risk/early-warning?limit=10")
+    assert r.status_code == 200, r.text
+    rows = r.json()
+    assert len(rows) >= 1
+    assert rows[0]["risk_tier"] in {"HIGH", "MEDIUM", "LOW"}
+    assert 0 <= rows[0]["risk_score"] <= 100

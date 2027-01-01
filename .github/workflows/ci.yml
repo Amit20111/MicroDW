@@ -121,6 +121,8 @@ jobs:
             -v meghna_pw="$ANALYST_MEGHNA_PASSWORD" \
             -v monitor_pw="$PG_EXPORTER_PASSWORD" \
             -f /microdw/database/security/08_security.sql
+          psql -X -v ON_ERROR_STOP=1 \
+            -f /microdw/database/marts/10_early_warning.sql
 
       - name: Run automated DQ circuit-breaker gate test
         run: |
