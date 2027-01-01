@@ -130,7 +130,7 @@ The Power BI Desktop project ([`powerbi/MicroDW_MIS.pbip`](powerbi/MicroDW_MIS.p
 
 ### 1. Dimensional Data Modeling & Partitioning
 * **Kimball Star Schema ([`data_dictionary.md`](docs/design/data_dictionary.md)):** 5 conformed dimensions (`dim_date`, SCD Type 2 `dim_branch` & `dim_member` with `row_hash` change detection and half-open `[valid_from, valid_to)` intervals, SCD Type 1 `dim_product` & `dim_loan`, plus `-1` Unknown sentinel keys) and 4 fact tables with explicitly documented grains.
-* **Declarative Partitioning ([`03_facts.sql`](database/ddl/03_facts.sql)):** `core.fact_repayment` (**3,119,656** rows) is range-partitioned monthly on `due_date` across 73 partitions (with `due_date` in the composite PK and `ON CONFLICT` target). `core.fact_loan_snapshot` (**1,460,546** rows) is partitioned monthly on `snapshot_date` over a rolling 90-day window.
+* **Declarative Partitioning & Lifecycle ([`03_facts.sql`](database/ddl/03_facts.sql), [`09_partition_lifecycle.sql`](database/etl/09_partition_lifecycle.sql)):** `core.fact_repayment` (**3,119,656** rows) is range-partitioned monthly on `due_date` across 73 partitions (with `due_date` in the composite PK and `ON CONFLICT` target). `core.fact_loan_snapshot` (**1,460,546** rows) is partitioned monthly on `snapshot_date` over a rolling 90-day window, with automated future-partition pre-creation and non-destructive `DETACH PARTITION` lifecycle management via `etl.maintain_partitions` ([`test_partition_lifecycle.sh`](tests/test_partition_lifecycle.sh)).
 * **Deterministic Synthetic Data ([`10_generate_src.sql`](database/seed/10_generate_src.sql)):** Pure-SQL `generate_series` + deterministic hashing (`hashint8extended`) producing realistic weekly schedules, seasonal disbursement peaks, **9.82%** late payers, a **90+ DPD** long tail (`1,501` loans), and intentionally planted operational anomalies (**200** duplicate NIDs, **500** null phones, **50** negative loan balances, **4** zero-loan branches) to test downstream quality checks.
 
 <p align="center">
@@ -255,7 +255,7 @@ MicroDW/
 ├── database/                       # Database configuration, SQL DDL, ETL, Marts, Security & Tuning
 │   ├── config/                     # postgresql.conf + conf.d/microdw.conf (tuning, WAL, pg_stat_statements, audit)
 │   ├── ddl/                        # 01_schemas.sql .. 04_src_tables.sql (star schema + monthly partitions)
-│   ├── etl/                        # 05_etl_procedures.sql, 06_dq_checks.sql
+│   ├── etl/                        # 05_etl_procedures.sql, 06_dq_checks.sql, 09_partition_lifecycle.sql
 │   ├── marts/                      # 07_marts.sql (covering indexes, 3 matviews + Power BI wrapper views)
 │   ├── security/                   # 07b_report_reader.sql, 08_security.sql (RBAC, PII masking, native RLS)
 │   ├── seed/                       # Deterministic synthetic generator, initial load & row-count verifiers

@@ -112,7 +112,8 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 \
             -f /microdw/database/etl/05_etl_procedures.sql \
             -f /microdw/database/etl/06_dq_checks.sql \
-            -f /microdw/database/marts/07_marts.sql
+            -f /microdw/database/marts/07_marts.sql \
+            -f /microdw/database/etl/09_partition_lifecycle.sql
           psql -X -v ON_ERROR_STOP=1 \
             -v etl_pw="$ETL_RUNNER_PASSWORD" \
             -v reader_pw="$REPORT_READER_PASSWORD" \
@@ -126,6 +127,9 @@ jobs:
           out="$(bash /microdw/tests/test_dq_gate.sh)"
           echo "$out"
           echo "$out" | grep -q "RESULT: PASS"
+
+      - name: Run automated partition lifecycle test
+        run: bash /microdw/tests/test_partition_lifecycle.sh
 
       - name: Run automated ETL idempotency & SCD2 verification
         run: bash /microdw/tests/test_idempotency.sh
