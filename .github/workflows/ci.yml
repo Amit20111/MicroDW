@@ -61,7 +61,7 @@ jobs:
 
       - name: Static validation (Python syntax, Power BI JSON, Draw.io XML, Markdown links)
         run: |
-          python3 -m py_compile backend/reporting/make_monthly_pack.py backend/reporting/generate_powerbi_pbip.py
+          python3 -m py_compile backend/reporting/make_monthly_pack.py backend/reporting/generate_powerbi_pbip.py backend/api/main.py
           python3 - <<'PY'
           import json, pathlib, re, xml.etree.ElementTree as ET
 
@@ -132,3 +132,8 @@ jobs:
 
       - name: Run 19/19 RBAC, PII masking, and native Region RLS security suite
         run: bash /microdw/tests/test_security.sh
+
+      - name: Run FastAPI read-only Analytics REST API integration tests
+        run: |
+          python3 -m pip install -q -r backend/api/requirements.txt
+          pytest -v tests/test_api.py

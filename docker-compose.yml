@@ -54,6 +54,23 @@ services:
       - ./logs:/var/log/microdw
     restart: unless-stopped
 
+  # Read-only FastAPI Analytics REST API (Swagger UI at http://localhost:8000/docs)
+  api:
+    build: ./backend/api
+    container_name: microdw-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB}
+      REPORT_USER: report_reader
+      REPORT_READER_PASSWORD: ${REPORT_READER_PASSWORD}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    restart: unless-stopped
+
   # --- Monitoring Stack (Prometheus + Exporters + Grafana) ---
   postgres_exporter:
     image: quay.io/prometheuscommunity/postgres-exporter:v0.15.0
