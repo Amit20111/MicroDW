@@ -129,6 +129,33 @@
         { "expr": "microdw_wal_archiver_archived_count", "legendFormat": "WAL Archived", "refId": "A" },
         { "expr": "microdw_wal_archiver_failed_count",   "legendFormat": "WAL Archive Failures", "refId": "B" }
       ]
+    },
+    {
+      "id": 7,
+      "type": "bargauge",
+      "title": "Top 5 Slowest Queries (pg_stat_statements, mean ms)",
+      "datasource": { "type": "prometheus", "uid": "microdw-prom" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 23 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 100 },
+              { "color": "red", "value": 500 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "topk(5, microdw_top_slow_queries_mean_exec_ms)",
+          "legendFormat": "{{query_snippet}}",
+          "refId": "A"
+        }
+      ]
     }
   ]
 }

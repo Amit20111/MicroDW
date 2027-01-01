@@ -78,7 +78,7 @@ MicroDW models the data platform of a microfinance institution operating **400 b
 | **Backend ETL & API** | **Bash**, **Python 3**, **FastAPI**, **OpenPyXL**, **psycopg** | [`backend/`](backend/) | Incremental watermark ETL wrapper (`flock` + out-of-band `FAILED` logging), read-only **FastAPI Analytics REST API** (`/docs` Swagger UI via `report_reader`), backup/PITR automation, Excel MIS Pack & Power BI `.pbip` generator |
 | **Docker & Scheduling** | **Docker**, **Docker Compose**, **Linux `cron`** | [`docker/`](docker/), [`docker-compose.yml`](docker-compose.yml) | Reproducible 6-container platform with persistent volumes, drop-in PostgreSQL config (`conf.d`), and nightly ETL scheduler (`02:30 Asia/Dhaka`) |
 | **Business Intelligence** | **Microsoft Power BI Desktop** (`.pbip`), **Power Query (M)**, **DAX**, **TMSL** | [`powerbi/`](powerbi/) | 7-table star model, custom executive FinTech theme, `Region → Area → Branch` hierarchy, **29 DAX measures** (semi-additive snapshots, weighted PAR, capped collection rate, WoW bps, target gauge), RLS roles, 4 multi-colored executive report pages |
-| **Monitoring & Alerting** | **Prometheus**, **Grafana**, **`postgres_exporter`**, **`node_exporter`** | [`monitoring/`](monitoring/) | Live metrics for connections, disk usage, longest query, ETL freshness, backup SLA age & WAL archiver; 4 Prometheus alert rules & provisioned 6-panel Grafana dashboard |
+| **Monitoring & Alerting** | **Prometheus**, **Alertmanager**, **Grafana**, **`postgres_exporter`**, **`node_exporter`** | [`monitoring/`](monitoring/) | Live metrics for connections, disk usage, longest query, top-5 slow queries (`pg_stat_statements`), ETL freshness, backup SLA age & WAL archiver; 4 Prometheus alert rules routed via Alertmanager webhooks & provisioned 7-panel Grafana dashboard |
 | **Testing & Verification** | **Bash**, **SQL Checksums** | [`tests/`](tests/) | Automated idempotency, mid-job crash recovery, DQ gate, RBAC/RLS security (19 checks), and incident runbook break-and-recover drills |
 
 ---
@@ -244,7 +244,7 @@ python -m venv .venv
 # Open powerbi/MicroDW_MIS.pbip in Microsoft Power BI Desktop -> Refresh as report_reader
 ```
 
-**Local Endpoints:** **FastAPI Swagger UI** `http://localhost:8000/docs` · **Power BI Desktop** `powerbi/MicroDW_MIS.pbip` · **Grafana** `http://localhost:3001` · **Prometheus** `http://localhost:9090` · **PostgreSQL 16** `localhost:${PG_PORT}`
+**Local Endpoints:** **FastAPI Swagger UI** `http://localhost:8000/docs` · **Power BI Desktop** `powerbi/MicroDW_MIS.pbip` · **Grafana** `http://localhost:3001` · **Prometheus** `http://localhost:9090` · **Alertmanager** `http://localhost:9093` · **PostgreSQL 16** `localhost:${PG_PORT}`
 
 ---
 
@@ -270,10 +270,11 @@ MicroDW/
 ├── docker/
 │   └── etl-cron/                   # Nightly cron scheduler image, crontab & entrypoint
 ├── dbt/                            # dbt-postgres analytics models, schema.yml tests & lineage DAG
-├── monitoring/                     # Observability stack (Prometheus, Grafana, Exporters)
+├── monitoring/                     # Observability stack (Prometheus, Alertmanager, Grafana, Exporters)
 │   ├── prometheus/                 # prometheus.yml, alerts.yml (4 alert rules)
-│   ├── grafana/                    # Provisioned datasource, 6-panel ops dashboard JSON & live screenshot
-│   └── exporters/                  # Custom postgres_exporter SLA queries (queries.yaml)
+│   ├── alertmanager/               # alertmanager.yml (severity-based webhook routing)
+│   ├── grafana/                    # Provisioned datasource, 7-panel ops dashboard JSON & live screenshot
+│   └── exporters/                  # Custom postgres_exporter SLA & top-5 slow-query metrics (queries.yaml)
 ├── powerbi/                        # Microsoft Power BI Desktop Project (.pbip)
 │   ├── MicroDW_MIS.pbip            # Entry point (opens in Power BI Desktop)
 │   ├── MicroDW_MIS.SemanticModel/  # 7-table star model, 29 DAX measures, Region hierarchy & RLS roles

@@ -57,3 +57,25 @@ microdw_wal_archiver:
     - failed_count:
         usage: "COUNTER"
         description: "Total failed WAL archive attempts"
+
+microdw_top_slow_queries:
+  query: |
+    SELECT
+      regexp_replace(left(query, 64), E'[\\n\\r\\t]+', ' ', 'g') AS query_snippet,
+      round(mean_exec_time::numeric, 2)::double precision AS mean_exec_ms,
+      calls::double precision AS calls
+    FROM pg_stat_statements
+    WHERE calls > 0
+      AND query NOT LIKE '%pg_stat_statements%'
+    ORDER BY mean_exec_time DESC
+    LIMIT 5
+  metrics:
+    - query_snippet:
+        usage: "LABEL"
+        description: "Truncated normalized SQL statement"
+    - mean_exec_ms:
+        usage: "GAUGE"
+        description: "Mean execution time in milliseconds from pg_stat_statements"
+    - calls:
+        usage: "COUNTER"
+        description: "Total executions recorded in pg_stat_statements"
